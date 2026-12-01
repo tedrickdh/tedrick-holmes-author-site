@@ -178,6 +178,10 @@ function Header() {
           <NavLink to="/contact" onClick={close}>
             Contact
           </NavLink>
+
+          <a href="/blog/" onClick={close}>
+            Blog
+          </a>
         </nav>
 
         <NavLink to="/books/from-kitty-hawk" onClick={close}>
