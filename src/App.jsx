@@ -17,7 +17,7 @@ const books = [
     publisher: 'Holmes Publishing',
     meta: '250 pp · $16.99 · ISBN 9798188032203',
     accent: '#8C2F38',
-    cover: '/covers/from-kitty-hawk.png',
+    cover: '/covers/from-kitty-hawk.jpg',
     fallback: 'FKH',
     summary:
       'A Houston story about memory, family, survival, and the apartment community that helped shape a boy into a man.',
@@ -48,7 +48,7 @@ const books = [
     eyebrow: 'Nonfiction guide',
     status: 'Published',
     accent: '#2F5D62',
-    cover: null,
+    cover: '/covers/introductory-guide-to-autism.jpg',
     fallback: 'IGA',
     summary:
       'A published introductory guide to autism for families, educators, and anyone beginning the journey of understanding and support.',
@@ -64,7 +64,7 @@ const books = [
     eyebrow: 'Personal finance',
     status: 'Published',
     accent: '#1F3A5F',
-    cover: null,
+    cover: '/covers/smart-money.jpg',
     fallback: 'SM',
     summary:
       'Smart Money: 10 Steps to Mastering Your Personal Finances — a published, plain-talk guide to taking control of your money, one step at a time.',
@@ -79,7 +79,7 @@ const books = [
     eyebrow: 'Speculative fiction',
     status: 'Coming Soon',
     accent: '#3A1712',
-    cover: '/covers/inheritance-protocol.png',
+    cover: '/covers/inheritance-protocol.jpg',
     fallback: 'TIP',
     summary:
       'The debt was never forgotten. It was recorded. In a future where a system can calculate exactly what nations, institutions, and families owe for the past, one inheritance becomes impossible to ignore — and collecting it will cost more than money.',
@@ -94,7 +94,7 @@ const books = [
     eyebrow: 'Literary fiction',
     status: 'Coming Soon',
     accent: '#4A3226',
-    cover: null,
+    cover: '/covers/what-i-brought-with-me.jpg',
     fallback: 'WIBWM',
     summary:
       'Every journey starts at a gate. What do you carry through it? A literary novel about the weight we pack without choosing it — family, memory, old addresses, old wounds — and the long road toward the stop where a person finally decides what is theirs to set down.',
@@ -109,7 +109,7 @@ const books = [
     eyebrow: 'Historical fantasy · Book One',
     status: 'Coming Soon',
     accent: '#5C3A21',
-    cover: null,
+    cover: '/covers/the-unbroken.jpg',
     fallback: 'TU',
     summary:
       'The ground listens. And it remembers every rider history tried to forget. A historical fantasy of survival, loyalty, and time itself — where a band of riders crosses land that keeps its own record, and the past is never as far behind them as they think.',
@@ -124,7 +124,7 @@ const books = [
     eyebrow: 'Academy novel · Book 1',
     status: 'Coming Soon',
     accent: '#274156',
-    cover: null,
+    cover: '/covers/project-northstar.jpg',
     fallback: 'PN',
     summary:
       'The invitation was sealed. No return address. For one boy, the envelope is a door — to Northstar Academy, a school that selects its students in secret and tests them on something harder than grades: character.',
@@ -139,7 +139,7 @@ const books = [
     eyebrow: 'Literary alternate-history novel',
     status: 'Coming Soon',
     accent: '#2E4038',
-    cover: null,
+    cover: '/covers/the-roads-not-taken.jpg',
     fallback: 'TRNT',
     summary:
       'History was never inevitable. It just looks that way afterward. Daniel steps off the life he knows and into the eras that might have been — a colonial shoreline, a 1930s main street, a present day that never happened — and every crossing home costs him a memory he can never get back.',
