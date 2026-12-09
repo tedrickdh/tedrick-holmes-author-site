@@ -117,12 +117,6 @@ export default function HomeHero({ books }) {
       <div className="hero-fog" aria-hidden="true" />
       <div className="hero-gradient" aria-hidden="true" />
 
-      <div className="hero-lantern" aria-hidden="true">
-        <div className="lantern-wire" />
-        <div className="lantern-glow" />
-        <div className="lantern-body">🏮</div>
-      </div>
-
       <div className="container hero-grid hero-grid-shelf">
         <div className="hero-copy cinematic-copy">
           <span className="eyebrow">

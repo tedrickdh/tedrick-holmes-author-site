@@ -3,7 +3,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(246, 242, 233, 0.88);
+  background: rgba(246, 242, 233, 0.97);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--line);
@@ -391,9 +391,9 @@ align-items:center;
 
 background:
 radial-gradient(circle at top,
-#331B13 0%,
-#1A120D 35%,
-#0B0605 100%);
+#2B1A13 0%,
+#241610 45%,
+#1D120C 100%);
 
 }
 
@@ -465,61 +465,6 @@ transparent 70%
 filter:blur(70px);
 
 animation:fog 18s ease-in-out infinite;
-
-}
-
-.hero-lantern{
-
-position:absolute;
-
-top:40px;
-
-left:50%;
-
-transform:translateX(-50%);
-
-z-index:10;
-
-animation:float 5s ease-in-out infinite;
-
-}
-
-.lantern-body{
-
-font-size:90px;
-
-filter:
-drop-shadow(0 0 40px #C4545F);
-
-}
-
-.lantern-glow{
-
-position:absolute;
-
-left:50%;
-
-top:50%;
-
-transform:translate(-50%,-50%);
-
-width:220px;
-
-height:220px;
-
-border-radius:50%;
-
-background:
-
-radial-gradient(
-
-rgba(216,154,158,.55),
-
-transparent 70%
-
-);
-
-z-index:-1;
 
 }
 
@@ -705,6 +650,27 @@ transform-origin:bottom;
   transition: transform 180ms ease-out;
 }
 
+/* Hero legibility: light text on the warm-brown hero background.
+   The headline and paragraph otherwise inherit the dark --ink/--muted
+   body colors and render dark-on-dark. */
+.cinematic-hero .hero-copy h1 {
+  color: #F6F2E9;
+}
+
+.cinematic-hero .hero-copy p {
+  color: #D8CBBF;
+  opacity: 1;
+}
+
+.cinematic-hero .hero-shelf {
+  color: #F6F2E9;
+}
+
+.cinematic-hero .hero-shelf-caption small {
+  color: #CBBBA9;
+  opacity: 1;
+}
+
 .cinematic-hero .hero-featured-book {
   position: relative;
 
@@ -734,20 +700,6 @@ transform-origin:bottom;
   filter: blur(30px);
 }
 
-.cinematic-hero .lantern-wire {
-  position: absolute;
-  bottom: calc(100% - 6px);
-  left: 50%;
-  width: 1px;
-  height: 125px;
-  transform: translateX(-50%);
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0),
-    rgba(188, 158, 148, 0.42)
-  );
-}
-
 @media (prefers-reduced-motion: reduce) {
   .cinematic-hero .hero-copy,
   .cinematic-hero .hero-featured-book {
@@ -767,10 +719,13 @@ transform-origin:bottom;
 
   background: linear-gradient(
     to bottom,
-    rgba(16, 10, 7, 0.78),
-    rgba(16, 10, 7, 0.18),
-    transparent
+    rgba(16, 10, 7, 0.97),
+    rgba(16, 10, 7, 0.95),
+    rgba(16, 10, 7, 0.94)
   );
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 
   transition:
     padding 220ms ease,
@@ -783,7 +738,7 @@ transform-origin:bottom;
 .site-header-scrolled {
   padding: 10px 0;
 
-  background: rgba(20, 13, 10, 0.82);
+  background: rgba(20, 13, 10, 0.97);
   border-bottom: 1px solid rgba(185, 74, 84, 0.16);
 
   box-shadow:

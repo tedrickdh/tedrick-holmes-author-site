@@ -621,17 +621,6 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="section in-works-section">
-        <div className="container">
-          <SectionHeading
-            kicker="In the Works"
-            title="What Tedrick is building next"
-            text="Books in progress — blueprints, foundations, and partial drafts on their way to the shelf."
-          />
-          <InWorksGrid />
-        </div>
-      </section>
-
       <AuthorJourney />
 
       <section className="section">
