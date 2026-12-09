@@ -11,6 +11,7 @@ const GOOGLE_FORM_ENDPOINT =
 const books = [
   {
     slug: 'from-kitty-hawk',
+    genre: 'Literary Fiction',
     title: 'From Kitty Hawk',
     eyebrow: 'A literary coming-of-age novel',
     status: 'Published',
@@ -24,10 +25,11 @@ const books = [
     long:
       'Set in a Houston apartment community, From Kitty Hawk follows Malcolm as he grows up inside a world that is loving, dangerous, funny, and complicated. The story explores the people and places that stay with us long after we leave them behind.',
     themes: ['Coming of age', 'Houston', 'Family', 'Community', 'Memory'],
-    buyUrl: AMAZON_AUTHOR_URL,
+    buyUrl: 'https://www.amazon.com/dp/B0H9JLBKB7',
   },
   {
     slug: 'our-shades-of-black-history',
+    genre: 'Black History & Memoir',
     title: 'Our Shades of Black History',
     eyebrow: 'Anthology contribution',
     status: 'Published',
@@ -40,10 +42,11 @@ const books = [
     long:
       'This collaborative anthology, published by JumpTime Publishing in 2023, gathers personal accounts from Black contributors who chose to preserve a piece of their history. Tedrick Holmes contributes “From Trials to Triumph: A Journey of Perseverance and Community,” a story shaped by family, military service, education, leadership, and the communities that helped him keep moving forward.',
     themes: ['Black history', 'Memoir', 'Service', 'Perseverance', 'Community'],
-    buyUrl: AMAZON_AUTHOR_URL,
+    buyUrl: 'https://www.amazon.com/dp/B0CJH46CQS',
   },
   {
     slug: 'introductory-guide-to-autism',
+    genre: 'Family & Autism',
     title: 'Introductory Guide to Autism',
     eyebrow: 'Nonfiction guide',
     status: 'Published',
@@ -55,10 +58,11 @@ const books = [
     long:
       'Introductory Guide to Autism offers an accessible starting point for understanding autism — written for families, educators, and community members who want to support autistic children with knowledge, patience, and care.',
     themes: ['Autism', 'Family guide', 'Education', 'Support'],
-    buyUrl: AMAZON_AUTHOR_URL,
+    buyUrl: 'https://www.amazon.com/dp/B0BTP2XR79',
   },
   {
     slug: 'smart-money',
+    genre: 'Money & Finance',
     title: 'Smart Money',
     subtitle: '10 Steps to Mastering Your Personal Finances',
     eyebrow: 'Personal finance',
@@ -71,10 +75,11 @@ const books = [
     long:
       'Smart Money lays out ten practical steps for mastering personal finances — the habits, decisions, and systems that move a household from getting by to getting ahead. Published on Kindle (ASIN B0BTW66BYN).',
     themes: ['Personal finance', 'Budgeting', 'Saving', 'Financial literacy'],
-    buyUrl: AMAZON_AUTHOR_URL,
+    buyUrl: 'https://www.amazon.com/dp/B0BTW66BYN',
   },
   {
     slug: 'inheritance-protocol',
+    genre: 'Speculative Fiction',
     title: 'The Inheritance Protocol',
     eyebrow: 'Speculative fiction',
     status: 'Coming Soon',
@@ -90,6 +95,7 @@ const books = [
   },
   {
     slug: 'what-i-brought-with-me',
+    genre: 'Literary Fiction',
     title: 'What I Brought With Me',
     eyebrow: 'Literary fiction',
     status: 'Coming Soon',
@@ -105,6 +111,7 @@ const books = [
   },
   {
     slug: 'the-unbroken',
+    genre: 'Historical Fantasy',
     title: 'The Unbroken: Riders of the Forgotten',
     eyebrow: 'Historical fantasy · Book One',
     status: 'Coming Soon',
@@ -120,6 +127,7 @@ const books = [
   },
   {
     slug: 'project-northstar',
+    genre: 'Academy Fiction',
     title: 'Project Northstar: The Invitation',
     eyebrow: 'Academy novel · Book 1',
     status: 'Coming Soon',
@@ -135,6 +143,7 @@ const books = [
   },
   {
     slug: 'the-roads-not-taken',
+    genre: 'Alternate History',
     title: 'The Roads Not Taken',
     eyebrow: 'Literary alternate-history novel',
     status: 'Coming Soon',
@@ -150,11 +159,12 @@ const books = [
   },
   {
     slug: 'ai-for-teachers',
+    genre: 'Education & AI',
     title: "AI for Teachers: The Complete Beginner's Guide",
     eyebrow: 'Nonfiction · The AI Teacher Playbook (ATP-001)',
     status: 'Coming Soon',
     accent: '#7A4E1D',
-    cover: null,
+    cover: '/covers/ai-for-teachers.jpg',
     fallback: 'AIT',
     summary:
       'AI is already in your classroom. The only question is whether it works for you. A plain-language, beginner-friendly guide that takes teachers from curious — or cautious — to confident, with practical ways to plan, teach, and save time every week.',
@@ -170,6 +180,7 @@ const books = [
 const worksInProgress = [
   {
     slug: 'claiming-our-power',
+    genre: 'Empowerment',
     title: 'Claiming Our Power',
     eyebrow: 'Nonfiction',
     status: 'In the Works',
@@ -182,6 +193,7 @@ const worksInProgress = [
   },
   {
     slug: 'the-ancestral-paradox',
+    genre: 'Speculative Fiction',
     title: 'The Ancestral Paradox',
     eyebrow: 'Science-fantasy series',
     status: 'In the Works',
@@ -194,6 +206,7 @@ const worksInProgress = [
   },
   {
     slug: 'holmes-family-reunion-book',
+    genre: 'Family History',
     title: 'Holmes Family Reunion Book',
     eyebrow: 'Family history',
     status: 'In the Works',
@@ -206,6 +219,7 @@ const worksInProgress = [
   },
   {
     slug: 'untitled-memoir',
+    genre: 'Black History & Memoir',
     title: 'Untitled Memoir',
     eyebrow: 'Memoir',
     status: 'In the Works',
@@ -417,7 +431,7 @@ function BookCard({ book }) {
         {book.meta && <p className="book-meta">{book.meta}</p>}
         <div className="card-actions">
           <NavLink to={`/books/${book.slug}`}><span className="text-link">Book details →</span></NavLink>
-          {book.buyUrl && <a href={book.buyUrl} target="_blank" rel="noreferrer">Amazon ↗</a>}
+          {book.status === 'Published' && book.buyUrl && <a href={book.buyUrl} target="_blank" rel="noreferrer">Buy on Amazon ↗</a>}
         </div>
       </div>
     </article>
@@ -437,10 +451,10 @@ function WorkCard({ work }) {
   );
 }
 
-function InWorksGrid() {
+function InWorksGrid({ works = worksInProgress }) {
   return (
     <div className="works-grid">
-      {worksInProgress.map((work) => (
+      {works.map((work) => (
         <WorkCard key={work.slug} work={work} />
       ))}
     </div>
@@ -645,15 +659,84 @@ function SectionHeading({ kicker, title, text }) {
   return <div className="section-heading"><div><span className="eyebrow">{kicker}</span><h2>{title}</h2></div>{text && <p>{text}</p>}</div>;
 }
 
+function WhereToStart() {
+  const bySlug = (slug) => books.find((book) => book.slug === slug);
+  const paths = [
+    {
+      kicker: 'Start with the story',
+      text: 'For readers who love Houston, family, and coming-of-age stories.',
+      picks: ['from-kitty-hawk'],
+    },
+    {
+      kicker: 'Start with the future',
+      text: 'For speculative fiction readers. Coming Soon — honestly labeled, and worth the wait.',
+      picks: ['inheritance-protocol'],
+    },
+    {
+      kicker: 'Start with the practical',
+      text: 'For readers who want guides that help at home — money, and navigating autism with your child.',
+      picks: ['smart-money', 'introductory-guide-to-autism'],
+    },
+  ];
+  return (
+    <>
+      <SectionHeading kicker="New here?" title="Where to start" text="Three doors into the shelf. Pick the one that sounds like you." />
+      <div className="start-grid">
+        {paths.map((path) => (
+          <article className="start-card" key={path.kicker}>
+            <span className="eyebrow">{path.kicker}</span>
+            <p>{path.text}</p>
+            <div className="start-links">
+              {path.picks.map((slug) => {
+                const book = bySlug(slug);
+                return (
+                  <NavLink key={slug} to={`/books/${slug}`}>
+                    <span className="text-link">{book.title}{book.status !== 'Published' ? ' (Coming Soon)' : ''} →</span>
+                  </NavLink>
+                );
+              })}
+            </div>
+          </article>
+        ))}
+      </div>
+    </>
+  );
+}
+
 function BooksPage() {
+  const [genreFilter, setGenreFilter] = useState('All');
+  const allGenres = ['All', ...new Set([...books, ...worksInProgress].map((item) => item.genre).filter(Boolean))];
+  const inGenre = (item) => genreFilter === 'All' || item.genre === genreFilter;
+  const pub = publishedBooks.filter(inGenre);
+  const written = writtenBooks.filter(inGenre);
+  const works = worksInProgress.filter(inGenre);
   return (
     <PageShell kicker="The books" title="Every book — published, written, and in the works." intro="The full shelf: four published books, six coming soon, and the books still being built. Nothing held back, nothing singled out.">
-      <SectionHeading kicker="Published" title="On the shelf now" />
-      <div className="books-grid">{publishedBooks.map(book => <BookCard key={book.slug} book={book} />)}</div>
-      <SectionHeading kicker="In the Works" title="Coming Soon" />
-      <div className="books-grid">{writtenBooks.map(book => <BookCard key={book.slug} book={book} />)}</div>
-      <SectionHeading kicker="In the Works" title="Still being built" />
-      <InWorksGrid />
+      <WhereToStart />
+      <div className="genre-filter" role="group" aria-label="Filter books by genre">
+        {allGenres.map((genre) => (
+          <button key={genre} type="button" className={`genre-chip${genreFilter === genre ? ' active' : ''}`} onClick={() => setGenreFilter(genre)}>{genre}</button>
+        ))}
+      </div>
+      {pub.length > 0 && (
+        <>
+          <SectionHeading kicker="Published" title="On the shelf now" />
+          <div className="books-grid">{pub.map(book => <BookCard key={book.slug} book={book} />)}</div>
+        </>
+      )}
+      {written.length > 0 && (
+        <>
+          <SectionHeading kicker="In the Works" title="Coming Soon" />
+          <div className="books-grid">{written.map(book => <BookCard key={book.slug} book={book} />)}</div>
+        </>
+      )}
+      {works.length > 0 && (
+        <>
+          <SectionHeading kicker="In the Works" title="Still being built" />
+          <InWorksGrid works={works} />
+        </>
+      )}
+      {pub.length === 0 && written.length === 0 && works.length === 0 && <p>No books on the shelf under this genre yet.</p>}
     </PageShell>
   );
 }
@@ -674,7 +757,7 @@ function BookPage({ slug }) {
             {book.publisher && <p><strong>Publisher:</strong> {book.publisher}</p>}
             {book.meta && <p><strong>Details:</strong> {book.meta}</p>}
             <div className="tag-list">{book.themes.map(theme => <span key={theme}>{theme}</span>)}</div>
-            <div className="button-row">{book.buyUrl ? <a className="button primary" href={book.buyUrl} target="_blank" rel="noreferrer">View on Amazon ↗</a> : <NavLink to="/contact"><span className="button primary">Ask about release updates</span></NavLink>}<NavLink to="/contact"><span className="button secondary">Media or rights inquiry</span></NavLink></div>
+            <div className="button-row">{book.status === 'Published' && book.buyUrl ? <a className="button primary" href={book.buyUrl} target="_blank" rel="noreferrer">Buy on Amazon ↗</a> : <NavLink to="/contact"><span className="button primary">Get updates on this book</span></NavLink>}<NavLink to="/contact"><span className="button secondary">Media or rights inquiry</span></NavLink></div>
           </div>
         </div>
       </section>

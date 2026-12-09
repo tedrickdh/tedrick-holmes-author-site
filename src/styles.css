@@ -1748,3 +1748,15 @@ max-width:700px;
 .book-detail-cover{display:flex;justify-content:center}
 @media(max-width:900px){.works-grid{grid-template-columns:1fr 1fr}.hero-shelf-book.position-0{display:none}}
 @media(max-width:620px){.works-grid{grid-template-columns:1fr}.hero-shelf-book.position-2{display:none}}
+
+/* 10/10 pass: genre filter + where-to-start */
+.genre-filter{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 54px}
+.genre-chip{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 16px;border-radius:999px;font-size:.88rem;font-weight:700;cursor:pointer}
+.genre-chip:hover{border-color:var(--gold);color:var(--gold)}
+.genre-chip.active{background:var(--ink);border-color:var(--ink);color:white}
+.start-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:64px}
+.start-card{background:white;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:28px;box-shadow:0 12px 40px rgba(0,0,0,.05)}
+.start-card p{margin:12px 0 18px}
+.start-links{display:flex;flex-direction:column;gap:10px}
+@media(max-width:900px){.start-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.start-grid{grid-template-columns:1fr}}
