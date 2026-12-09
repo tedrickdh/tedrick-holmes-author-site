@@ -58,12 +58,18 @@
 /* ===== Scroll Reveal Animation ===== */
 
 .reveal {
-  opacity: 0;
-  transform: translateY(40px);
   transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
-.reveal.reveal-visible {
+/* Fail-safe: the hidden state applies only when ScrollAnimations has armed
+   the IntersectionObserver (html.reveal-armed). If the observer never runs,
+   reveal content simply stays visible. */
+html.reveal-armed .reveal {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+html.reveal-armed .reveal.reveal-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1715,3 +1721,29 @@ max-width:700px;
 .start-links{display:flex;flex-direction:column;gap:10px}
 @media(max-width:900px){.start-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.start-grid{grid-template-columns:1fr}}
+
+/* ===== 10/10 pass 2: interior heroes, speaking, journal, media kit =====
+   Interior page heroes sit under the fixed dark cinematic header, so the
+   hero is an intentional dark warm-brown band. Its eyebrow uses the light
+   accent #E3A49C: contrast vs the darkest hero stop #1D120C is ~8.8:1 and
+   vs the lightest stop #2B1A13 is ~8.2:1 — clearly readable. */
+.page-hero{
+  background:radial-gradient(circle at top,#2B1A13 0%,#241610 45%,#1D120C 100%);
+  color:#F6F2E9;
+}
+.page-hero .eyebrow{color:#E3A49C}
+.page-hero h1{color:#F6F2E9}
+.page-hero p,.page-hero .lead{color:#D8CBBF}
+.page-hero .tag-list span{border-color:rgba(246,242,233,.38);color:#F6F2E9}
+.page-hero .button.primary{background:#8C2F38;border-color:#8C2F38;color:#fff}
+.page-hero .button.secondary{border-color:#F6F2E9;color:#F6F2E9}
+.page-hero .button.secondary:hover{border-color:#E3A49C;color:#E3A49C}
+
+.topic-desc{display:block;font-weight:400;color:var(--muted);margin-top:6px}
+.speaking-formats{margin-top:26px}
+.speaking-photo{width:100%;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.08);margin-bottom:24px}
+.byline{font-weight:700;color:var(--gold);letter-spacing:.02em}
+.back-link{margin-top:34px}
+.media-kit{margin-top:70px}
+.media-cover-links{list-style:none;padding:0;margin:0}
+.media-cover-links li{margin-bottom:8px}

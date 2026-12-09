@@ -353,10 +353,6 @@ function Header() {
             Speaking
           </NavLink>
 
-          <NavLink to="/media" onClick={close}>
-            Media
-          </NavLink>
-
           <NavLink to="/contact" onClick={close}>
             Contact
           </NavLink>
@@ -394,7 +390,6 @@ function Footer() {
         <div>
           <h4>Connect</h4>
           <NavLink to="/speaking">Speaking</NavLink>
-          <NavLink to="/media">Media Kit</NavLink>
           <NavLink to="/contact">Contact</NavLink>
         </div>
         <div>
@@ -446,6 +441,9 @@ function WorkCard({ work }) {
         <span className="eyebrow light">{work.stage}</span>
         <h3>{work.title}</h3>
         <p>{work.summary}</p>
+        <div className="card-actions">
+          <NavLink to={`/books/${work.slug}`}><span className="text-link">Book details →</span></NavLink>
+        </div>
       </div>
     </article>
   );
@@ -463,6 +461,13 @@ function InWorksGrid({ works = worksInProgress }) {
 
 function ScrollAnimations() {
   useEffect(() => {
+    // Fail-safe: if IntersectionObserver is unavailable, content is never
+    // hidden in the first place (the hidden state is gated on the
+    // `reveal-armed` class, which is only added here).
+    if (!("IntersectionObserver" in window)) return;
+
+    document.documentElement.classList.add("reveal-armed");
+
     const elements = document.querySelectorAll(".reveal");
 
     const observer = new IntersectionObserver(
@@ -605,7 +610,7 @@ function HomePage() {
 </div>
 
 <SectionHeading
-    kicker="In the Works"
+    kicker="Coming Soon"
     title="Coming Soon"
     text="Six finished books, written and waiting their turn to publish — coming soon."
 />
@@ -700,7 +705,7 @@ function BooksPage() {
   const written = writtenBooks.filter(inGenre);
   const works = worksInProgress.filter(inGenre);
   return (
-    <PageShell kicker="The books" title="Every book — published, written, and in the works." intro="The full shelf: four published books, six coming soon, and the books still being built. Nothing held back, nothing singled out.">
+    <PageShell kicker="The books" title="Every book — published, written, and in the works." intro="The full shelf: four published books, six coming soon, and four in the works. Nothing held back, nothing singled out.">
       <WhereToStart />
       <div className="genre-filter" role="group" aria-label="Filter books by genre">
         {allGenres.map((genre) => (
@@ -715,7 +720,7 @@ function BooksPage() {
       )}
       {written.length > 0 && (
         <>
-          <SectionHeading kicker="In the Works" title="Coming Soon" />
+          <SectionHeading kicker="Coming Soon" title="Coming Soon" />
           <div className="books-grid">{written.map(book => <BookCard key={book.slug} book={book} />)}</div>
         </>
       )}
@@ -731,8 +736,9 @@ function BooksPage() {
 }
 
 function BookPage({ slug }) {
-  const book = books.find(item => item.slug === slug);
+  const book = [...books, ...worksInProgress].find(item => item.slug === slug);
   if (!book) return <NotFound />;
+  const tags = book.themes || [book.genre, book.eyebrow, book.stage].filter(Boolean);
   return (
     <main>
       <section className="page-hero book-detail-hero">
@@ -741,16 +747,18 @@ function BookPage({ slug }) {
           <div>
             <span className="eyebrow">{book.eyebrow}</span>
             <h1>{book.title}</h1>
-            <p className="lead">{book.long}</p>
+            <p className="lead">{book.long || book.summary}</p>
+            <p><strong>Author:</strong> Tedrick Holmes</p>
             <p><strong>Status:</strong> {book.status}</p>
+            {book.stage && <p><strong>Stage:</strong> {book.stage}</p>}
             {book.publisher && <p><strong>Publisher:</strong> {book.publisher}</p>}
             {book.meta && <p><strong>Details:</strong> {book.meta}</p>}
-            <div className="tag-list">{book.themes.map(theme => <span key={theme}>{theme}</span>)}</div>
+            <div className="tag-list">{tags.map(theme => <span key={theme}>{theme}</span>)}</div>
             <div className="button-row">{book.status === 'Published' && book.buyUrl ? <a className="button primary" href={book.buyUrl} target="_blank" rel="noreferrer">Buy on Amazon ↗</a> : <NavLink to="/contact"><span className="button primary">Get updates on this book</span></NavLink>}<NavLink to="/contact"><span className="button secondary">Media or rights inquiry</span></NavLink></div>
           </div>
         </div>
       </section>
-      <section className="section"><div className="container narrow"><span className="eyebrow">About the work</span><h2>What this story explores</h2><p>{book.summary}</p><p>Updates, release information, appearances, and related material can be added to this page as the project develops.</p></div></section>
+      <section className="section"><div className="container narrow"><span className="eyebrow">About the work</span><h2>What this story explores</h2>{book.long && <p>{book.summary}</p>}{book.status === 'Published' ? <p>“{book.title}” is published{book.publisher ? ` by ${book.publisher}` : ''}. Use the Buy on Amazon button above to get your copy, and follow related writing in the <NavLink to="/journal"><span className="text-link">Journal</span></NavLink>.</p> : book.status === 'Coming Soon' ? <p>“{book.title}” is a finished book, currently on its way to publication. Use the “Get updates on this book” button above to hear when it reaches the shelf.</p> : <p>“{book.title}” is in the works{book.stage ? ` — currently at the ${book.stage.toLowerCase()} stage` : ''}. Use the “Get updates on this book” button above to follow its progress.</p>}</div></section>
     </main>
   );
 }
@@ -949,6 +957,70 @@ function AboutPage() {
           </NavLink>
         </div>
       </section>
+
+      <section className="media-kit reveal">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">Media kit</span>
+            <h2>Resources for interviews, events, booksellers, and media.</h2>
+          </div>
+
+          <p>
+            Approved author information and promotional assets for partners,
+            interviewers, and event organizers.
+          </p>
+        </div>
+
+        <div className="media-grid">
+          <div className="media-card">
+            <h3>Short biography</h3>
+            <p>
+              Tedrick Holmes is a Houston-born author, retired Army veteran,
+              educator, and entrepreneur whose writing explores memory, family,
+              justice, community, and the lasting influence of place.
+            </p>
+          </div>
+
+          <div className="media-card">
+            <h3>Interview topics</h3>
+            <p>
+              Houston and place-based storytelling; military service; education
+              leadership; Black history; reparations and speculative fiction;
+              turning lived experience into story.
+            </p>
+          </div>
+
+          <div className="media-card">
+            <h3>Downloads &amp; covers</h3>
+            <p>
+              <a className="text-link" href="/images/tedrick-holmes.jpg" download>
+                Download headshot
+              </a>
+            </p>
+            <p>
+              Book covers live on each book&apos;s page — open a title to view
+              its cover:
+            </p>
+            <ul className="media-cover-links">
+              {publishedBooks.map((book) => (
+                <li key={book.slug}>
+                  <NavLink to={`/books/${book.slug}`}>
+                    <span className="text-link">{book.title} →</span>
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="callout">
+          <h2>Media or interview request</h2>
+          <p>Use the contact page and select “Media or interview.”</p>
+          <NavLink to="/contact">
+            <span className="button primary">Contact Tedrick →</span>
+          </NavLink>
+        </div>
+      </section>
     </PageShell>
   );
 }
@@ -964,19 +1036,19 @@ function JournalPage() {
 function JournalPostPage({ slug }) {
   const post = journalPosts.find(item => item.slug === slug);
   if (!post) return <NotFound />;
-  return <PageShell kicker={post.category} title={post.title} intro={post.excerpt}><article className="article-body">{post.body.map((p, i) => <p key={i}>{p}</p>)}</article></PageShell>;
+  return <PageShell kicker={post.category} title={post.title} intro={post.excerpt}><article className="article-body"><p className="byline">By Tedrick Holmes</p>{post.body.map((p, i) => <p key={i}>{p}</p>)}<p className="back-link"><NavLink to="/journal"><span className="text-link">← Back to Journal</span></NavLink></p></article></PageShell>;
 }
 
 function SpeakingPage() {
-  const topics = ['From military leadership to education and authorship','Writing place, memory, and community with honesty','Black stories beyond stereotypes','Technology, justice, and speculative fiction','Leadership, resilience, and reinvention'];
-  return <PageShell kicker="Speaking" title="Conversations that connect story, leadership, service, and community." intro="Tedrick is available for schools, universities, veteran groups, community events, panels, podcasts, and literary conversations."><div className="split-grid light-split"><div><h2>Possible topics</h2><ul className="topic-list">{topics.map(t => <li key={t}>{t}</li>)}</ul></div><div className="inquiry-card"><h3>Invite Tedrick</h3><p>Share your event date, audience, location, format, and what you want attendees to take away.</p><NavLink to="/contact"><span className="button primary">Start a speaking inquiry →</span></NavLink></div></div></PageShell>;
+  const topics = [
+    { title: 'From military leadership to education and authorship', description: 'How twenty years of Army leadership carried into classrooms, schools, and the writing life.' },
+    { title: 'Writing place, memory, and community with honesty', description: 'Telling the truth about the neighborhoods and people that shape us — without cleaning it up.' },
+    { title: 'Black stories beyond stereotypes', description: 'Characters and communities shown in full — humor, intelligence, conflict, tenderness, and possibility included.' },
+    { title: 'Technology, justice, and speculative fiction', description: 'How systems and technology raise questions of justice — and how fiction lets us follow those questions forward.' },
+    { title: 'Leadership, resilience, and reinvention', description: 'Leading through change, enduring hard seasons, and starting again in a new chapter.' },
+  ];
+  return <PageShell kicker="Speaking" title="Conversations that connect story, leadership, service, and community." intro="Tedrick is available for schools, universities, veteran groups, community events, panels, podcasts, and literary conversations."><div className="split-grid light-split"><div><h2>Possible topics</h2><ul className="topic-list">{topics.map(t => <li key={t.title}>{t.title}<span className="topic-desc">{t.description}</span></li>)}</ul><p className="speaking-formats"><strong>Formats:</strong> schools, universities, veteran groups, community events, panels, podcasts, and literary conversations.</p></div><div><img className="speaking-photo" src="/images/tedrick-holmes.jpg" alt="Tedrick Holmes" /><div className="inquiry-card"><h3>Invite Tedrick</h3><p>Share your event date, audience, location, format, and what you want attendees to take away.</p><NavLink to="/contact"><span className="button primary">Start a speaking inquiry →</span></NavLink></div></div></div></PageShell>;
 }
-
-function MediaPage() {
-  return <PageShell kicker="Media kit" title="Resources for interviews, events, booksellers, and media." intro="This page gives partners a fast place to find approved author information and promotional assets."><div className="media-grid"><MediaCard title="Short biography" text="Tedrick Holmes is a Houston-born author, retired Army veteran, educator, and entrepreneur whose writing explores memory, family, justice, community, and the lasting influence of place." /><MediaCard title="Interview topics" text="Houston and place-based storytelling; military service; education leadership; Black history; reparations and speculative fiction; turning lived experience into story." /><MediaCard title="Assets to add" text="Professional headshots, high-resolution book covers, event introduction, speaker sheet, press releases, and downloadable biography files." /></div><div className="callout"><h2>Media or interview request</h2><p>Use the contact page and select “Media or interview.”</p><NavLink to="/contact"><span className="button primary">Contact Tedrick →</span></NavLink></div></PageShell>;
-}
-
-function MediaCard({ title, text }) { return <div className="media-card"><h3>{title}</h3><p>{text}</p></div>; }
 
 function ContactPage() {
   const [sent, setSent] = useState(false);
@@ -1123,7 +1195,52 @@ function ContactPage() {
 function Newsletter() {
   const [email, setEmail] = useState('');
   const [joined, setJoined] = useState(false);
-  return <section className="newsletter"><div className="container newsletter-grid"><div><span className="eyebrow">Author updates</span><h2>Follow the stories as they grow.</h2><p>Book news, behind-the-scenes notes, events, and occasional essays.</p></div><form onSubmit={e => {e.preventDefault(); setJoined(true); setEmail('');}}><input required type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Email address" /><button type="submit">Join the list →</button>{joined && <small>Signup captured in the demo. Connect a newsletter provider before launch.</small>}</form></div></section>;
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setSending(true);
+    setJoined(false);
+    setError('');
+
+    try {
+      const body = new URLSearchParams({
+        name: 'Newsletter signup',
+        email: email.trim(),
+        reason: 'Author updates',
+        message: 'Please add me to the author updates list.',
+        source: 'tedrickholmes.com',
+      });
+
+      const response = await fetch(GOOGLE_FORM_ENDPOINT, {
+        method: 'POST',
+        body,
+      });
+
+      const responseText = await response.text();
+      let data;
+
+      try {
+        data = JSON.parse(responseText);
+      } catch {
+        throw new Error('Unreadable response.');
+      }
+
+      if (!data.success) {
+        throw new Error(data.message || 'Signup failed.');
+      }
+
+      setEmail('');
+      setJoined(true);
+    } catch {
+      setError('Something went wrong — please try again, or reach us through the contact page.');
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return <section className="newsletter"><div className="container newsletter-grid"><div><span className="eyebrow">Author updates</span><h2>Follow the stories as they grow.</h2><p>Book news, behind-the-scenes notes, events, and occasional essays.</p></div><form onSubmit={handleSubmit}><input required type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Email address" /><button type="submit" disabled={sending}>{sending ? 'Joining…' : 'Join the list →'}</button>{joined && <small role="status">You&apos;re on the list — welcome.</small>}{error && <small role="alert">{error}</small>}</form></div></section>;
 }
 
 function PageShell({ kicker, title, intro, children }) {
@@ -1142,13 +1259,13 @@ function AppRouter() {
     if (route === '/journal') return <JournalPage />;
     if (route.startsWith('/journal/')) return <JournalPostPage slug={route.split('/')[2]} />;
     if (route === '/speaking') return <SpeakingPage />;
-    if (route === '/media') return <MediaPage />;
+    if (route === '/media') return <AboutPage />;
     if (route === '/contact') return <ContactPage />;
     return <NotFound />;
   }, [route]);
   return (
   <>
-    <ScrollAnimations />
+    <ScrollAnimations key={route} />
     <Header />
     {page}
     <Footer />
