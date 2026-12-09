@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import './styles.css';
 import HomeHero from "./components/HomeHero";
 import MemoryProject from "./components/MemoryProject";
+import Book3D from "./components/Book3D";
 
 const AMAZON_AUTHOR_URL = 'https://www.amazon.com/Tedrick-Holmes/e/B0CHDWZK48';
 const GOOGLE_FORM_ENDPOINT =
@@ -12,7 +13,10 @@ const books = [
     slug: 'from-kitty-hawk',
     title: 'From Kitty Hawk',
     eyebrow: 'A literary coming-of-age novel',
-    status: 'Featured project',
+    status: 'Published',
+    publisher: 'Holmes Publishing',
+    meta: '250 pp · $16.99 · ISBN 9798188032203',
+    accent: '#8C2F38',
     cover: '/covers/from-kitty-hawk.png',
     fallback: 'FKH',
     summary:
@@ -23,25 +27,12 @@ const books = [
     buyUrl: AMAZON_AUTHOR_URL,
   },
   {
-    slug: 'inheritance-protocol',
-    title: 'The Inheritance Protocol',
-    eyebrow: 'Speculative fiction',
-    status: 'Featured project',
-    cover: '/covers/inheritance-protocol.png',
-    fallback: 'TIP',
-    summary:
-      'A science-fiction story about reparations, inheritance, power, and what happens when history becomes enforceable.',
-    long:
-      'The Inheritance Protocol asks a bold question: what would happen if a future system could calculate what nations, institutions, and families owe? The result is a story about justice, technology, identity, and the cost of receiving what history denied.',
-    themes: ['Science fiction', 'Reparations', 'Inheritance', 'Technology', 'Justice'],
-    buyUrl: AMAZON_AUTHOR_URL,
-  },
-  {
     slug: 'our-shades-of-black-history',
     title: 'Our Shades of Black History',
     eyebrow: 'Anthology contribution',
     status: 'Published',
     publisher: 'JumpTime Publishing',
+    accent: '#6E2C22',
     cover: '/covers/our-shades-of-black-history.png',
     fallback: 'OSBH',
     summary:
@@ -51,7 +42,184 @@ const books = [
     themes: ['Black history', 'Memoir', 'Service', 'Perseverance', 'Community'],
     buyUrl: AMAZON_AUTHOR_URL,
   },
+  {
+    slug: 'introductory-guide-to-autism',
+    title: 'Introductory Guide to Autism',
+    eyebrow: 'Nonfiction guide',
+    status: 'Published',
+    accent: '#2F5D62',
+    cover: null,
+    fallback: 'IGA',
+    summary:
+      'A published introductory guide to autism for families, educators, and anyone beginning the journey of understanding and support.',
+    long:
+      'Introductory Guide to Autism offers an accessible starting point for understanding autism — written for families, educators, and community members who want to support autistic children with knowledge, patience, and care.',
+    themes: ['Autism', 'Family guide', 'Education', 'Support'],
+    buyUrl: AMAZON_AUTHOR_URL,
+  },
+  {
+    slug: 'smart-money',
+    title: 'Smart Money',
+    subtitle: '10 Steps to Mastering Your Personal Finances',
+    eyebrow: 'Personal finance',
+    status: 'Published',
+    accent: '#1F3A5F',
+    cover: null,
+    fallback: 'SM',
+    summary:
+      'Smart Money: 10 Steps to Mastering Your Personal Finances — a published, plain-talk guide to taking control of your money, one step at a time.',
+    long:
+      'Smart Money lays out ten practical steps for mastering personal finances — the habits, decisions, and systems that move a household from getting by to getting ahead. Published on Kindle (ASIN B0BTW66BYN).',
+    themes: ['Personal finance', 'Budgeting', 'Saving', 'Financial literacy'],
+    buyUrl: AMAZON_AUTHOR_URL,
+  },
+  {
+    slug: 'inheritance-protocol',
+    title: 'The Inheritance Protocol',
+    eyebrow: 'Speculative fiction',
+    status: 'Coming Soon',
+    accent: '#3A1712',
+    cover: '/covers/inheritance-protocol.png',
+    fallback: 'TIP',
+    summary:
+      'The debt was never forgotten. It was recorded. In a future where a system can calculate exactly what nations, institutions, and families owe for the past, one inheritance becomes impossible to ignore — and collecting it will cost more than money.',
+    long:
+      'What if history sent a bill — itemized, verified, and enforceable? The Inheritance Protocol imagines a future system that can trace what was taken, what was promised, and what was never repaid, then follows the people who have to live with the answer. Part speculative thriller, part family reckoning, it asks who pays, who resists, and what justice costs the living. The story has grown into a trilogy: Book I, Book II — The Archive of Breath, and Book III — The Firewall Covenant.',
+    themes: ['Science fiction', 'Reparations', 'Inheritance', 'Technology', 'Justice'],
+    buyUrl: null,
+  },
+  {
+    slug: 'what-i-brought-with-me',
+    title: 'What I Brought With Me',
+    eyebrow: 'Literary fiction',
+    status: 'Coming Soon',
+    accent: '#4A3226',
+    cover: null,
+    fallback: 'WIBWM',
+    summary:
+      'Every journey starts at a gate. What do you carry through it? A literary novel about the weight we pack without choosing it — family, memory, old addresses, old wounds — and the long road toward the stop where a person finally decides what is theirs to set down.',
+    long:
+      'Some luggage you can see. The rest travels with you anyway. What I Brought With Me follows a life of departures and returns — gates passed, roads taken, rides that never came — and asks the question underneath all of it: what did you bring with you, who handed it to you, and what would your life look like if you finally put it down?',
+    themes: ['Memory', 'Family', 'Journey', 'Belonging'],
+    buyUrl: null,
+  },
+  {
+    slug: 'the-unbroken',
+    title: 'The Unbroken: Riders of the Forgotten',
+    eyebrow: 'Historical fantasy · Book One',
+    status: 'Coming Soon',
+    accent: '#5C3A21',
+    cover: null,
+    fallback: 'TU',
+    summary:
+      'The ground listens. And it remembers every rider history tried to forget. A historical fantasy of survival, loyalty, and time itself — where a band of riders crosses land that keeps its own record, and the past is never as far behind them as they think.',
+    long:
+      'They were written out of the story. They rode anyway. The Unbroken: Riders of the Forgotten — Book One of The Unbroken series — blends history and fantasy into a tale of riders the world moved past, bound by a code of loyalty and endurance, crossing ground that listens and remembers everything done on it. Some histories get buried. Theirs learned to ride.',
+    themes: ['Historical fantasy', 'Time', 'Survival', 'Loyalty', 'Memory'],
+    buyUrl: null,
+  },
+  {
+    slug: 'project-northstar',
+    title: 'Project Northstar: The Invitation',
+    eyebrow: 'Academy novel · Book 1',
+    status: 'Coming Soon',
+    accent: '#274156',
+    cover: null,
+    fallback: 'PN',
+    summary:
+      'The invitation was sealed. No return address. For one boy, the envelope is a door — to Northstar Academy, a school that selects its students in secret and tests them on something harder than grades: character.',
+    long:
+      'Nobody applies to Northstar Academy. You are chosen — and nobody tells you why. Project Northstar: The Invitation opens the series as one student steps through the academy gates into a world built on character, inquiry, service, and brotherhood, where every lesson hides a test and the first question is whether he belongs there at all.',
+    themes: ['Academy', 'Brotherhood', 'Coming of age', 'Character'],
+    buyUrl: null,
+  },
+  {
+    slug: 'the-roads-not-taken',
+    title: 'The Roads Not Taken',
+    eyebrow: 'Literary alternate-history novel',
+    status: 'Coming Soon',
+    accent: '#2E4038',
+    cover: null,
+    fallback: 'TRNT',
+    summary:
+      'History was never inevitable. It just looks that way afterward. Daniel steps off the life he knows and into the eras that might have been — a colonial shoreline, a 1930s main street, a present day that never happened — and every crossing home costs him a memory he can never get back.',
+    long:
+      'One turn. That is all history ever needed. The Roads Not Taken follows Daniel across branching lives and eras — each one built on a single moment where the world went the other way — in a literary alternate-history novel about choice, consequence, and the price of seeing how it could have gone. He can visit every road. He just cannot keep them all.',
+    themes: ['Alternate history', 'Memory', 'Choice', 'Identity'],
+    buyUrl: null,
+  },
+  {
+    slug: 'ai-for-teachers',
+    title: "AI for Teachers: The Complete Beginner's Guide",
+    eyebrow: 'Nonfiction · The AI Teacher Playbook (ATP-001)',
+    status: 'Coming Soon',
+    accent: '#7A4E1D',
+    cover: null,
+    fallback: 'AIT',
+    summary:
+      'AI is already in your classroom. The only question is whether it works for you. A plain-language, beginner-friendly guide that takes teachers from curious — or cautious — to confident, with practical ways to plan, teach, and save time every week.',
+    long:
+      "You do not need a technical background. You need a starting point. AI for Teachers: The Complete Beginner's Guide (the AI Teacher Playbook, ATP-001) walks teachers step by step through using AI practically and responsibly — planning lessons, building materials, and handling the everyday work that eats a teacher's evening.",
+    themes: ['Artificial intelligence', 'Teaching', 'EdTech', 'Practical guide'],
+    buyUrl: null,
+  },
 ];
+
+// In the Works — public shelf approved by the owner 2026-12-08. No covers on
+// file for these yet: they render as designed typographic 3D books.
+const worksInProgress = [
+  {
+    slug: 'claiming-our-power',
+    title: 'Claiming Our Power',
+    eyebrow: 'Nonfiction',
+    status: 'In the Works',
+    stage: 'Blueprint & outline',
+    accent: '#52211B',
+    cover: null,
+    fallback: 'COP',
+    summary:
+      'What does power look like when we claim it on purpose? A work of empowerment nonfiction in the making — strategies, history, and hard-won lessons for Black readers building on every front at once. Currently in blueprint, and being built to earn its title.',
+  },
+  {
+    slug: 'the-ancestral-paradox',
+    title: 'The Ancestral Paradox',
+    eyebrow: 'Science-fantasy series',
+    status: 'In the Works',
+    stage: 'Foundation package',
+    accent: '#232946',
+    cover: null,
+    fallback: 'TAP',
+    summary:
+      'The universe remembers what history forgets. A Black-centered science-fantasy series in foundation — ancestors, paradox, and a cosmos where the past is not past at all. The world, cast, and series architecture are built; the manuscript comes next.',
+  },
+  {
+    slug: 'holmes-family-reunion-book',
+    title: 'Holmes Family Reunion Book',
+    eyebrow: 'Family history',
+    status: 'In the Works',
+    stage: 'In progress — partial',
+    accent: '#6B4226',
+    cover: null,
+    fallback: 'HFRB',
+    summary:
+      'Every family has stories that only get told at the reunion. This one is being written down — a keepsake in progress, gathered from photographs, slides, and the memories of the people who lived them, before any of it is lost.',
+  },
+  {
+    slug: 'untitled-memoir',
+    title: 'Untitled Memoir',
+    eyebrow: 'Memoir',
+    status: 'In the Works',
+    stage: 'Partial draft',
+    accent: '#41444B',
+    cover: null,
+    fallback: 'UM',
+    summary:
+      'A life, told plainly. A memoir in progress — Army years, classrooms, businesses, and the road between them — drawn from a personal draft begun in 2023.',
+  },
+];
+
+const publishedBooks = books.filter((book) => book.status === 'Published');
+const writtenBooks = books.filter((book) => book.status !== 'Published');
 
 const journalPosts = [
   {
@@ -184,10 +352,10 @@ function Header() {
           </a>
         </nav>
 
-        <NavLink to="/books/from-kitty-hawk" onClick={close}>
+        <NavLink to="/books" onClick={close}>
           <span className="header-project-link">
-            <small>Featured story</small>
-            <strong>From Kitty Hawk →</strong>
+            <small>The full shelf</small>
+            <strong>All the books →</strong>
           </span>
         </NavLink>
       </div>
@@ -225,19 +393,6 @@ function Footer() {
   );
 }
 
-function CoverImage({ book, large = false }) {
-  const [failed, setFailed] = useState(false);
-  return (
-    <div className={`cover-wrap ${large ? 'large' : ''}`}>
-      {!failed ? (
-        <img src={book.cover} alt={`${book.title} cover`} onError={() => setFailed(true)} />
-      ) : (
-        <div className="cover-fallback"><span>{book.fallback}</span><small>{book.title}</small></div>
-      )}
-    </div>
-  );
-}
-
 function BookCard({ book }) {
   return (
     <article
@@ -250,20 +405,48 @@ function BookCard({ book }) {
     card.style.setProperty("--y", `${e.clientY - rect.top}px`);
   }}
 >
-      <CoverImage book={book} />
+      <div className="book-card-cover">
+        <Book3D book={book} />
+      </div>
       <div className="book-card-copy">
         <span className="eyebrow">{book.status}</span>
         <h3>{book.title}</h3>
+        {book.subtitle && <p className="book-subtitle">{book.subtitle}</p>}
         <p>{book.summary}</p>
         {book.publisher && <p><strong>Publisher:</strong> {book.publisher}</p>}
+        {book.meta && <p className="book-meta">{book.meta}</p>}
         <div className="card-actions">
           <NavLink to={`/books/${book.slug}`}><span className="text-link">Book details →</span></NavLink>
-          <a href={book.buyUrl} target="_blank" rel="noreferrer">Amazon ↗</a>
+          {book.buyUrl && <a href={book.buyUrl} target="_blank" rel="noreferrer">Amazon ↗</a>}
         </div>
       </div>
     </article>
   );
 }
+
+function WorkCard({ work }) {
+  return (
+    <article className="work-card">
+      <Book3D book={work} />
+      <div className="work-card-copy">
+        <span className="eyebrow light">{work.stage}</span>
+        <h3>{work.title}</h3>
+        <p>{work.summary}</p>
+      </div>
+    </article>
+  );
+}
+
+function InWorksGrid() {
+  return (
+    <div className="works-grid">
+      {worksInProgress.map((work) => (
+        <WorkCard key={work.slug} work={work} />
+      ))}
+    </div>
+  );
+}
+
 function ScrollAnimations() {
   useEffect(() => {
     const elements = document.querySelectorAll(".reveal");
@@ -288,228 +471,6 @@ function ScrollAnimations() {
 
   return null;
 }
-function LanternIcon() {
-  return (
-    <svg
-      className="lantern-svg"
-      viewBox="0 0 180 260"
-      role="img"
-      aria-label="Glowing lantern"
-    >
-      <defs>
-        <radialGradient id="lanternLight" cx="50%" cy="45%" r="55%">
-          <stop offset="0%" stopColor="#F7E3DC" />
-          <stop offset="45%" stopColor="#D89A9E" />
-          <stop offset="100%" stopColor="#8C2F38" />
-        </radialGradient>
-
-        <linearGradient id="lanternFrame" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#52211B" />
-          <stop offset="50%" stopColor="#2A1210" />
-          <stop offset="100%" stopColor="#6E2C22" />
-        </linearGradient>
-
-        <filter id="lanternGlow" x="-150%" y="-150%" width="400%" height="400%">
-          <feGaussianBlur stdDeviation="12" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-
-      <path
-        className="lantern-handle"
-        d="M52 65C52 17 128 17 128 65"
-        fill="none"
-        stroke="url(#lanternFrame)"
-        strokeWidth="10"
-        strokeLinecap="round"
-      />
-
-      <path
-        d="M49 66H131L143 94H37L49 66Z"
-        fill="url(#lanternFrame)"
-      />
-
-      <rect
-        x="42"
-        y="91"
-        width="96"
-        height="116"
-        rx="18"
-        fill="#120C09"
-        stroke="#4A1D1A"
-        strokeWidth="7"
-      />
-
-      <rect
-        className="lantern-light"
-        x="57"
-        y="106"
-        width="66"
-        height="86"
-        rx="20"
-        fill="url(#lanternLight)"
-        filter="url(#lanternGlow)"
-      />
-
-      <path
-        d="M37 205H143L132 230H48L37 205Z"
-        fill="url(#lanternFrame)"
-      />
-
-      <rect
-        x="77"
-        y="228"
-        width="26"
-        height="14"
-        rx="5"
-        fill="#2A1210"
-      />
-
-      <path
-        d="M48 96L60 204M132 96L120 204"
-        stroke="#5E2320"
-        strokeWidth="5"
-        opacity="0.8"
-      />
-    </svg>
-  );
-}
-
-function CinematicHero() {
-  const heroRef = useRef(null);
-
-  useEffect(() => {
-    const hero = heroRef.current;
-
-    if (!hero) {
-      return undefined;
-    }
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReducedMotion) {
-      return undefined;
-    }
-
-    const handlePointerMove = (event) => {
-      const rect = hero.getBoundingClientRect();
-
-      const relativeX = (event.clientX - rect.left) / rect.width;
-      const relativeY = (event.clientY - rect.top) / rect.height;
-
-      const x = (relativeX - 0.5) * 2;
-      const y = (relativeY - 0.5) * 2;
-
-      hero.style.setProperty("--pointer-x", x.toFixed(3));
-      hero.style.setProperty("--pointer-y", y.toFixed(3));
-    };
-
-    const resetPointer = () => {
-      hero.style.setProperty("--pointer-x", "0");
-      hero.style.setProperty("--pointer-y", "0");
-    };
-
-    hero.addEventListener("pointermove", handlePointerMove);
-    hero.addEventListener("pointerleave", resetPointer);
-
-    return () => {
-      hero.removeEventListener("pointermove", handlePointerMove);
-      hero.removeEventListener("pointerleave", resetPointer);
-    };
-  }, []);
-
-  const scrollToStories = () => {
-    document
-      .getElementById("featured-work")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  return (
-    <section
-      ref={heroRef}
-      className="hero cinematic-hero"
-      aria-labelledby="home-hero-title"
-    >
-      <div className="hero-sky" aria-hidden="true" />
-      <div className="hero-stars hero-stars-far" aria-hidden="true" />
-      <div className="hero-stars hero-stars-near" aria-hidden="true" />
-
-      <div className="hero-horizon" aria-hidden="true">
-        <div className="horizon-building building-one" />
-        <div className="horizon-building building-two" />
-        <div className="horizon-building building-three" />
-        <div className="horizon-building building-four" />
-        <div className="horizon-building building-five" />
-      </div>
-
-      <div className="hero-fog fog-back" aria-hidden="true" />
-      <div className="hero-fog fog-front" aria-hidden="true" />
-      <div className="hero-gradient" aria-hidden="true" />
-
-      <div className="hero-lantern" aria-hidden="true">
-        <div className="lantern-aura" />
-        <div className="lantern-swing">
-          <LanternIcon />
-        </div>
-      </div>
-
-      <div className="container hero-grid cinematic-hero-grid">
-        <div className="hero-copy cinematic-copy">
-          <span className="eyebrow hero-eyebrow">
-            Houston-born writer · Army veteran · Educator
-          </span>
-
-          <h1 id="home-hero-title">
-            Stories built
-            <span>from memory.</span>
-          </h1>
-
-          <p>
-            Every neighborhood leaves fingerprints. Every family carries
-            history. Every generation inherits something.
-          </p>
-
-          <div className="button-row">
-            <NavLink to="/books">
-              <span className="button primary">Enter the stories →</span>
-            </NavLink>
-
-            <NavLink to="/about">
-              <span className="button secondary hero-secondary-button">
-                Meet Tedrick
-              </span>
-            </NavLink>
-          </div>
-        </div>
-
-        <div className="featured-stack cinematic-book hero-featured-book">
-          <div className="book-light" aria-hidden="true" />
-
-          <CoverImage book={books[0]} large />
-
-          <div className="floating-quote">
-            “The places that shape us deserve to be remembered honestly.”
-          </div>
-        </div>
-      </div>
-
-      <button
-        className="scroll-indicator"
-        type="button"
-        onClick={scrollToStories}
-        aria-label="Scroll to featured books"
-      >
-        <span className="scroll-line" />
-        <span className="scroll-label">Discover</span>
-      </button>
-    </section>
-  );
-}
 function StoryQuote() {
   return (
     <section className="story-quote reveal" aria-label="Author quote">
@@ -526,60 +487,6 @@ function StoryQuote() {
         </blockquote>
 
         <p>— Tedrick Holmes</p>
-      </div>
-    </section>
-  );
-}
-function FeaturedBook() {
-  const book = books[0];
-
-  return (
-    <section className="featured-bookcase reveal">
-      <div className="container featured-book-layout">
-
-        <div className="featured-book-cover">
-          <CoverImage book={book} large />
-        </div>
-
-        <div className="featured-book-copy">
-
-          <span className="eyebrow">
-            Featured Novel
-          </span>
-
-          <h2>{book.title}</h2>
-
-          <p className="lead">
-            {book.long}
-          </p>
-
-          <div className="tag-list">
-            {book.themes.map(theme => (
-              <span key={theme}>{theme}</span>
-            ))}
-          </div>
-
-          <div className="button-row">
-
-            <NavLink to={`/books/${book.slug}`}>
-              <span className="button primary">
-                Explore the Story →
-              </span>
-            </NavLink>
-
-            <a
-              href={book.buyUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="button secondary"
-            >
-              Amazon ↗
-            </a>
-
-          </div>
-
-        </div>
-
       </div>
     </section>
   );
@@ -662,27 +569,52 @@ function AuthorJourney() {
 function HomePage() {
   return (
     <>
-     <HomeHero book={books[0]} />
+     <HomeHero books={books} />
 
 <StoryQuote />
 
 <section className="section" id="featured-work">
         <div className="container">
-          <FeaturedBook />
-
 <SectionHeading
-    kicker="More Stories"
-    title="Explore the collection"
+    kicker="Published"
+    title="On the shelf now"
+    text="Four published books — every one of them, side by side. No single spotlight."
 />
 
 <div className="books-grid">
-    {books.slice(1).map(book => (
+    {publishedBooks.map(book => (
         <BookCard
             key={book.slug}
             book={book}
         />
     ))}
 </div>
+
+<SectionHeading
+    kicker="In the Works"
+    title="Coming Soon"
+    text="Six finished books, written and waiting their turn to publish — coming soon."
+/>
+
+<div className="books-grid">
+    {writtenBooks.map(book => (
+        <BookCard
+            key={book.slug}
+            book={book}
+        />
+    ))}
+</div>
+        </div>
+      </section>
+
+      <section className="section in-works-section">
+        <div className="container">
+          <SectionHeading
+            kicker="In the Works"
+            title="What Tedrick is building next"
+            text="Books in progress — blueprints, foundations, and partial drafts on their way to the shelf."
+          />
+          <InWorksGrid />
         </div>
       </section>
 
@@ -715,8 +647,13 @@ function SectionHeading({ kicker, title, text }) {
 
 function BooksPage() {
   return (
-    <PageShell kicker="The books" title="Stories built from memory, history, imagination, and lived experience." intro="Explore Tedrick Holmes’s featured fiction, speculative work, and published anthology contribution.">
-      <div className="books-grid">{books.map(book => <BookCard key={book.slug} book={book} />)}</div>
+    <PageShell kicker="The books" title="Every book — published, written, and in the works." intro="The full shelf: four published books, six coming soon, and the books still being built. Nothing held back, nothing singled out.">
+      <SectionHeading kicker="Published" title="On the shelf now" />
+      <div className="books-grid">{publishedBooks.map(book => <BookCard key={book.slug} book={book} />)}</div>
+      <SectionHeading kicker="In the Works" title="Coming Soon" />
+      <div className="books-grid">{writtenBooks.map(book => <BookCard key={book.slug} book={book} />)}</div>
+      <SectionHeading kicker="In the Works" title="Still being built" />
+      <InWorksGrid />
     </PageShell>
   );
 }
@@ -728,14 +665,16 @@ function BookPage({ slug }) {
     <main>
       <section className="page-hero book-detail-hero">
         <div className="container book-detail-grid">
-          <CoverImage book={book} large />
+          <div className="book-detail-cover"><Book3D book={book} large /></div>
           <div>
             <span className="eyebrow">{book.eyebrow}</span>
             <h1>{book.title}</h1>
             <p className="lead">{book.long}</p>
+            <p><strong>Status:</strong> {book.status}</p>
             {book.publisher && <p><strong>Publisher:</strong> {book.publisher}</p>}
+            {book.meta && <p><strong>Details:</strong> {book.meta}</p>}
             <div className="tag-list">{book.themes.map(theme => <span key={theme}>{theme}</span>)}</div>
-            <div className="button-row"><a className="button primary" href={book.buyUrl} target="_blank" rel="noreferrer">View on Amazon ↗</a><NavLink to="/contact"><span className="button secondary">Media or rights inquiry</span></NavLink></div>
+            <div className="button-row">{book.buyUrl ? <a className="button primary" href={book.buyUrl} target="_blank" rel="noreferrer">View on Amazon ↗</a> : <NavLink to="/contact"><span className="button primary">Ask about release updates</span></NavLink>}<NavLink to="/contact"><span className="button secondary">Media or rights inquiry</span></NavLink></div>
           </div>
         </div>
       </section>
