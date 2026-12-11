@@ -10,6 +10,26 @@ const GOOGLE_FORM_ENDPOINT =
 
 const books = [
   {
+    slug: 'beyond-the-prompt',
+    genre: 'Business & AI',
+    title: 'Beyond the Prompt',
+    subtitle: 'Stop Using AI Like a Search Engine: How to Build Real Systems With an AI Team You Lead',
+    eyebrow: 'Book 1 of the Beyond the Prompt series',
+    status: 'Published',
+    publisher: 'Holmes Publishing',
+    meta: 'Kindle $9.99 · Paperback $19.99',
+    accent: '#C9A227',
+    cover: '/covers/beyond-the-prompt.jpg',
+    fallback: 'BTP',
+    summary:
+      'Stop using AI like a search engine. Start using it like a team you lead. Book 1 of the Beyond the Prompt series shows how to build real systems with an AI team — with you in charge.',
+    long:
+      'Beyond the Prompt is Book 1 of the Beyond the Prompt series. Its premise is simple: stop using AI like a search engine, and start using it like a team you lead. Tedrick Holmes lays out how to define the work, organize an AI team around it, and build systems that hold up in the real world — the same approach behind his work in education, publishing, and operations.',
+    themes: ['Artificial intelligence', 'AI teams', 'Systems', 'Productivity', 'Leadership'],
+    buyUrl: 'https://www.amazon.com/dp/B0HVKBDQQZ',
+    buyLabel: 'Available now on Amazon',
+  },
+  {
     slug: 'from-kitty-hawk',
     genre: 'Literary Fiction',
     title: 'From Kitty Hawk',
@@ -426,7 +446,7 @@ function BookCard({ book }) {
         {book.meta && <p className="book-meta">{book.meta}</p>}
         <div className="card-actions">
           <NavLink to={`/books/${book.slug}`}><span className="text-link">Book details →</span></NavLink>
-          {book.status === 'Published' && book.buyUrl && <a href={book.buyUrl} target="_blank" rel="noreferrer">Buy on Amazon ↗</a>}
+          {book.status === 'Published' && book.buyUrl && <a href={book.buyUrl} target="_blank" rel="noreferrer">{book.buyLabel || 'Buy on Amazon'} ↗</a>}
         </div>
       </div>
     </article>
@@ -588,6 +608,12 @@ function AuthorJourney() {
 function HomePage() {
   return (
     <>
+     <div className="announcement-bar">
+       <div className="container">
+         <p>New book — Beyond the Prompt, Book 1: now available on Amazon. <a href="https://www.amazon.com/dp/B0HVKBDQQZ" target="_blank" rel="noreferrer">Get it on Amazon ↗</a></p>
+       </div>
+     </div>
+
      <HomeHero books={books} />
 
 <StoryQuote />
@@ -754,7 +780,7 @@ function BookPage({ slug }) {
             {book.publisher && <p><strong>Publisher:</strong> {book.publisher}</p>}
             {book.meta && <p><strong>Details:</strong> {book.meta}</p>}
             <div className="tag-list">{tags.map(theme => <span key={theme}>{theme}</span>)}</div>
-            <div className="button-row">{book.status === 'Published' && book.buyUrl ? <a className="button primary" href={book.buyUrl} target="_blank" rel="noreferrer">Buy on Amazon ↗</a> : <NavLink to="/contact"><span className="button primary">Get updates on this book</span></NavLink>}<NavLink to="/contact"><span className="button secondary">Media or rights inquiry</span></NavLink></div>
+            <div className="button-row">{book.status === 'Published' && book.buyUrl ? <a className="button primary" href={book.buyUrl} target="_blank" rel="noreferrer">{book.buyLabel || 'Buy on Amazon'} ↗</a> : <NavLink to="/contact"><span className="button primary">Get updates on this book</span></NavLink>}<NavLink to="/contact"><span className="button secondary">Media or rights inquiry</span></NavLink></div>
           </div>
         </div>
       </section>

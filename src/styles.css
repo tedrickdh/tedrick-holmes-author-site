@@ -1749,3 +1749,6 @@ max-width:700px;
 .media-kit{margin-top:70px}
 .media-cover-links{list-style:none;padding:0;margin:0}
 .media-cover-links li{margin-bottom:8px}
+.announcement-bar{background:var(--gold,#C9A227);color:#1A0F0D;text-align:center;padding:10px 0;font-weight:600}
+.announcement-bar p{margin:0}
+.announcement-bar a{color:#1A0F0D;text-decoration:underline;font-weight:700}
