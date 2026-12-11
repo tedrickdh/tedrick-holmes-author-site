@@ -131,8 +131,8 @@ export default function HomeHero({ books }) {
 
           <p>
             Every neighborhood leaves fingerprints. Every family carries
-            history. Every generation inherits something. Ten books written —
-            four published, six complete and on their way.
+            history. Every generation inherits something. Eleven books written —
+            five published, six complete and on their way.
           </p>
 
           <div className="button-row">
