@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calm First: A New RBT's First Escalation — Branching Scenario by Tedrick Holmes</title>
+<style>
+  :root{--navy:#0F2040;--gold:#C9A227;--cream:#FAF6EC;--ink:#1c2430;--muted:#5a6572;--ok:#1e7a34;--bad:#b3261e;--warn:#9a6a00;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink)}
+  header{background:var(--navy);color:var(--cream);padding:22px 28px;border-bottom:5px solid var(--gold)}
+  header h1{margin:0 0 6px;font-size:1.5rem}
+  header p{margin:0;color:#d8cfae;font-size:.95rem}
+  main{max-width:820px;margin:0 auto;padding:26px 22px 44px}
+  .card{background:var(--card);border:1px solid #e3dcc4;border-radius:12px;padding:26px 30px;box-shadow:0 2px 10px rgba(15,32,64,.06)}
+  .kicker{color:var(--gold);font-weight:bold;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem;margin:0 0 6px}
+  h2{color:var(--navy);margin-top:0}
+  .scene{background:#f3efe0;border-left:5px solid var(--gold);padding:14px 18px;border-radius:0 8px 8px 0;margin-bottom:18px}
+  .choice{display:block;width:100%;text-align:left;background:#eef1f6;border:1px solid #d4dbe6;border-radius:9px;padding:13px 16px;margin:0 0 10px;font:inherit;font-size:1rem;cursor:pointer;color:var(--ink)}
+  .choice:hover{background:#e2e9f4;border-color:var(--navy)}
+  .choice b{color:var(--navy)}
+  .feedback{display:none;padding:13px 16px;border-radius:8px;margin:6px 0 14px;font-size:.97rem}
+  .feedback.show{display:block}
+  .feedback.good{background:#e6f4ea;border:1px solid var(--ok)}
+  .feedback.mid{background:#fdf3d7;border:1px solid var(--warn)}
+  .feedback.poor{background:#fdecea;border:1px solid var(--bad)}
+  .btn{background:var(--navy);color:var(--cream);border:none;border-radius:8px;padding:11px 22px;font:inherit;cursor:pointer}
+  .btn:hover{background:#1a3565}
+  .btn.gold{background:var(--gold);color:var(--navy);font-weight:bold}
+  .ending{text-align:center;padding:10px 0}
+  .badge{display:inline-block;border-radius:24px;padding:7px 22px;font-weight:bold;letter-spacing:.05em;margin-bottom:12px}
+  .badge.great{background:#e6f4ea;border:2px solid var(--ok);color:var(--ok)}
+  .badge.okay{background:#fdf3d7;border:2px solid var(--warn);color:var(--warn)}
+  .badge.unsafe{background:#fdecea;border:2px solid var(--bad);color:var(--bad)}
+  .path{background:#f7f4e8;border:1px dashed #cfc493;border-radius:8px;padding:12px 16px;text-align:left;font-size:.93rem;margin:16px 0}
+  .progress{height:8px;background:#e7dfc2;border-radius:6px;overflow:hidden;margin-bottom:16px}
+  .progress i{display:block;height:100%;background:var(--gold);width:12%}
+  footer{max-width:820px;margin:0 auto;padding:0 22px 30px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Calm First: A New RBT's First Escalation</h1>
+  <p>A branching practice scenario for new Registered Behavior Technicians · Designed by Tedrick Holmes, M.Ed. · Portfolio Sample 2</p>
+</header>
+<main>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+  <div class="card" id="stage" aria-live="polite"></div>
+</main>
+<footer>Fictional client and setting; no real student or client data. General training content for portfolio demonstration — in a real deployment, clinical protocols are set by the supervising BCBA. Scoring is off by design: this is practice, not assessment.</footer>
+
+<script>
+const NODES = {
+setup:{kicker:'The setup', title:'Week 3, Tuesday, 10:15 a.m.', scene:`You are <strong>Jordan</strong>, a Registered Behavior Technician in your third week on the job. Your client <strong>"M"</strong> (age 8) is working on a math worksheet — a known hard task. Your BCBA is in the building, but not in the room.`,
+  prompt:'M pushes the worksheet off the desk and starts crying loudly. What do you do first?',
+  choices:[
+    {t:'<b>A.</b> Say "You still have to finish — no iPad until it\u2019s done," and slide the worksheet back.', fb:'Demanding the demand during rising behavior usually adds fuel. The demand can wait 60 seconds; safety and calm cannot.', tone:'poor', next:'n2a'},
+    {t:'<b>B.</b> Lower your voice, get to M\u2019s level, and say "You\u2019re safe. I\u2019m here." Move the worksheet out of reach.', fb:'Correct first move: reduce demands, increase calm presence, remove the trigger item without making it a prize.', tone:'good', next:'n2b'},
+    {t:'<b>C.</b> Offer the iPad immediately "to calm down."', fb:'It worked — this time. But if escape plus a preferred item reliably follow escalation, escalation gets reinforced. Calm first, then a planned path back.', tone:'mid', next:'n2c'}
+  ]},
+n2a:{kicker:'Escalation rises', title:'M is standing. The chair is tipped.', scene:'M stands up and knocks over a chair. Other students are watching. Your voice stayed firm, but the room just got louder.',
+  prompt:'What now?',
+  choices:[
+    {t:'<b>A.</b> Physically guide M back to the chair by the arm.', fb:'Never use physical guidance outside your training and the client\u2019s plan.', tone:'poor', next:'end_unsafe'},
+    {t:'<b>B.</b> Move the other students back, clear the area, keep your voice calm, and signal your BCBA / support.', fb:'Right: safety of everyone first, dignity for M, support on the way.', tone:'good', next:'n3'}
+  ]},
+n2b:{kicker:'De-escalating', title:'M is seated. The crying is slowing.', scene:'M is still crying, but seated, and the volume is coming down. The worksheet is out of reach. The room is watching you decide what "calm" earns.',
+  prompt:'What do you do?',
+  choices:[
+    {t:'<b>A.</b> Immediately re-present the worksheet: "Okay, back to work."', fb:'Too fast. Re-demanding at the first quiet second is the most common rookie trigger.', tone:'poor', next:'n2a'},
+    {t:'<b>B.</b> Offer a choice of two calm options (water / break corner), then a tiny first step back: "Just problem 1, then break."', fb:'Choice restores control; a small first step makes the return doable.', tone:'good', next:'n3'}
+  ]},
+n2c:{kicker:'Calm — at a price', title:'M is calm on the iPad. Ten minutes have passed.', scene:'The room is quiet. M is happily on the iPad, and the worksheet is still on the floor. Your session has 25 minutes left.',
+  prompt:'What do you do?',
+  choices:[
+    {t:'<b>A.</b> Let it ride — a calm room is a good room.', fb:'No one was hurt, but M learned escalation \u2192 escape + iPad, and lost instruction. Document it and tell your BCBA so the plan, not the moment, decides next time.', tone:'mid', next:'end_okay_ipad'},
+    {t:'<b>B.</b> Transition with a warning and a small first step back to work; the iPad is earned again at the scheduled break.', fb:'Planned return, honest schedule — that is how calm and learning coexist.', tone:'good', next:'n3'}
+  ]},
+n3:{kicker:'The last five minutes', title:'M finished a reduced task and earned a break.', scene:'It worked out — a smaller task, completed, break earned. The session ends in five minutes and the room is settled.',
+  prompt:'Last decision of the session:',
+  choices:[
+    {t:'<b>A.</b> Head out — it ended well, nothing to write up.', fb:'Behavior data is the job. An undocumented escalation is a plan that can\u2019t improve.', tone:'mid', next:'end_okay_data'},
+    {t:'<b>B.</b> Record ABC data — Antecedent: hard worksheet demand · Behavior: pushed materials, crying, standing · Consequence: demand reduced, choice offered, support called — and flag it for your BCBA.', fb:'That record is how a BCBA adjusts the plan. Calm, safe, documented — the full job.', tone:'good', next:'end_great'}
+  ]},
+end_unsafe:{ending:'unsafe', badge:'ENDING — UNSAFE', title:'That is the one move you cannot make.',
+  body:'Physical intervention outside the client\u2019s plan and your training puts M, the other students, and you at risk — and it ends the learning for everyone. The safe sequence is always: clear space, calm voice, call for support.',
+  recap:'<strong>Unsafe</strong> = physical intervention outside plan/training.'},
+end_okay_ipad:{ending:'okay', badge:'ENDING — OKAY, NOT GREAT', title:'Safe room. Expensive lesson.',
+  body:'Nobody was hurt, and the room stayed calm — but the pattern taught today is "escalation makes hard work disappear and brings the iPad." Tomorrow\u2019s escalation is already scheduled. The fix is a planned return and a note to your BCBA.',
+  recap:'<strong>Okay</strong> = safe, but a learning gap.'},
+end_okay_data:{ending:'okay', badge:'ENDING — OKAY, NOT GREAT', title:'Good session. Missing record.',
+  body:'You handled the behavior well — and then the most important part of the job didn\u2019t happen. Without ABC data, your BCBA can\u2019t adjust the plan, and the next RBT walks into the same worksheet blind.',
+  recap:'<strong>Okay</strong> = safe, but a data gap.'},
+end_great:{ending:'great', badge:'ENDING — GREAT', title:'Calm, safe, documented. The full job.',
+  body:'You reduced demands instead of raising them, protected everyone\u2019s safety and M\u2019s dignity, built a planned path back to work, and left the data your BCBA needs to make the plan better. That is the standard.',
+  recap:'<strong>Great</strong> = calm first, safety, planned return, ABC data to the BCBA.'}
+};
+const ORDER = ['setup','n1','n2','n3','end'];
+let path = [];
+function progressFor(id){
+  if(id==='setup') return 15;
+  if(id.startsWith('n2')) return 45;
+  if(id==='n3') return 72;
+  if(id.startsWith('end')) return 100;
+  return 30;
+}
+function show(id){
+  const n = NODES[id];
+  document.getElementById('prog').style.width = progressFor(id)+'%';
+  const stage = document.getElementById('stage');
+  if(n.ending){
+    stage.innerHTML = `<div class="ending"><span class="badge ${n.ending}">${n.badge}</span>
+      <h2>${n.title}</h2><p>${n.body}</p>
+      <div class="path"><strong>Your path:</strong><br>${path.map((p,i)=>`${i+1}. ${p}`).join('<br>')}<br><br>${n.recap}</div>
+      <button class="btn gold" onclick="restart()">Run it again — try a different first move</button></div>`;
+    return;
+  }
+  stage.innerHTML = `<p class="kicker">${n.kicker}</p><h2>${n.title}</h2>
+    <div class="scene"><p>${n.scene}</p></div>
+    <p><strong>${n.prompt}</strong></p>
+    <div id="choices">${n.choices.map((c,i)=>`<button class="choice" onclick="choose('${id}',${i})">${c.t}</button>`).join('')}</div>
+    <div class="feedback" id="fb" role="status"></div>
+    <div id="nextwrap"></div>`;
+}
+function choose(id, i){
+  const c = NODES[id].choices[i];
+  path.push(c.t.replace(/<[^>]+>/g,''));
+  document.querySelectorAll('#choices .choice').forEach(b=>b.disabled=true);
+  const fb = document.getElementById('fb');
+  fb.className = 'feedback show ' + c.tone;
+  fb.innerHTML = '<strong>Feedback:</strong> ' + c.fb;
+  document.getElementById('nextwrap').innerHTML = `<button class="btn" onclick="show('${c.next}')">Continue \u2192</button>`;
+}
+function restart(){ path = []; show('setup'); }
+show('setup');
+</script>
+</body>
+</html>
