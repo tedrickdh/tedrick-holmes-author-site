@@ -5,55 +5,86 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Literacy for Teachers: Prompt It, Check It, Protect It — Tedrick Holmes</title>
 <style>
-  :root{--navy:#0F2040;--gold:#C9A227;--cream:#FAF6EC;--ink:#1c2430;--muted:#5a6572;--ok:#1e7a34;--bad:#b3261e;--card:#ffffff}
+  :root{--navy:#0F2040;--navy2:#1a3565;--gold:#C9A227;--cream:#FAF6EC;--ink:#1c2430;--muted:#5a6572;--ok:#1e7a34;--bad:#b3261e;--warn:#9a6a00;--card:#fff}
   *{box-sizing:border-box}
   body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink)}
-  header{background:var(--navy);color:var(--cream);padding:22px 28px;border-bottom:5px solid var(--gold)}
-  header h1{margin:0 0 6px;font-size:1.55rem;line-height:1.25}
-  header p{margin:0;color:#d8cfae;font-size:.95rem}
-  .layout{display:flex;max-width:1080px;margin:0 auto;min-height:70vh}
-  nav{width:230px;flex:0 0 230px;padding:22px 14px}
-  nav button{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:8px;padding:9px 11px;margin-bottom:4px;font:inherit;font-size:.92rem;cursor:pointer;color:var(--ink)}
-  nav button:hover{background:#efe7cf}
-  nav button.active{background:var(--navy);color:var(--cream)}
-  nav button .done{color:var(--gold);font-weight:bold}
-  main{flex:1;padding:26px 30px 40px}
-  .screen{display:none;background:var(--card);border:1px solid #e3dcc4;border-radius:12px;padding:26px 30px;box-shadow:0 2px 10px rgba(15,32,64,.06)}
-  .screen.active{display:block}
-  h2{color:var(--navy);margin-top:0;font-size:1.3rem}
-  h3{color:var(--navy)}
-  .kicker{color:var(--gold);font-weight:bold;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem;margin:0 0 6px}
-  .scenario{background:#f3efe0;border-left:5px solid var(--gold);padding:14px 18px;border-radius:0 8px 8px 0}
-  .frame{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-  .frame div{flex:1;min-width:180px;background:#eef1f6;border:1px solid #d4dbe6;border-radius:8px;padding:10px 14px}
-  .frame b{color:var(--navy)}
-  fieldset{border:1px solid #d9d2b8;border-radius:8px;margin:16px 0;padding:14px 18px}
-  legend{font-weight:bold;color:var(--navy);padding:0 6px}
-  label.opt{display:block;padding:7px 9px;border-radius:6px;cursor:pointer}
-  label.opt:hover{background:#f6f1de}
-  .feedback{display:none;margin-top:10px;padding:11px 14px;border-radius:8px;font-size:.95rem}
-  .feedback.show{display:block}
-  .feedback.right{background:#e6f4ea;border:1px solid var(--ok)}
-  .feedback.wrong{background:#fdecea;border:1px solid var(--bad)}
-  .btn{background:var(--navy);color:var(--cream);border:none;border-radius:8px;padding:10px 20px;font:inherit;cursor:pointer;margin-top:14px}
-  .btn:hover{background:#1a3565}
+  header{background:var(--navy);color:var(--cream);padding:20px 28px 16px;border-bottom:5px solid var(--gold)}
+  header h1{margin:0 0 4px;font-size:1.35rem}
+  header p{margin:0;color:#d8cfae;font-size:.9rem}
+  .topbar{max-width:1080px;margin:14px auto 0;padding:0 22px;display:flex;align-items:center;gap:14px}
+  .progress{flex:1;height:10px;background:#e7dfc2;border-radius:6px;overflow:hidden}
+  .progress i{display:block;height:100%;background:var(--gold);width:0;transition:width .5s ease}
+  #counter{font-size:.88rem;color:var(--muted);white-space:nowrap}
+  .layout{display:flex;max-width:1080px;margin:0 auto;padding:16px 22px 10px;gap:18px;align-items:flex-start}
+  nav{width:230px;flex:none;background:#fff;border:1px solid #e3dcc4;border-radius:12px;padding:12px}
+  nav button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:8px;padding:8px 10px;margin-bottom:3px;font:inherit;font-size:.9rem;cursor:pointer;color:var(--ink)}
+  nav button:hover{background:#f3efe0}
+  nav button.cur{border-color:var(--gold);background:#fdf6dd;font-weight:bold}
+  nav button .dot{width:11px;height:11px;border-radius:50%;border:2px solid #c9c2a4;flex:none}
+  nav button.done .dot{background:var(--ok);border-color:var(--ok)}
+  main{flex:1;min-width:0}
+  .screen{display:none;background:var(--card);border:1px solid #e3dcc4;border-radius:12px;padding:28px 32px;box-shadow:0 2px 10px rgba(15,32,64,.06)}
+  .screen.active{display:block;animation:fadein .35s ease}
+  @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .kicker{color:var(--gold);font-weight:bold;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;margin:0 0 4px}
+  h2{color:var(--navy);margin:0 0 12px}
+  .scenario{background:#f3efe0;border-left:5px solid var(--gold);padding:14px 18px;border-radius:0 8px 8px 0;margin:14px 0}
+  .objectives{background:#eef1f6;border-radius:10px;padding:16px 20px;margin:14px 0}
+  .objectives li{margin:6px 0}
+  .btn{background:var(--navy);color:var(--cream);border:none;border-radius:8px;padding:11px 22px;font:inherit;cursor:pointer}
+  .btn:hover{background:var(--navy2)}
   .btn.gold{background:var(--gold);color:var(--navy);font-weight:bold}
   .btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
-  .pager{display:flex;justify-content:space-between;margin-top:18px}
-  .sortrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px dashed #ddd3ae;flex-wrap:wrap}
-  .sortrow .choices button{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:20px;padding:4px 13px;margin-left:5px;cursor:pointer;font:inherit;font-size:.85rem}
-  .sortrow .choices button.sel{background:var(--navy);color:#fff}
-  .sortmsg{font-size:.85rem;min-width:86px;text-align:right;font-weight:bold}
-  .jobaid{border:3px solid var(--navy);border-radius:10px;padding:20px 24px;background:#fffdf4}
-  .jobaid h3{text-align:center;letter-spacing:.06em}
-  .jobaid .cols{display:flex;gap:14px;flex-wrap:wrap}
-  .jobaid .cols div{flex:1;min-width:170px}
-  .score{font-size:1.15rem;font-weight:bold;color:var(--navy)}
-  footer{max-width:1080px;margin:0 auto;padding:0 30px 30px;color:var(--muted);font-size:.85rem}
-  .progress{height:8px;background:#e7dfc2;border-radius:6px;overflow:hidden;margin:0 0 16px}
-  .progress i{display:block;height:100%;background:var(--gold);width:10%}
-  @media(max-width:760px){.layout{flex-direction:column}nav{width:100%;flex:none;display:flex;flex-wrap:wrap;gap:4px}nav button{width:auto}}
-  @media print{nav,header .noprint,.pager,.btn{display:none}.screen{display:none}.screen.printonly{display:block}}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .pager{display:flex;justify-content:space-between;margin-top:20px}
+  .choices{display:grid;gap:10px;margin:12px 0}
+  .choice{text-align:left;background:#eef1f6;border:2px solid #d4dbe6;border-radius:10px;padding:13px 16px;font:inherit;font-size:.98rem;cursor:pointer;color:var(--ink)}
+  .choice:hover{border-color:var(--navy)}
+  .choice.picked-right{border-color:var(--ok);background:#e6f4ea}
+  .choice.picked-wrong{border-color:var(--bad);background:#fdecea}
+  .feedback{display:none;padding:12px 16px;border-radius:8px;margin:10px 0;font-size:.95rem}
+  .feedback.show{display:block;animation:fadein .3s ease}
+  .feedback.good{background:#e6f4ea;border:1px solid var(--ok)}
+  .feedback.poor{background:#fdecea;border:1px solid var(--bad)}
+  .feedback.mid{background:#fdf3d7;border:1px solid var(--warn)}
+  .frame{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+  .frame div{background:#eef1f6;border-top:4px solid var(--gold);border-radius:8px;padding:12px 14px;font-size:.93rem}
+  .togglewrap{display:flex;gap:8px;margin:12px 0}
+  .togglewrap button{flex:1;padding:10px;border-radius:8px;border:2px solid #d4dbe6;background:#fff;font:inherit;cursor:pointer}
+  .togglewrap button.on{border-color:var(--navy);background:#eef1f6;font-weight:bold}
+  .promptbox{background:#0F2040;color:#f2ecd9;border-radius:10px;padding:16px 20px;font-size:1rem;min-height:74px}
+  .reveal{display:none;background:#f3efe0;border-radius:8px;padding:12px 16px;margin-top:10px}
+  .reveal.show{display:block;animation:fadein .3s ease}
+  .orderrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .ord{padding:10px 16px;border-radius:22px;border:2px solid var(--navy);background:#fff;font:inherit;cursor:pointer}
+  .ord.used{opacity:.35;pointer-events:none}
+  .ordslot{min-height:28px;font-weight:bold;color:var(--navy)}
+  .zones{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+  .zone{border-radius:10px;padding:12px;min-height:130px;border:2px dashed #b9b090}
+  .zone.g{background:#e6f4ea}.zone.y{background:#fdf3d7}.zone.r{background:#fdecea}
+  .zone h4{margin:0 0 8px;text-align:center}
+  .chip{display:block;width:100%;background:#fff;border:1px solid #c9c2a4;border-radius:8px;padding:8px 10px;margin:0 0 7px;font:inherit;font-size:.88rem;cursor:grab;text-align:left}
+  .chip.placed-right{border-color:var(--ok);background:#e6f4ea}
+  .chip.placed-wrong{border-color:var(--bad);background:#fdecea}
+  .tray{background:#fff;border:1px solid #e3dcc4;border-radius:10px;padding:12px}
+  fieldset{border:1px solid #e3dcc4;border-radius:10px;margin:0 0 14px;padding:14px 18px}
+  legend{font-weight:bold;color:var(--navy);padding:0 6px}
+  label.opt{display:block;padding:8px 10px;border-radius:6px;cursor:pointer}
+  label.opt:hover{background:#f3efe0}
+  label.opt.right{background:#e6f4ea}
+  label.opt.wrong{background:#fdecea}
+  .result{display:none;border-radius:10px;padding:18px 22px;margin:14px 0;text-align:center}
+  .result.show{display:block}
+  .result.pass{background:#e6f4ea;border:2px solid var(--ok)}
+  .result.fail{background:#fdecea;border:2px solid var(--bad)}
+  .result .score{font-size:2.2rem;font-weight:bold;color:var(--navy)}
+  .jobaid .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .jobaid .col{border:2px solid var(--navy);border-radius:10px;padding:14px}
+  .jobaid .col h4{margin:0 0 6px;color:var(--navy);letter-spacing:.05em}
+  .cert{border:3px double var(--gold);border-radius:12px;padding:26px;text-align:center;background:#fffdf4}
+  footer{max-width:1080px;margin:0 auto;padding:6px 22px 30px;color:var(--muted);font-size:.85rem}
+  @media(max-width:760px){.layout{flex-direction:column}nav{width:100%}.frame,.zones,.jobaid .cols{grid-template-columns:1fr}}
+  @media print{nav,header,.pager,.topbar,.btn{display:none}.screen{display:none}.screen.printonly{display:block}}
 </style>
 </head>
 <body>
@@ -61,30 +92,37 @@
   <h1>AI Literacy for Teachers: Prompt It, Check It, Protect It</h1>
   <p>A 20-minute interactive course for K–12 educators · Designed and built by Tedrick Holmes, M.Ed. · Portfolio Sample 1</p>
 </header>
+<div class="topbar"><div class="progress" aria-hidden="true"><i id="prog"></i></div><span id="counter"></span></div>
 <div class="layout">
-<nav id="toc" aria-label="Course sections"></nav>
-<main id="main"></main>
+  <nav id="toc" aria-label="Course sections"></nav>
+  <main id="main"></main>
 </div>
 <footer>All scenario characters are fictional. Designed to WCAG-conscious standards: labeled activities, keyboard-friendly controls, no information carried by color alone. A SCORM 1.2 package of this course is available on request.</footer>
 
 <script>
 const SCREENS = [
-{id:'welcome', title:'Welcome', html:`
+{ id:'welcome', title:'Welcome', html:`
   <p class="kicker">Start here</p><h2>Welcome</h2>
   <p>AI can save you an hour a week — or cost you your credibility in one paste. This short course teaches the three moves that separate the two: <strong>Prompt It, Check It, Protect It.</strong></p>
-  <h3>By the end, you will be able to:</h3>
-  <ol><li>Write a classroom prompt with a role, a task, and constraints.</li>
-  <li>Verify an AI answer against a trusted source before it reaches students.</li>
-  <li>Name the three kinds of student information that never go into a public AI tool.</li></ol>
-  <p><strong>Time:</strong> about 20 minutes. <strong>You will need:</strong> nothing but this course.</p>`},
-{id:'hook', title:'The Shortcut (Scenario)', html:`
+  <div class="objectives"><strong>By the end, you will be able to:</strong>
+  <ol>
+    <li>Write a classroom prompt with a role, a task, and constraints.</li>
+    <li>Verify an AI answer against a trusted source before it reaches students.</li>
+    <li>Name the three kinds of student information that never go into a public AI tool.</li>
+  </ol></div>
+  <p><strong>Time:</strong> about 20 minutes. <strong>You will need:</strong> nothing but this course.</p>
+  <p><button class="btn gold" onclick="show(1)">Begin the course \u2192</button></p>`},
+{ id:'hook', title:'The Shortcut (scenario)', html:`
   <p class="kicker">Scenario</p><h2>The Shortcut</h2>
   <div class="scenario"><p>Ms. R has 28 reading groups to sort before lunch. She copies her class roster — full names, reading levels, and two students' IEP notes — into a free chatbot and asks it to build the groups. It works beautifully. The groups are perfect.</p></div>
-  ${mcq('hook', 'What is the problem?', [
-    ['Nothing — the groups came out right.', false, 'The output was fine. The input was the problem.'],
-    ['She shared private student information with an outside company.', true, 'Correct. Names, levels, and IEP details left the district\u2019s control the moment she pasted them. That is the whole course in one story: the tool worked, and it was still wrong.'],
-    ['She should have used a paid chatbot instead.', false, 'Paying does not fix this. District policy and student privacy law apply to every tool that is not district-approved.']])}`},
-{id:'prompt', title:'1 · Prompt It', html:`
+  <p><strong>What is the problem?</strong></p>
+  <div class="choices">
+    <button class="choice" onclick="pickChoice(this,'hook',false,'The output was fine. The input was the problem.')">A) Nothing — the groups came out right.</button>
+    <button class="choice" onclick="pickChoice(this,'hook',true,'Correct. Names, levels, and IEP details left the district\u2019s control the moment she pasted them. That is the whole course in one story: the tool worked, and it was still wrong.')">B) She shared private student information with an outside company.</button>
+    <button class="choice" onclick="pickChoice(this,'hook',false,'Paying does not fix this. District policy and student privacy law apply to every tool that is not district-approved.')">C) She should have used a paid chatbot instead.</button>
+  </div>
+  <div class="feedback" id="fb_hook" role="status"></div>`},
+{ id:'prompt', title:'1 · Prompt It', html:`
   <p class="kicker">Section 1</p><h2>Prompt It</h2>
   <p>A vague prompt gets a vague answer. A structured prompt gets a usable one. Use <strong>Role \u2192 Task \u2192 Constraints</strong>:</p>
   <div class="frame">
@@ -92,71 +130,103 @@ const SCREENS = [
     <div><b>Task</b><br>\u201cWrite a 3-question exit ticket on the water cycle.\u201d</div>
     <div><b>Constraints</b><br>\u201cAligned to TEKS 7.10, reading level grade 6, no answer key on the student version, one question must use a diagram description.\u201d</div>
   </div>
-  <p><em>Weak:</em> \u201cMake a quiz about the water cycle.\u201d \u2192 generic, wrong level, unusable without heavy edits.<br>
-  <em>Strong:</em> the version above \u2192 specific, levelled, ready to check.</p>
-  <h3>Try It</h3>
-  <p>Rewrite this weak prompt using Role \u2192 Task \u2192 Constraints: <em>\u201cWrite something about fractions for my class.\u201d</em> Think of your version, then open the sample answer.</p>
-  <button class="btn ghost" onclick="document.getElementById('tryit').style.display='block'">Show a sample answer</button>
-  <div id="tryit" style="display:none;margin-top:12px" class="scenario"><p><strong>Role</strong> — \u201cYou are a 5th-grade math tutor.\u201d <strong>Task</strong> — \u201cCreate 4 word problems where students add fractions with unlike denominators.\u201d <strong>Constraints</strong> — \u201cUse pizza and sports contexts, numbers under 20, include an answer key in a separate section.\u201d</p></div>`},
-{id:'check1', title:'Check 1', html:`
-  <p class="kicker">Knowledge check</p><h2>Check 1 — Prompt It</h2>
-  ${mcq('c1q1','Q1. Which prompt is strongest?',[
-    ['\u201cHelp with a lesson on photosynthesis.\u201d', false, 'Too vague — no role, no level, no constraints.'],
-    ['\u201cYou are a middle-school science teacher. Create a 10-minute warm-up on photosynthesis for 7th graders, TEKS-aligned, with one misconception question and its answer in a teacher-only section.\u201d', true, 'Correct — role, task, and constraints are all present.'],
-    ['\u201cPhotosynthesis worksheet please, make it good.\u201d', false, '\u201cMake it good\u201d is not a constraint the tool can act on.']])}
-  ${mcq('c1q2','Q2. What is the correct order of the prompt frame?',[
-    ['Constraints \u2192 Role \u2192 Task', false, 'Not quite — start by telling the tool who it is.'],
-    ['Task \u2192 Constraints \u2192 Role', false, 'Close, but the role comes first — it shapes everything after it.'],
-    ['Role \u2192 Task \u2192 Constraints', true, 'Correct: Role first, then the Task, then the Constraints.']])}`},
-{id:'checkit', title:'2 · Check It', html:`
+  <p><strong>See the difference:</strong></p>
+  <div class="togglewrap" role="group" aria-label="Weak or strong prompt">
+    <button id="tg_weak" class="on" onclick="togglePrompt('weak')">Weak prompt</button>
+    <button id="tg_strong" onclick="togglePrompt('strong')">Strong prompt</button>
+  </div>
+  <div class="promptbox" id="promptbox">\u201cMake a quiz about the water cycle.\u201d<br><small>Generic, wrong level, unusable without heavy edits.</small></div>
+  <p style="margin-top:16px"><strong>Try It:</strong> Rewrite this weak prompt using Role \u2192 Task \u2192 Constraints: <em>\u201cWrite something about fractions for my class.\u201d</em> Think it through, then check yourself.</p>
+  <button class="btn ghost" onclick="document.getElementById('tryit').classList.add('show')">Show a sample answer</button>
+  <div class="reveal" id="tryit"><p><strong>Role</strong> — \u201cYou are a 5th-grade math tutor.\u201d <strong>Task</strong> — \u201cCreate 4 word problems where students add fractions with unlike denominators.\u201d <strong>Constraints</strong> — \u201cUse pizza and sports contexts, numbers under 20, include an answer key in a separate section.\u201d</p></div>`},
+{ id:'check1', title:'Check 1', html:`
+  <p class="kicker">Check your understanding</p><h2>Check 1 — Prompt It</h2>
+  <p><strong>Q1. Which prompt is strongest?</strong></p>
+  <div class="choices">
+    <button class="choice" onclick="pickChoice(this,'c1',false,'That is a request, not a prompt — no role, no task detail, no constraints.')">A) \u201cHelp with a lesson on photosynthesis.\u201d</button>
+    <button class="choice" onclick="pickChoice(this,'c1',true,'Right — role, task, and constraints are all present, including the teacher-only answer section.')">B) \u201cYou are a middle-school science teacher. Create a 10-minute warm-up on photosynthesis for 7th graders, TEKS-aligned, with one misconception question and its answer in a teacher-only section.\u201d</button>
+    <button class="choice" onclick="pickChoice(this,'c1',false,'\u201cMake it good\u201d is not a constraint the AI can act on.')">C) \u201cPhotosynthesis worksheet please, make it good.\u201d</button>
+  </div>
+  <div class="feedback" id="fb_c1" role="status"></div>
+  <p style="margin-top:18px"><strong>Q2. Put the prompt frame in order.</strong> Click the three parts in the correct order:</p>
+  <div class="ordslot" id="ordslot">Your order: <span id="ordseq">—</span></div>
+  <div class="orderrow">
+    <button class="ord" data-part="Constraints" onclick="pickOrder(this)">Constraints</button>
+    <button class="ord" data-part="Role" onclick="pickOrder(this)">Role</button>
+    <button class="ord" data-part="Task" onclick="pickOrder(this)">Task</button>
+  </div>
+  <div class="feedback" id="fb_ord" role="status"></div>`},
+{ id:'checkit', title:'2 · Check It', html:`
   <p class="kicker">Section 2</p><h2>Check It</h2>
   <p>AI writes with total confidence — including when it is wrong. <strong>Fluency is not accuracy.</strong></p>
   <div class="scenario"><p><strong>The 2-Source Rule:</strong> any fact an AI gives you that will reach students gets confirmed in two trusted sources (your textbook, district curriculum, a primary source) before it is used.</p></div>
-  <h3>Worked example</h3>
-  <p>An AI tells your class: <em>\u201cThe water cycle step where water vapor becomes liquid is called precipitation.\u201d</em> Sounds right. It is wrong — that step is <strong>condensation</strong>; precipitation is water falling. A teacher who skipped the check just taught an error with confidence.</p>`},
-{id:'check2', title:'Check 2', html:`
-  <p class="kicker">Knowledge check</p><h2>Check 2 — Check It</h2>
-  ${mcq('c2q1','Q1. True or false: \u201cIf an AI answer is well-written and detailed, it is safe to use without checking.\u201d',[
-    ['True', false, 'Polish is not proof. Detail and confidence are exactly how AI errors slip through.'],
-    ['False', true, 'Correct. Every fact that reaches students gets verified, however polished it looks.']])}
-  ${mcq('c2q2','Q2. An AI generates a short biography of a historical figure for your slide. Best next step?',[
-    ['Use it — biographies are low-risk.', false, 'Dates and claims are facts, and facts get checked regardless of topic.'],
-    ['Verify the dates and claims against two trusted sources first.', true, 'Correct — that is the 2-Source Rule in action.'],
-    ['Ask the same AI if it is sure.', false, 'The same source cannot verify itself.']])}`},
-{id:'protect', title:'3 · Protect It', html:`
+  <p><strong>Spot the error.</strong> An AI tells your class the sentence below. One word makes it wrong — click the word you think it is:</p>
+  <p style="font-size:1.05rem">\u201cThe water cycle step where water vapor becomes liquid is called <button class="ord" id="errword" onclick="spotError()">precipitation</button>.\u201d</p>
+  <div class="feedback" id="fb_err" role="status"></div>
+  <div class="reveal" id="errreveal"><p>That step is <strong>condensation</strong>; precipitation is water falling. It sounds right — and a teacher who skipped the check just taught an error with confidence.</p></div>`},
+{ id:'check2', title:'Check 2', html:`
+  <p class="kicker">Check your understanding</p><h2>Check 2 — Check It</h2>
+  <p><strong>Q1. True or false: \u201cIf an AI answer is well-written and detailed, it is safe to use without checking.\u201d</strong></p>
+  <div class="choices">
+    <button class="choice" onclick="pickChoice(this,'c2',false,'Well-written is exactly the trap. Fluency is not accuracy — the 2-Source Rule still applies.')">True</button>
+    <button class="choice" onclick="pickChoice(this,'c2',true,'Correct. Detail and confidence are style, not evidence.')">False</button>
+  </div>
+  <div class="feedback" id="fb_c2" role="status"></div>
+  <p style="margin-top:18px"><strong>Q2. An AI generates a short biography of a historical figure for your slide. Best next step?</strong></p>
+  <div class="choices">
+    <button class="choice" onclick="pickChoice(this,'c2b',false,'Biographies are full of dates and claims — precisely what the 2-Source Rule exists for.')">A) Use it — biographies are low-risk.</button>
+    <button class="choice" onclick="pickChoice(this,'c2b',true,'Right. Verify first, then it earns its place on the slide.')">B) Verify the dates and claims against two trusted sources first.</button>
+    <button class="choice" onclick="pickChoice(this,'c2b',false,'Asking the same AI to grade its own homework is not a check.')">C) Ask the same AI if it is sure.</button>
+  </div>
+  <div class="feedback" id="fb_c2b" role="status"></div>`},
+{ id:'protect', title:'3 · Protect It', html:`
   <p class="kicker">Section 3</p><h2>Protect It</h2>
   <p>Three red lines — never paste these into a public (non-district-approved) AI tool:</p>
-  <ol><li><strong>Student names or IDs</strong> — alone or in rosters.</li>
-  <li><strong>IEP, 504, health, or behavior details</strong> — the most protected information you hold.</li>
-  <li><strong>Student photos, work samples with names, or grades tied to a name.</strong></li></ol>
-  <h3>Sorting activity</h3>
-  <p>For each item, choose: <strong>Green</strong> = fine to paste · <strong>Yellow</strong> = check district policy first · <strong>Red</strong> = never.</p>
-  <div id="sortbox"></div>
+  <ol>
+    <li><strong>Student names or IDs</strong> — alone or in rosters.</li>
+    <li><strong>IEP, 504, health, or behavior details</strong> — the most protected information you hold.</li>
+    <li><strong>Student photos, work samples with names, or grades tied to a name.</strong></li>
+  </ol>
+  <p><strong>Sort it.</strong> Drag each item into the right zone — or click an item, then click a zone. Green = fine \u00b7 Yellow = check district policy first \u00b7 Red = never.</p>
+  <div class="tray" id="tray" aria-label="Items to sort"></div>
+  <div class="zones">
+    <div class="zone g" data-zone="Green" onclick="zoneClick(this)"><h4>GREEN — Fine</h4><div class="zitems"></div></div>
+    <div class="zone y" data-zone="Yellow" onclick="zoneClick(this)"><h4>YELLOW — Check first</h4><div class="zitems"></div></div>
+    <div class="zone r" data-zone="Red" onclick="zoneClick(this)"><h4>RED — Never</h4><div class="zitems"></div></div>
+  </div>
   <button class="btn" onclick="gradeSort()">Check my sorting</button>
-  <div id="sortresult" class="feedback" role="status"></div>`},
-{id:'quiz', title:'Final Quiz', html:`
-  <p class="kicker">Assessment</p><h2>Final Quiz</h2>
-  <p>Five questions. <strong>80% (4 of 5) to pass.</strong> Answer all five, then submit.</p>
+  <button class="btn ghost" onclick="resetSort()">Reset</button>
+  <div class="feedback" id="fb_sort" role="status"></div>`},
+{ id:'quiz', title:'Final Quiz', html:`
+  <p class="kicker">Final assessment</p><h2>Final Quiz — 80% to pass</h2>
+  <p>Five questions. Answer all five, then submit. You can retake it as many times as you need.</p>
   <div id="quizbox"></div>
   <button class="btn gold" onclick="gradeQuiz()">Submit quiz</button>
-  <div id="quizresult" class="feedback" role="status"></div>`},
-{id:'jobaid', title:'Job Aid', html:`
-  <p class="kicker">Take with you</p><h2>Job Aid</h2>
-  <div class="jobaid" id="jobaidcard">
-    <h3>PROMPT · CHECK · PROTECT</h3>
-    <div class="cols">
-      <div><b>PROMPT</b><p>Role \u2192 Task \u2192 Constraints. Tell the tool who it is, what to make, and the limits.</p></div>
-      <div><b>CHECK</b><p>2 trusted sources before students see any AI-given fact. Fluency is not accuracy.</p></div>
-      <div><b>PROTECT</b><p>No names or IDs. No IEP/504/health details. No named photos, work, or grades.</p></div>
-    </div>
-    <p style="text-align:center"><em>When in doubt, leave it out and ask your campus tech lead.</em></p>
+  <div class="result" id="quizresult" role="status"></div>`},
+{ id:'jobaid', title:'Job Aid', html:`
+  <div class="jobaid">
+  <p class="kicker">Take it with you</p><h2>Job Aid — Prompt \u00b7 Check \u00b7 Protect</h2>
+  <p>Print this page and keep it where you plan.</p>
+  <div class="cols">
+    <div class="col"><h4>PROMPT</h4><p>Role \u2192 Task \u2192 Constraints. Name all three, every time.</p></div>
+    <div class="col"><h4>CHECK</h4><p>2 trusted sources before students see it. Fluency is not accuracy.</p></div>
+    <div class="col"><h4>PROTECT</h4><p>No names/IDs. No IEP/504/health details. No named photos, work, or grades.</p></div>
   </div>
-  <button class="btn" onclick="window.print()">Print this job aid</button>`},
-{id:'close', title:'Close', html:`
-  <p class="kicker">Close</p><h2>You have the three moves</h2>
-  <p><strong>Monday morning, try this:</strong> take one task you already do — a warm-up, an exit ticket, a parent email draft — and run it through Prompt \u2192 Check \u2192 Protect once. That is the whole habit.</p>
-  <p>Designed by Tedrick Holmes, M.Ed. All scenario characters are fictional.</p>
-  <p style="color:var(--muted);font-size:.9rem">Portfolio note: this course was designed end to end — needs analysis, storyboard, authoring, assessment design (80% mastery bar), and a printable performance-support job aid — and is also packaged as SCORM 1.2 for LMS delivery.</p>`}
+  <p style="text-align:center;margin-top:16px"><em>When in doubt, leave it out and ask your campus tech lead.</em></p>
+  <p style="text-align:center"><button class="btn" onclick="window.print()">Print this job aid</button></p>
+  </div>`},
+{ id:'close', title:'You\u2019re Done', html:`
+  <p class="kicker">Course complete</p><h2>You Have the Three Moves</h2>
+  <div class="cert">
+    <p style="margin:0;color:var(--gold);letter-spacing:.1em;font-size:.8rem">CERTIFICATE OF COMPLETION</p>
+    <h2 style="margin:8px 0">AI Literacy for Teachers</h2>
+    <p>Prompt It \u00b7 Check It \u00b7 Protect It</p>
+    <p id="certline">Completed by a K\u201312 educator</p>
+    <p style="color:var(--muted);font-size:.9rem">Designed by Tedrick Holmes, M.Ed.</p>
+  </div>
+  <p style="margin-top:18px"><strong>Monday morning, try this:</strong> take one task you already do — a warm-up, an exit ticket, a parent email draft — run it through Prompt \u2192 Check \u2192 Protect once. That is the whole habit.</p>
+  <p><button class="btn ghost" onclick="show(0)">Restart the course</button></p>
+  <p style="color:var(--muted);font-size:.9rem">All scenario characters are fictional.</p>`}
 ];
 
 const SORT_ITEMS = [
@@ -168,83 +238,170 @@ const SORT_ITEMS = [
   ['A roster with full names','Red']
 ];
 const QUIZ = [
-  ['The prompt frame is: Role \u2192 ___ \u2192 Constraints.', ['Task','Checking','Protecting'], 0, 'Task completes the frame: Role \u2192 Task \u2192 Constraints.'],
-  ['An AI gives you a perfect-looking definition that contradicts your textbook. You should:', ['Use the AI version — it sounds more current','Trust the textbook and verify before using anything','Average the two definitions'], 1, 'The textbook and district curriculum win; verify before anything reaches students.'],
-  ['Which of these may go into a public AI tool?', ['An IEP summary','A TEKS standard code','A named class roster'], 1, 'A TEKS code carries no student information. The other two are red lines.'],
-  ['The 2-Source Rule applies to:', ['Only science facts','Any AI-given fact that will reach students','Only work you plan to publish'], 1, 'Any fact that reaches students gets confirmed in two trusted sources.'],
-  ['Ms. R\u2019s mistake in the opening story was:', ['The output — the groups were wrong','The input — private student data went into a public tool','Using AI at all'], 1, 'The tool worked. The input was the problem.']
+  ['The prompt frame is: Role \u2192 ___ \u2192 Constraints.', ['Task','Topic','Tone'], 0, 'Task — the frame is Role, Task, Constraints.'],
+  ['An AI gives you a perfect-looking definition that contradicts your textbook. You:', ['Use the AI version — it sounds more current','Trust the textbook and verify against a second trusted source','Ask the AI to repeat it more confidently'], 1, 'The textbook and district curriculum win. Verify before anything reaches students.'],
+  ['Which may go into a public AI tool?', ['An IEP summary','A TEKS code','A named roster'], 1, 'A TEKS code is public curriculum information. The other two are protected student information.'],
+  ['The 2-Source Rule applies to:', ['Only science facts','Any AI fact that will reach students','Only grades and report comments'], 1, 'Any fact that will reach students — subject does not matter.'],
+  ['Ms. R\u2019s mistake in the opening story was:', ['The output — the groups were wrong','The input — private student data went into an unapproved tool','Using AI at all'], 1, 'The groups were perfect. The input was the violation.']
 ];
 
-function mcq(id, q, opts){
-  const name = 'q_'+id;
-  const lis = opts.map((o,i)=>`<label class="opt"><input type="radio" name="${name}" value="${i}"> ${String.fromCharCode(65+i)}) ${o[0]}</label>`).join('');
-  const data = JSON.stringify(opts.map(o=>({c:o[1], f:o[2]}))).replace(/</g,'\\u003c');
-  return `<fieldset><legend>${q}</legend>${lis}
-    <button class="btn ghost" onclick='checkMCQ("${id}", ${data})'>Check answer</button>
-    <div class="feedback" id="fb_${id}" role="status"></div></fieldset>`;
+let cur = 0;
+const visited = new Set([0]);
+let selectedChip = null;
+
+function buildToc(){
+  document.getElementById('toc').innerHTML = SCREENS.map((s,i)=>
+    `<button id="toc_${i}" onclick="show(${i})"><span class="dot"></span>${i+1}. ${s.title}</button>`).join('');
 }
-function checkMCQ(id, data){
-  const sel = document.querySelector(`input[name="q_${id}"]:checked`);
-  const fb = document.getElementById('fb_'+id);
-  if(!sel){ fb.className='feedback show wrong'; fb.textContent='Choose an answer first.'; return; }
-  const o = data[parseInt(sel.value)];
-  fb.className = 'feedback show ' + (o.c ? 'right' : 'wrong');
-  fb.textContent = (o.c ? '\u2713 ' : '\u2717 ') + o.f;
-  if(o.c) markDone();
-}
-const visited = new Set();
-function markDone(){}
-function renderSort(){
-  const box = document.getElementById('sortbox');
-  box.innerHTML = SORT_ITEMS.map((it,i)=>`<div class="sortrow"><span>${it[0]}</span>
-    <span class="choices">${['Green','Yellow','Red'].map(c=>`<button type="button" id="sb_${i}_${c}" onclick="pickSort(${i},'${c}')">${c}</button>`).join('')}</span>
-    <span class="sortmsg" id="sm_${i}"></span></div>`).join('');
-}
-const sortPicks = {};
-function pickSort(i,c){ sortPicks[i]=c; ['Green','Yellow','Red'].forEach(x=>document.getElementById(`sb_${i}_${x}`).classList.toggle('sel', x===c)); }
-function gradeSort(){
-  let n=0; SORT_ITEMS.forEach((it,i)=>{ const m=document.getElementById('sm_'+i);
-    if(sortPicks[i]===it[1]){ n++; m.textContent='\u2713 Correct'; m.style.color='var(--ok)'; }
-    else { m.textContent='\u2717 It is '+it[1]; m.style.color='var(--bad)'; } });
-  const r=document.getElementById('sortresult'); r.className='feedback show '+(n===SORT_ITEMS.length?'right':'wrong');
-  r.textContent = n===SORT_ITEMS.length ? 'Perfect sorting — you know the red lines.' : `You sorted ${n} of ${SORT_ITEMS.length} correctly. Review the red lines above and try again.`;
-}
-function renderQuiz(){
-  document.getElementById('quizbox').innerHTML = QUIZ.map((q,qi)=>`<fieldset><legend>${qi+1}. ${q[0]}</legend>
-    ${q[1].map((o,oi)=>`<label class="opt"><input type="radio" name="fz_${qi}" value="${oi}"> ${String.fromCharCode(65+oi)}) ${o}</label>`).join('')}
-    <div class="feedback" id="fzfb_${qi}"></div></fieldset>`).join('');
-}
-function gradeQuiz(){
-  let n=0;
-  QUIZ.forEach((q,qi)=>{ const sel=document.querySelector(`input[name="fz_${qi}"]:checked`);
-    const fb=document.getElementById('fzfb_'+qi); fb.className='feedback show';
-    if(sel && parseInt(sel.value)===q[2]){ n++; fb.classList.add('right'); fb.textContent='\u2713 Correct. '+q[3]; }
-    else { fb.classList.add('wrong'); fb.textContent='\u2717 Not quite. '+q[3]; } });
-  const r=document.getElementById('quizresult'); const pass = n>=4;
-  r.className='feedback show '+(pass?'right':'wrong');
-  r.innerHTML = `<span class="score">Score: ${n} of 5 (${n*20}%).</span> ` + (pass
-    ? 'You passed. You can Prompt It, Check It, and Protect It — take the job aid on the next screen.'
-    : 'Not yet — 80% (4 of 5) is the bar. Review the sections and retake the quiz.');
+function buildScreens(){
+  document.getElementById('main').innerHTML = SCREENS.map(s=>`<section class="screen" id="scr_${s.id}">${s.html}</section>`).join('') +
+   `<div class="pager"><button class="btn ghost" id="prevbtn" onclick="show(cur-1)">\u2190 Previous</button><button class="btn" id="nextbtn" onclick="show(cur+1)">Next \u2192</button></div>`;
 }
 function show(i){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  if (i < 0 || i >= SCREENS.length) return;
+  cur = i; visited.add(i);
+  document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active'));
   document.getElementById('scr_'+SCREENS[i].id).classList.add('active');
-  document.querySelectorAll('#toc button').forEach((b,bi)=>b.classList.toggle('active', bi===i));
-  document.getElementById('prog').style.width = ((i+1)/SCREENS.length*100)+'%';
-  const prev=document.getElementById('prevbtn'), next=document.getElementById('nextbtn');
-  prev.disabled = i===0; next.disabled = i===SCREENS.length-1;
-  prev.onclick=()=>show(i-1); next.onclick=()=>show(i+1);
+  document.querySelectorAll('#toc button').forEach((b,j)=>{ b.classList.toggle('cur', j===i); b.classList.toggle('done', visited.has(j) && j!==i); });
+  document.getElementById('prog').style.width = Math.round(((i+1)/SCREENS.length)*100)+'%';
+  document.getElementById('counter').textContent = 'Screen '+(i+1)+' of '+SCREENS.length+' — '+SCREENS[i].title;
+  document.getElementById('prevbtn').disabled = (i===0);
+  document.getElementById('nextbtn').disabled = (i===SCREENS.length-1);
   window.scrollTo(0,0);
 }
-function init(){
-  const toc=document.getElementById('toc');
-  toc.innerHTML = '<div class="progress" aria-hidden="true"><i id="prog"></i></div>' + SCREENS.map((s,i)=>`<button onclick="show(${i})">${i+1}. ${s.title}</button>`).join('');
-  const main=document.getElementById('main');
-  main.innerHTML = SCREENS.map(s=>`<section class="screen" id="scr_${s.id}">${s.html}</section>`).join('') +
-    `<div class="pager"><button class="btn ghost" id="prevbtn">\u2190 Previous</button><button class="btn" id="nextbtn">Next \u2192</button></div>`;
-  renderSort(); renderQuiz(); show(0);
+function pickChoice(btn, key, right, fb){
+  const group = btn.parentElement;
+  group.querySelectorAll('.choice').forEach(b=>{ b.classList.remove('picked-right','picked-wrong'); });
+  btn.classList.add(right ? 'picked-right' : 'picked-wrong');
+  const box = document.getElementById('fb_'+key);
+  box.className = 'feedback show ' + (right ? 'good' : 'poor');
+  box.innerHTML = (right ? '<strong>Correct.</strong> ' : '<strong>Not quite.</strong> ') + fb;
 }
-document.addEventListener('DOMContentLoaded', init);
+function togglePrompt(which){
+  document.getElementById('tg_weak').classList.toggle('on', which==='weak');
+  document.getElementById('tg_strong').classList.toggle('on', which==='strong');
+  document.getElementById('promptbox').innerHTML = which==='weak'
+    ? '\u201cMake a quiz about the water cycle.\u201d<br><small>Generic, wrong level, unusable without heavy edits.</small>'
+    : '\u201cYou are a 7th-grade science teacher\u2019s planning assistant. Write a 3-question exit ticket on the water cycle, aligned to TEKS 7.10, reading level grade 6, no answer key on the student version, one question using a diagram description.\u201d<br><small>Specific, levelled, ready to check.</small>';
+}
+let ordPicked = [];
+function pickOrder(btn){
+  ordPicked.push(btn.dataset.part);
+  btn.classList.add('used');
+  document.getElementById('ordseq').textContent = ordPicked.join(' \u2192 ');
+  if (ordPicked.length === 3){
+    const right = ordPicked.join(',') === 'Role,Task,Constraints';
+    const box = document.getElementById('fb_ord');
+    box.className = 'feedback show ' + (right ? 'good' : 'poor');
+    box.innerHTML = right ? '<strong>Correct.</strong> Role \u2192 Task \u2192 Constraints — set the role, name the task, then fence it with constraints.'
+      : '<strong>Not quite.</strong> The order is Role \u2192 Task \u2192 Constraints. Click Reset order and try again. <button class="btn ghost" onclick="resetOrder()">Reset order</button>';
+  }
+}
+function resetOrder(){
+  ordPicked = [];
+  document.getElementById('ordseq').textContent = '—';
+  document.querySelectorAll('.ord[data-part]').forEach(b=>b.classList.remove('used'));
+  document.getElementById('fb_ord').className = 'feedback';
+}
+function spotError(){
+  document.getElementById('errword').style.borderColor = 'var(--bad)';
+  const box = document.getElementById('fb_err');
+  box.className = 'feedback show good';
+  box.innerHTML = '<strong>You caught it.</strong> \u201cPrecipitation\u201d is the wrong word in that sentence.';
+  document.getElementById('errreveal').classList.add('show');
+}
+function buildSort(){
+  const tray = document.getElementById('tray');
+  tray.innerHTML = '';
+  const shuffled = [...SORT_ITEMS.keys()].sort(()=>Math.random()-0.5);
+  shuffled.forEach(idx=>{
+    const c = document.createElement('button');
+    c.className = 'chip'; c.textContent = SORT_ITEMS[idx][0]; c.dataset.answer = SORT_ITEMS[idx][1];
+    c.draggable = true;
+    c.addEventListener('dragstart', e=>{ e.dataTransfer.setData('text/plain',''); selectedChip = c; });
+    c.addEventListener('click', ()=>{ selectedChip = c; document.querySelectorAll('.chip').forEach(x=>x.style.outline=''); c.style.outline='2px solid var(--navy)'; });
+    tray.appendChild(c);
+  });
+  document.querySelectorAll('.zone').forEach(z=>{
+    z.addEventListener('dragover', e=>e.preventDefault());
+    z.addEventListener('drop', e=>{ e.preventDefault(); if (selectedChip) placeChip(z, selectedChip); });
+  });
+}
+function placeChip(zone, chip){
+  zone.querySelector('.zitems').appendChild(chip);
+  chip.style.outline = '';
+  selectedChip = null;
+}
+function zoneClick(zone){
+  if (selectedChip) placeChip(zone, selectedChip);
+}
+function gradeSort(){
+  let right = 0, total = 0;
+  document.querySelectorAll('.zone').forEach(z=>{
+    z.querySelectorAll('.chip').forEach(c=>{
+      total++;
+      const ok = c.dataset.answer === z.dataset.zone;
+      c.classList.toggle('placed-right', ok);
+      c.classList.toggle('placed-wrong', !ok);
+      if (ok) right++;
+    });
+  });
+  const box = document.getElementById('fb_sort');
+  if (total < SORT_ITEMS.length){
+    box.className = 'feedback show mid';
+    box.innerHTML = '<strong>Keep going.</strong> '+total+' of '+SORT_ITEMS.length+' items placed. Everything in the tray needs a zone.';
+    return;
+  }
+  box.className = 'feedback show ' + (right===SORT_ITEMS.length ? 'good' : 'poor');
+  box.innerHTML = right===SORT_ITEMS.length
+    ? '<strong>Perfect sort.</strong> Public curriculum and blank materials are green; anything that could identify a student in context is yellow until policy clears it; names, records, and IEP details are always red.'
+    : '<strong>'+right+' of '+SORT_ITEMS.length+' correct.</strong> Red means never — names, IEP goals. Yellow means it could identify a student in a small class, so policy decides. Drag the red-outlined items and check again.';
+}
+function resetSort(){
+  document.querySelectorAll('.zone .zitems').forEach(z=>z.innerHTML='');
+  document.getElementById('fb_sort').className = 'feedback';
+  buildSort();
+}
+function buildQuiz(){
+  document.getElementById('quizbox').innerHTML = QUIZ.map((q,qi)=>
+    `<fieldset><legend>${qi+1}. ${q[0]}</legend>${q[1].map((o,oi)=>
+      `<label class="opt" id="qlab_${qi}_${oi}"><input type="radio" name="fz_${qi}" value="${oi}"> ${String.fromCharCode(65+oi)}) ${o}</label>`).join('')}
+     <div class="feedback" id="qfb_${qi}"></div></fieldset>`).join('');
+}
+function gradeQuiz(){
+  let score = 0, answered = 0;
+  QUIZ.forEach((q,qi)=>{
+    const sel = document.querySelector(`input[name="fz_${qi}"]:checked`);
+    const fb = document.getElementById('qfb_'+qi);
+    document.querySelectorAll(`[id^="qlab_${qi}_"]`).forEach(l=>l.classList.remove('right','wrong'));
+    if (!sel){ fb.className='feedback show mid'; fb.innerHTML='<strong>Unanswered.</strong> Pick an answer and resubmit.'; return; }
+    answered++;
+    const v = parseInt(sel.value,10);
+    const lab = document.getElementById(`qlab_${qi}_${v}`);
+    if (v === q[2]){ score++; lab.classList.add('right'); fb.className='feedback show good'; fb.innerHTML='<strong>Correct.</strong> '+q[3]; }
+    else { lab.classList.add('wrong'); document.getElementById(`qlab_${qi}_${q[2]}`).classList.add('right'); fb.className='feedback show poor'; fb.innerHTML='<strong>Not quite.</strong> '+q[3]; }
+  });
+  const box = document.getElementById('quizresult');
+  if (answered < QUIZ.length){ box.className='result'; box.style.display='none'; return; }
+  const pct = Math.round(score/QUIZ.length*100);
+  const pass = pct >= 80;
+  box.className = 'result show ' + (pass ? 'pass' : 'fail');
+  box.innerHTML = `<div class="score">${score} / ${QUIZ.length} — ${pct}%</div><p>${pass
+    ? '<strong>You passed.</strong> The three moves are yours: Prompt It, Check It, Protect It. Continue to the job aid.'
+    : '<strong>Not yet — 80% is the bar.</strong> Review the feedback above, then retake.'}</p>
+    ${pass ? '<button class="btn gold" onclick="show(8)">Get my job aid \u2192</button>' : '<button class="btn" onclick="retake()">Retake the quiz</button>'}`;
+  if (box.scrollIntoView) box.scrollIntoView({behavior:'smooth', block:'center'});
+}
+function retake(){
+  buildQuiz();
+  document.getElementById('quizresult').className = 'result';
+  window.scrollTo(0,0);
+}
+function setCertDate(){
+  const el = document.getElementById('certline');
+  if (el) el.textContent = 'Completed by a K\u201312 educator \u00b7 ' + new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+}
+document.addEventListener('DOMContentLoaded', ()=>{ buildToc(); buildScreens(); buildSort(); buildQuiz(); setCertDate(); show(0); });
 </script>
 </body>
 </html>
