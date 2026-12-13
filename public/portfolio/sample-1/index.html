@@ -178,7 +178,7 @@ const QUIZ = [
 function mcq(id, q, opts){
   const name = 'q_'+id;
   const lis = opts.map((o,i)=>`<label class="opt"><input type="radio" name="${name}" value="${i}"> ${String.fromCharCode(65+i)}) ${o[0]}</label>`).join('');
-  const data = JSON.stringify(opts.map(o=>({c:o[1], f:o[2]})).replace(/</g,'\\u003c'));
+  const data = JSON.stringify(opts.map(o=>({c:o[1], f:o[2]}))).replace(/</g,'\\u003c');
   return `<fieldset><legend>${q}</legend>${lis}
     <button class="btn ghost" onclick='checkMCQ("${id}", ${data})'>Check answer</button>
     <div class="feedback" id="fb_${id}" role="status"></div></fieldset>`;
