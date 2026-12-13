@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Literacy for Teachers: Prompt It, Check It, Protect It — Tedrick Holmes</title>
 <style>
-  :root{--navy:#0F2040;--navy2:#1a3565;--gold:#C9A227;--cream:#FAF6EC;--ink:#1c2430;--muted:#5a6572;--ok:#1e7a34;--bad:#b3261e;--warn:#9a6a00;--card:#fff}
+  :root{--navy:#0F2040;--navy2:#1a3565;--gold:#C9A227;--golddark:#86681C;--cream:#FAF6EC;--ink:#1c2430;--muted:#5a6572;--ok:#1e7a34;--bad:#b3261e;--warn:#8A5F00;--card:#fff}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 6px rgba(15,32,64,.9)}
   *{box-sizing:border-box}
   body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink)}
   header{background:var(--navy);color:var(--cream);padding:20px 28px 16px;border-bottom:5px solid var(--gold)}
@@ -26,7 +27,7 @@
   .screen{display:none;background:var(--card);border:1px solid #e3dcc4;border-radius:12px;padding:28px 32px;box-shadow:0 2px 10px rgba(15,32,64,.06)}
   .screen.active{display:block;animation:fadein .35s ease}
   @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .kicker{color:var(--gold);font-weight:bold;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;margin:0 0 4px}
+  .kicker{color:var(--golddark);font-weight:bold;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;margin:0 0 4px}
   h2{color:var(--navy);margin:0 0 12px}
   .scenario{background:#f3efe0;border-left:5px solid var(--gold);padding:14px 18px;border-radius:0 8px 8px 0;margin:14px 0}
   .objectives{background:#eef1f6;border-radius:10px;padding:16px 20px;margin:14px 0}
@@ -218,7 +219,7 @@ const SCREENS = [
 { id:'close', title:'You\u2019re Done', html:`
   <p class="kicker">Course complete</p><h2>You Have the Three Moves</h2>
   <div class="cert">
-    <p style="margin:0;color:var(--gold);letter-spacing:.1em;font-size:.8rem">CERTIFICATE OF COMPLETION</p>
+    <p style="margin:0;color:var(--golddark);letter-spacing:.1em;font-size:.8rem">CERTIFICATE OF COMPLETION</p>
     <h2 style="margin:8px 0">AI Literacy for Teachers</h2>
     <p>Prompt It \u00b7 Check It \u00b7 Protect It</p>
     <p id="certline">Completed by a K\u201312 educator</p>
