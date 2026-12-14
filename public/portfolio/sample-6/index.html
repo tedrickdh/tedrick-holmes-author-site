@@ -101,6 +101,14 @@
   .memcard.sel{border-color:var(--gold);background:#fdf6dd}
   .memcard.matched{border-color:var(--ok);background:#e6f4ea;cursor:default}
   .memcard .mkind{font-size:.7rem;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;color:var(--golddark);display:block;margin-bottom:5px}
+  /* Module 6 accordion */
+  .shelf-panel{border:1px solid #e3dcc4;border-radius:10px;margin:0 0 10px;background:#f8f5ea}
+  .shelf-panel summary{cursor:pointer;padding:14px 18px;font-weight:bold;color:var(--navy);line-height:1.5}
+  .shelf-panel summary:hover{color:var(--navy2)}
+  .shelf-panel .shelf-body{padding:0 18px 16px;line-height:1.6}
+  .shelf-panel .shelf-body p{margin:6px 0}
+  .shelf-panel .shelf-body ul,.shelf-panel .shelf-body ol{line-height:1.65;padding-left:22px;margin:8px 0}
+  .shelf-status{color:var(--muted);font-size:.9rem}
   /* Application + job aid */
   textarea{width:100%;min-height:120px;font:inherit;font-size:.98rem;padding:12px 14px;border:1px solid #d4dbe6;border-radius:8px;background:#fff;color:var(--ink);line-height:1.55}
   #goodlooks{display:none;margin-top:14px;background:#eef1f6;border-radius:10px;padding:16px 20px;line-height:1.6}
@@ -140,7 +148,7 @@
 </header>
 <main>
   <p><a href="../index.html">&larr; Back to the portfolio</a></p>
-  <p>This is the playable mirror of the flagship course. Every module below teaches one design technique <em>through</em> that technique: you take a diagnostic, hunt hotspots, answer inside a video, steer a branching scenario, label and mark real objective text, drill flashcards, match principles to examples, and finish with a scored assessment and an authentic redesign task. The native eXeLearning course (SCORM 1.2) and the six H5P activity packages are in build and will be downloadable from the portfolio page.</p>
+  <p>This is the playable mirror of the flagship course. Every module below teaches one design technique <em>through</em> that technique: you take a diagnostic, hunt hotspots, answer inside a video, steer a branching scenario, label and mark real objective text, drill flashcards, match principles to examples, and finish with a scored assessment and an authentic redesign task. The mirror now presents all nine modules, including Module 6, The Designer’s Shelf.</p>
   <nav class="modnav" aria-label="Course modules">
     <a href="#mod0" id="nav-mod0">0 · Diagnostic</a>
     <a href="#mod1" id="nav-mod1">1 · Hotspots</a>
@@ -148,6 +156,7 @@
     <a href="#mod3" id="nav-mod3">3 · Branching</a>
     <a href="#mod4" id="nav-mod4">4 · Touch the content</a>
     <a href="#mod5" id="nav-mod5">5 · Make it stick</a>
+    <a href="#mod6" id="nav-mod6">6 · Designer’s Shelf</a>
     <a href="#mod7" id="nav-mod7">7 · Final assessment</a>
     <a href="#mod8" id="nav-mod8">8 · Capstone</a>
   </nav>
@@ -272,6 +281,60 @@
     <div class="fb" id="memfb" role="status"></div>
   </section>
 
+  <!-- MODULE 6 · THE DESIGNER'S SHELF -->
+  <section class="card" id="mod6" aria-labelledby="mod6h">
+    <p class="kicker">Module 6 · The Designer's Shelf</p>
+    <h2 id="mod6h">The Designer's Shelf: frameworks you keep within reach</h2>
+    <p>Good designers do not memorize frameworks — they keep them on a shelf and pull them down at the moment of need. Open each panel below. Opening all four completes this module — <span id="shelfcount">0 of 4</span> opened.</p>
+    <details class="shelf-panel" data-shelf="0" ontoggle="shelfToggle(this)">
+      <summary>The Module Sequence</summary>
+      <div class="shelf-body">
+        <p>Hook → measurable objectives → prior knowledge → chunked content → demonstration → practice → knowledge check with feedback → authentic application → final assessment → summary and resources. Ten moves, in order, every course.</p>
+      </div>
+    </details>
+    <details class="shelf-panel" data-shelf="1" ontoggle="shelfToggle(this)">
+      <summary>Mayer's Principles, the short list</summary>
+      <div class="shelf-body">
+        <ul>
+          <li><strong>Coherence:</strong> cut what does not teach.</li>
+          <li><strong>Signaling:</strong> point at what matters.</li>
+          <li><strong>Segmenting:</strong> learner-paced chunks.</li>
+          <li><strong>Multimedia:</strong> words plus relevant visuals beat words alone.</li>
+          <li><strong>Personalization:</strong> conversational tone beats formal text.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="shelf-panel" data-shelf="2" ontoggle="shelfToggle(this)">
+      <summary>The Feedback Formula</summary>
+      <div class="shelf-body">
+        <p>Say what was right or wrong, say why, say what to do next. Feedback that only grades is a score; feedback that teaches changes the next attempt.</p>
+      </div>
+    </details>
+    <details class="shelf-panel" data-shelf="3" ontoggle="shelfToggle(this)">
+      <summary>The Job Aid Rule</summary>
+      <div class="shelf-body">
+        <p>If a learner will need it on the job, it should leave the course with them: one page, printable, written for the moment of use — not a summary of the course.</p>
+        <p><strong>Downloadable job aid:</strong> The Module Sequence checklist — the ten moves above on one page. It is reproduced on the final page of this course and in the portfolio version as a printable checklist.</p>
+        <div class="jobaid">
+          <h3>Job Aid — The Module Sequence Checklist</h3>
+          <ol>
+            <li><strong>Hook</strong></li>
+            <li><strong>Measurable objectives</strong></li>
+            <li><strong>Prior knowledge</strong></li>
+            <li><strong>Chunked content</strong></li>
+            <li><strong>Demonstration</strong></li>
+            <li><strong>Practice</strong></li>
+            <li><strong>Knowledge check with feedback</strong></li>
+            <li><strong>Authentic application</strong></li>
+            <li><strong>Final assessment</strong></li>
+            <li><strong>Summary and resources</strong></li>
+          </ol>
+        </div>
+      </div>
+    </details>
+    <p class="shelf-status" id="shelfstatus" role="status">Open each panel to complete Module 6.</p>
+  </section>
+
   <!-- MODULE 7 · FINAL ASSESSMENT -->
   <section class="card" id="mod7" aria-labelledby="mod7h">
     <p class="kicker">Module 7 · Final Assessment</p>
@@ -325,18 +388,19 @@
 
 <script>
 /* ============ shared completion state ============ */
-const DONE = { diag:false, hotspots:false, video:false, branch:false, drag:false, words:false, cards:false, memory:false, final:false, apply:false };
+const DONE = { diag:false, hotspots:false, video:false, branch:false, drag:false, words:false, cards:false, memory:false, shelf:false, final:false, apply:false };
 const DONE_LABELS = [
   ['diag','Module 0 — diagnostic pre-check'], ['hotspots','Module 1 — five design sins found'],
   ['video','Module 2 — interactive video checks'], ['branch','Module 3 — branching scenario finished'],
   ['drag','Module 4A — objective labeled'], ['words','Module 4B — unmeasurable verbs found'],
   ['cards','Module 5A — all flashcards flipped'], ['memory','Module 5B — memory match completed'],
+  ['shelf','Module 6 — Designer\u2019s Shelf: all four panels opened'],
   ['final','Module 7 — final assessment passed (80% bar)'], ['apply','Module 7 — redesign outline written']
 ];
 function markDone(key){
   if (DONE[key]) { renderDone(); return; }
   DONE[key] = true;
-  const navmap = { diag:'nav-mod0', hotspots:'nav-mod1', video:'nav-mod2', branch:'nav-mod3', drag:'nav-mod4', words:'nav-mod4', cards:'nav-mod5', memory:'nav-mod5', final:'nav-mod7', apply:'nav-mod7' };
+  const navmap = { diag:'nav-mod0', hotspots:'nav-mod1', video:'nav-mod2', branch:'nav-mod3', drag:'nav-mod4', words:'nav-mod4', cards:'nav-mod5', memory:'nav-mod5', shelf:'nav-mod6', final:'nav-mod7', apply:'nav-mod7' };
   const nav = document.getElementById(navmap[key]);
   if (nav && DONE.drag && DONE.words && (key==='drag'||key==='words')) nav.classList.add('done');
   else if (nav && DONE.cards && DONE.memory && (key==='cards'||key==='memory')) nav.classList.add('done');
@@ -766,6 +830,21 @@ function memPick(btn){
   }
   memSel = null;
   document.getElementById('memstatus').textContent = 'Moves: ' + memMoves + ' · Pairs: ' + memPairs + ' of 6';
+}
+
+/* ============ Module 6 · Designer's Shelf accordion ============ */
+let shelfOpened = new Set();
+function shelfToggle(panel){
+  if (!panel.open) return;
+  const key = panel.dataset.shelf;
+  if (shelfOpened.has(key)) return;
+  shelfOpened.add(key);
+  document.getElementById('shelfcount').textContent = shelfOpened.size + ' of 4';
+  if (shelfOpened.size === 4) {
+    const st = document.getElementById('shelfstatus');
+    st.textContent = 'All four panels opened \u2014 Module 6 complete.';
+    markDone('shelf');
+  }
 }
 
 /* ============ Module 7 · Final assessment ============ */
