@@ -22,6 +22,15 @@
   .status.ready{background:var(--gold);color:var(--navy2)}
   a{color:var(--navy);font-weight:bold}
   ul{line-height:1.6} p{line-height:1.6}
+  .hero{margin:0 0 10px}
+  .hero img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #e3dcc8;box-shadow:0 3px 14px rgba(15,32,64,.12)}
+  .ic{display:inline-block;vertical-align:-5px;margin-right:9px;color:var(--navy)}
+  .ic svg{width:23px;height:23px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .ic svg .f{fill:currentColor;stroke:none}
+  @media (prefers-reduced-motion: no-preference){
+    main{animation:rise .45s ease both}
+    @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  }
   footer{background:var(--navy2);color:var(--cream);text-align:center;padding:24px;font-size:.9rem}
 </style>
 </head>
@@ -34,11 +43,12 @@
   <p class="tag">AI Training · eLearning · Instructor-Led Design · Performance Support</p>
 </header>
 <main>
+  <figure class="hero"><img src="hero.jpg" alt="Painterly illustration of a designer's desk with a laptop, an open notebook, pencils, a mug, and a warm lamp, in navy, gold, and cream tones." width="1440" height="480"></figure>
   <h2>Work Samples</h2>
 
   <div class="card">
     <div class="meta">Authored Course · eXeLearning · SCORM</div>
-    <h3>AI Literacy for Teachers: Prompt It, Check It, Protect It <span class="status ready">Live demo built</span></h3>
+    <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path class="f" d="M10 8.5l5 2.7-5 2.7z"/><path d="M8 21h8"/></svg></span>AI Literacy for Teachers: Prompt It, Check It, Protect It <span class="status ready">Live demo built</span></h3>
 <p><a href="sample-1/index.html">Run the interactive course demo</a> — full 10-screen course with checks, a sorting activity, and a scored final quiz (80% to pass). Native eXeLearning project created and saved — <a href="sample-1/ai-literacy-for-teachers-scorm.zip">download the SCORM 1.2 package</a> (331 KB).</p>
     <p>A 20-minute self-paced mini-course that teaches teachers to write a structured prompt, verify AI output before it reaches students, and keep student data out of public AI tools. Scenario-first design, checks after every section, 80%-to-pass final quiz, and a printable job aid.</p>
     <p><em>Process:</em> needs analysis → measurable objectives → storyboard → build → SCORM + HTML export.</p>
@@ -46,7 +56,7 @@
 
   <div class="card">
     <div class="meta">Branching Scenario · H5P (Lumi)</div>
-    <h3>Calm First: A New RBT's First Escalation <span class="status ready">Live demo built</span></h3>
+    <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="5.5" r="2.2"/><circle cx="19" cy="18.5" r="2.2"/><path d="M7 11l7-4.5M7 13l7 4.5"/></svg></span>Calm First: A New RBT's First Escalation <span class="status ready">Live demo built</span></h3>
 <p><a href="sample-2/index.html">Run the branching scenario</a> — every choice changes what happens next, with feedback at each branch and a recap of the path you took.</p>
 <p>Built natively in Lumi (H5P Branching Scenario) — <a href="sample-2/calm-first-branching-scenario.h5p">download the .h5p package</a> (7.4 MB).</p>
     <p>A decision scenario for ABA technician onboarding: 6–8 choices, three endings, and feedback that explains the reasoning at every branch. Built from real clinic-floor practice, designed for the healthcare training market.</p>
@@ -54,7 +64,7 @@
 
   <div class="card">
     <div class="meta">Interactive Video · H5P (Lumi)</div>
-    <h3>AI for Teachers — Interactive Lesson <span class="status ready">Live demo built</span></h3>
+    <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path class="f" d="M10 9.3l5 2.7-5 2.7z"/></svg></span>AI for Teachers — Interactive Lesson <span class="status ready">Live demo built</span></h3>
 <p><a href="sample-3/index.html">Watch the interactive lesson</a> — Lesson 1.3, "Safety, Privacy, and Policy First" (6:08), with chapter markers, captions, three pause-and-answer questions, and an end-of-lesson check.</p>
     <p>One lesson from my AI for Teachers course (20 lessons, live on Payhip) rebuilt with chapter markers, pause-and-answer questions, and an end-of-lesson check — showing how passive video becomes assessed learning.</p>
   </div>
@@ -62,13 +72,13 @@
   <div class="card">
     <div class="meta">Instructor-Led · Presentation + Job Aid</div>
 <p><a href="sample-4/index.html">Read the case study and download both artifacts</a> — the real Workshop 2 deck (38 slides, full facilitator notes) and the 14-page attendee packet.</p>
-    <h3>AI &amp; EdTech Integration PD Series <span class="status ready">Built — live work</span></h3>
+    <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="12" rx="1.5"/><path d="M7 12l3-2.6 2.5 1.9L16 8M12 15.5V19M8.5 21l3.5-2 3.5 2"/></svg></span>AI &amp; EdTech Integration PD Series <span class="status ready">Built — live work</span></h3>
     <p>Four half-day workshops for schools: facilitator decks with full speaker notes, matched attendee packets with page-level cross-references, and participation + project-based layers in every session. Deck-to-packet mapping is the design system.</p>
   </div>
 
   <div class="card">
     <div class="meta">Audio · Micro-Learning</div>
-    <h3>Prompt · Check · Protect — Audio Micro-Lesson <span class="status ready">Live demo built</span></h3>
+    <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span>Prompt · Check · Protect — Audio Micro-Lesson <span class="status ready">Live demo built</span></h3>
 <p><a href="sample-5/index.html">Listen to the micro-lesson</a> — 4 minutes of narration with chapter jumps, a full transcript, and a 3-question check.</p>
     <p>A narrated micro-lesson with a 3-question follow-up, designed for a teacher's commute and a Monday-morning behavior change.</p>
   </div>

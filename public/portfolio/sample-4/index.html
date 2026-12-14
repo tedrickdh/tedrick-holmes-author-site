@@ -19,6 +19,12 @@
   .label{color:var(--golddark);font-weight:bold;letter-spacing:.07em;text-transform:uppercase;font-size:.72rem}
   .dl{display:inline-block;background:var(--navy);color:var(--cream);text-decoration:none;border-radius:8px;padding:10px 18px;margin:6px 8px 2px 0;font-size:.95rem}
   .dl:hover{background:#1a3565}
+  .dl svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:8px}
+  .band{height:24px;background-color:var(--navy);background-image:radial-gradient(circle,var(--gold) 2.2px,transparent 2.8px),linear-gradient(var(--gold),var(--gold));background-size:46px 24px,100% 2px;background-position:center center,center center;background-repeat:repeat-x,no-repeat}
+  @media (prefers-reduced-motion: no-preference){
+    main{animation:rise .45s ease both}
+    @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  }
   ul{margin-top:4px}
   footer{max-width:860px;margin:0 auto;padding:0 22px 30px;color:var(--muted);font-size:.85rem}
 </style>
@@ -28,6 +34,7 @@
   <h1>Instructor-Led Design — Workshop 2: AI for Teachers — Plan, Build, Assess</h1>
   <p>Case study · Facilitator deck + attendee packet · Designed by Tedrick Holmes, M.Ed. · Portfolio Sample 4</p>
 </header>
+<div class="band" aria-hidden="true"></div>
 <main>
 
   <div class="card">
@@ -41,14 +48,14 @@
     <h2>Artifact 1 — The facilitator deck (38 slides)</h2>
     <p><span class="label">Process</span><br>The deck is built as a timed run-of-show, not a slide lecture. Facilitator notes on all 38 slides specify purpose, exact timing within the 180 minutes, and talking points. Slides are tagged <strong>Half-Day Core</strong> or <strong>Full-Day Extension</strong>, so the same deck runs both formats without redesign. A participation contract is set in the first five minutes: modes rotate every 10–15 minutes, every spoken activity has a written equivalent that counts fully, and nobody is cold-called — accessibility and psychological safety are designed in, not improvised.</p>
     <p><span class="label">Tools</span><br>PowerPoint, built on a branded Holmes template (navy / gold / cream).</p>
-    <a class="dl" href="workshop2-deck.pptx" download>Download the deck (.pptx, with facilitator notes)</a>
+    <a class="dl" href="workshop2-deck.pptx" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download the deck (.pptx, with facilitator notes)</a>
   </div>
 
   <div class="card">
     <h2>Artifact 2 — The attendee packet (14 pages)</h2>
     <p><span class="label">Process</span><br>The packet is the performance-support half of the design — teachers work <em>in</em> it all session and keep it after. Structure: agenda and driving question ("What can I build today that I will actually use?"), a keep-this-page prompting reference (a usable prompt names four things: task, context, constraints, format), three timed worksheets (Plan — from standard to lesson segment; Build — differentiate the access, not the goal; Assess — a 10-question check planner), a one-page workflow for the auto-graded check from start to finish, a triad critique protocol (Warm / Cool / One next step), a keep-this-page guardrails sheet, a take-home plan, a closing silent reflection, and notes pages.</p>
     <p><span class="label">Result</span><br>The pair functions as one system: the deck runs the room, the packet captures the work. A teacher who missed the session can still complete all three deliverables from the packet alone — the definition of a job aid doing its job.</p>
-    <a class="dl" href="workshop2-packet.pdf" download>Download the attendee packet (.pdf, 14 pages)</a>
+    <a class="dl" href="workshop2-packet.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download the attendee packet (.pdf, 14 pages)</a>
   </div>
 
   <div class="card">

@@ -19,6 +19,12 @@
   .chip{background:#eef1f6;border:1px solid #d4dbe6;border-radius:20px;padding:6px 14px;font:inherit;font-size:.88rem;cursor:pointer}
   .chip:hover{border-color:var(--navy)}
   .chip.done{background:#e6f4ea;border-color:var(--ok)}
+  .chnum{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font-size:.74rem;font-weight:bold;margin-right:7px;vertical-align:-5px}
+  @media (prefers-reduced-motion: no-preference){
+    #quiz.show{animation:fadein .3s ease}
+    #final.show{animation:fadein .3s ease}
+    @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  }
   #quiz{display:none;margin-top:18px;background:#f3efe0;border:1px solid var(--gold);border-radius:10px;padding:20px 22px}
   #quiz.show{display:block}
   #quiz h3{margin-top:0;color:var(--navy)}
@@ -51,12 +57,12 @@
       Your browser does not support the video element.
     </video>
     <div class="chapters" role="group" aria-label="Chapters">
-      <button class="chip" onclick="jump(0)">0:00 The decision point</button>
-      <button class="chip" onclick="jump(52)">0:52 The one-sentence rule</button>
-      <button class="chip" onclick="jump(150)">2:30 District rules vary</button>
-      <button class="chip" onclick="jump(216)">3:36 The ethics test</button>
-      <button class="chip" onclick="jump(274)">4:34 Convenience ≠ permission</button>
-      <button class="chip" onclick="jump(298)">4:58 Your action step</button>
+      <button class="chip" onclick="jump(0)"><span class="chnum" aria-hidden="true">1</span>0:00 The decision point</button>
+      <button class="chip" onclick="jump(52)"><span class="chnum" aria-hidden="true">2</span>0:52 The one-sentence rule</button>
+      <button class="chip" onclick="jump(150)"><span class="chnum" aria-hidden="true">3</span>2:30 District rules vary</button>
+      <button class="chip" onclick="jump(216)"><span class="chnum" aria-hidden="true">4</span>3:36 The ethics test</button>
+      <button class="chip" onclick="jump(274)"><span class="chnum" aria-hidden="true">5</span>4:34 Convenience ≠ permission</button>
+      <button class="chip" onclick="jump(298)"><span class="chnum" aria-hidden="true">6</span>4:58 Your action step</button>
     </div>
     <p id="status">The video pauses itself at three points with a question. Answer to continue — <span id="answered">0 of 3</span> pause questions answered, plus a final check at the end.</p>
 
