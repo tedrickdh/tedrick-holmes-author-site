@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive by Design: Building eLearning Learners Actually Finish — Tedrick Holmes</title>
+<style>
+  :root{--navy:#0F2040;--navy2:#1a3565;--gold:#C9A227;--golddark:#86681C;--cream:#FAF6EC;--ink:#1c2430;--muted:#5a6572;--ok:#1e7a34;--bad:#b3261e;--warn:#8A5F00;--card:#fff}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 6px rgba(15,32,64,.9)}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink)}
+  header{background:var(--navy);color:var(--cream);padding:24px 28px 18px;border-bottom:5px solid var(--gold)}
+  header h1{margin:0 0 4px;font-size:1.5rem}
+  header p{margin:0;color:#d8cfae;font-size:.95rem}
+  .flag{display:inline-block;background:var(--gold);color:var(--navy);font-weight:bold;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 12px;margin-bottom:10px}
+  main{max-width:920px;margin:0 auto;padding:26px 22px 44px}
+  .card{background:var(--card);border:1px solid #e3dcc4;border-radius:12px;padding:24px 28px;box-shadow:0 2px 10px rgba(15,32,64,.06);margin-bottom:22px}
+  .kicker{color:var(--golddark);font-weight:bold;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;margin:0 0 4px}
+  h2{color:var(--navy);margin:0 0 10px;font-size:1.3rem}
+  h3{color:var(--navy)}
+  p{line-height:1.6}
+  .modnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .modnav a{background:#fff;border:1px solid #d4dbe6;border-radius:999px;padding:7px 14px;font-size:.88rem;color:var(--navy);text-decoration:none;font-weight:bold}
+  .modnav a.done{background:#e6f4ea;border-color:var(--ok)}
+  .btn{background:var(--navy);color:var(--cream);border:none;border-radius:8px;padding:11px 22px;font:inherit;cursor:pointer}
+  .btn:hover{background:var(--navy2)}
+  .btn.gold{background:var(--gold);color:var(--navy);font-weight:bold}
+  .btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .opt{display:block;width:100%;text-align:left;background:#eef1f6;border:2px solid #d4dbe6;border-radius:10px;padding:12px 16px;margin:0 0 8px;font:inherit;font-size:.97rem;cursor:pointer;color:var(--ink)}
+  .opt:hover{border-color:var(--navy)}
+  .opt.right{border-color:var(--ok);background:#e6f4ea}
+  .opt.wrong{border-color:var(--bad);background:#fdecea}
+  .opt:disabled{cursor:default}
+  .fb{display:none;margin-top:10px;padding:11px 14px;border-radius:8px;font-size:.95rem;line-height:1.55}
+  .fb.show{display:block}
+  .fb.good{background:#e6f4ea;border:1px solid var(--ok)}
+  .fb.poor{background:#fdecea;border:1px solid var(--bad)}
+  .fb.mid{background:#fdf3d7;border:1px solid var(--warn)}
+  .statusline{color:var(--muted);font-size:.9rem}
+  .qblock{margin:0 0 20px}
+  .qblock h3{margin:0 0 8px;font-size:1.05rem}
+  /* Bad slide + hotspots */
+  .badslide{position:relative;background:#fff;border:2px solid #b9b29a;border-radius:6px;padding:0;overflow:hidden;max-width:640px;margin:14px 0}
+  .badslide .bs-title{background:#7a2020;color:#fff;padding:10px 16px;font-family:Arial,sans-serif;font-weight:bold;font-size:1.05rem}
+  .badslide .bs-body{padding:14px 18px 40px;font-family:Arial,sans-serif}
+  .badslide .bs-wall{font-size:.72rem;line-height:1.35;color:#333;margin:0 0 10px}
+  .badslide .bs-img{background:linear-gradient(120deg,#ffd98a,#ff9d7a);border:1px dashed #b06a00;border-radius:4px;padding:12px;font-size:.8rem;color:#5a3200;margin:0 0 10px}
+  .badslide .bs-tiny{font-size:.6rem;color:#444;margin:0 0 8px}
+  .badslide .bs-foot{position:absolute;left:0;right:0;bottom:0;background:#eee7d2;padding:6px 18px;font-family:Arial,sans-serif;font-size:.75rem;color:#5a5140}
+  .hotspot{position:absolute;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4);font:inherit;font-weight:bold;font-size:1.05rem;cursor:pointer;line-height:1;padding:0}
+  .hotspot.found{background:var(--ok)}
+  .sinlist{margin:12px 0 0;padding-left:20px;line-height:1.6}
+  .sinlist li{margin:6px 0}
+  /* Video */
+  video{width:100%;border-radius:8px;background:#000}
+  .chapters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .chip{background:#eef1f6;border:1px solid #d4dbe6;border-radius:20px;padding:6px 14px;font:inherit;font-size:.88rem;cursor:pointer;color:var(--ink)}
+  .chip:hover{border-color:var(--navy)}
+  #vidquiz{display:none;margin-top:18px;background:#f3efe0;border:1px solid var(--gold);border-radius:10px;padding:20px 22px}
+  #vidquiz.show{display:block}
+  #vidfinal{display:none;margin-top:18px;background:#e6f4ea;border:1px solid var(--ok);border-radius:10px;padding:18px 22px}
+  #vidfinal.show{display:block}
+  /* Branching */
+  .scene{background:#f3efe0;border-left:5px solid var(--gold);padding:14px 18px;border-radius:0 8px 8px 0;margin:12px 0;line-height:1.6}
+  .ending{border-radius:10px;padding:18px 22px;margin-top:14px;display:none}
+  .ending.show{display:block}
+  .ending.great{background:#e6f4ea;border:1px solid var(--ok)}
+  .ending.okay{background:#fdf3d7;border:1px solid var(--warn)}
+  .ending.unsafe{background:#fdecea;border:1px solid var(--bad)}
+  .recap{font-size:.92rem;color:var(--muted);line-height:1.6}
+  /* Drag and drop */
+  .labels{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .labelchip{background:var(--navy);color:var(--cream);border:none;border-radius:999px;padding:9px 18px;font:inherit;font-size:.92rem;cursor:pointer}
+  .labelchip[aria-pressed="true"]{background:var(--gold);color:var(--navy);font-weight:bold}
+  .labelchip.placed{opacity:.45}
+  .objline{line-height:2.1;font-size:1.05rem;background:#f8f5ea;border:1px solid #e3dcc4;border-radius:10px;padding:16px 20px}
+  .seg{border-bottom:3px solid #d4dbe6;border-radius:4px;padding:2px 4px;cursor:pointer;background:transparent;border-top:none;border-left:none;border-right:none;font:inherit;font-size:1.05rem;color:var(--ink)}
+  .seg:hover{border-bottom-color:var(--navy)}
+  .seg .seglabel{display:block;font-size:.72rem;font-weight:bold;letter-spacing:.05em;text-transform:uppercase;color:var(--golddark);min-height:.9rem}
+  .seg.right{border-bottom-color:var(--ok);background:#e6f4ea}
+  .seg.wrong{border-bottom-color:var(--bad);background:#fdecea}
+  /* Mark the words */
+  .mtw{line-height:2.2;font-size:1.05rem;background:#f8f5ea;border:1px solid #e3dcc4;border-radius:10px;padding:16px 20px}
+  .w{border:none;background:transparent;font:inherit;font-size:1.05rem;padding:1px 3px;border-radius:4px;cursor:pointer;color:var(--ink);border-bottom:2px dotted #b9b29a}
+  .w[aria-pressed="true"]{background:#fdf3d7;border-bottom:2px solid var(--warn);font-weight:bold}
+  .w.right{background:#e6f4ea;border-bottom:2px solid var(--ok);font-weight:bold}
+  .w.wrong{background:#fdecea;border-bottom:2px solid var(--bad)}
+  .w.missed{background:#fff;border:2px dashed var(--warn)}
+  /* Flashcards */
+  .fcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+  .fcard{background:#eef1f6;border:2px solid #d4dbe6;border-radius:10px;padding:18px;font:inherit;text-align:left;cursor:pointer;color:var(--ink);min-height:130px;width:100%}
+  .fcard:hover{border-color:var(--navy)}
+  .fcard .side{font-size:.72rem;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;color:var(--golddark);display:block;margin-bottom:8px}
+  .fcard .ftext{line-height:1.5;display:block}
+  .fcard.flipped{background:#fdf6dd;border-color:var(--gold)}
+  /* Memory */
+  .memgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+  .memcard{background:#fff;border:2px solid #d4dbe6;border-radius:10px;padding:14px 16px;font:inherit;font-size:.95rem;text-align:left;cursor:pointer;color:var(--ink);line-height:1.45}
+  .memcard:hover{border-color:var(--navy)}
+  .memcard.sel{border-color:var(--gold);background:#fdf6dd}
+  .memcard.matched{border-color:var(--ok);background:#e6f4ea;cursor:default}
+  .memcard .mkind{font-size:.7rem;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;color:var(--golddark);display:block;margin-bottom:5px}
+  /* Application + job aid */
+  textarea{width:100%;min-height:120px;font:inherit;font-size:.98rem;padding:12px 14px;border:1px solid #d4dbe6;border-radius:8px;background:#fff;color:var(--ink);line-height:1.55}
+  #goodlooks{display:none;margin-top:14px;background:#eef1f6;border-radius:10px;padding:16px 20px;line-height:1.6}
+  #goodlooks.show{display:block}
+  .jobaid{border:2px solid var(--navy);border-radius:10px;padding:20px 24px;background:#fffdf4}
+  .jobaid h3{margin-top:0}
+  .jobaid ol{line-height:1.7;padding-left:22px}
+  .checklist{list-style:none;padding:0;margin:12px 0;line-height:1.7}
+  .checklist li{margin:5px 0}
+  .doneflag{color:var(--ok);font-weight:bold}
+  .todoflag{color:var(--muted)}
+  #completebanner{display:none;margin-top:16px;background:var(--navy);color:var(--cream);border-radius:10px;padding:20px 24px;border:3px double var(--gold)}
+  #completebanner.show{display:block}
+  #completebanner h3{color:var(--gold);margin-top:0}
+  @media (prefers-reduced-motion: no-preference){
+    .fb.show,#vidquiz.show,#vidfinal.show,.ending.show,#goodlooks.show{animation:fadein .3s ease}
+    @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  }
+  @media(max-width:560px){
+    header{padding:18px}header h1{font-size:1.3rem}main{padding:20px 14px 36px}
+    .card{padding:18px 14px}.memgrid,.fcgrid{grid-template-columns:1fr}
+    #vidquiz{padding:16px 14px}.chip{padding:8px 14px}
+  }
+  footer{max-width:920px;margin:0 auto;padding:0 22px 30px;color:var(--muted);font-size:.85rem;line-height:1.6}
+  @media print{
+    body{background:#fff}
+    header,.modnav,.card,footer{display:none}
+    .card.printarea{display:block;border:none;box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="flag">Flagship · Sample 6</span>
+  <h1>Interactive by Design: Building eLearning Learners Actually Finish</h1>
+  <p>A course about interactive design that teaches every technique by making you use it · Designed by Tedrick Holmes, M.Ed. · Built with eXeLearning + H5P (Lumi) — no paid authoring tools</p>
+</header>
+<main>
+  <p><a href="../index.html">&larr; Back to the portfolio</a></p>
+  <p>This is the playable mirror of the flagship course. Every module below teaches one design technique <em>through</em> that technique: you take a diagnostic, hunt hotspots, answer inside a video, steer a branching scenario, label and mark real objective text, drill flashcards, match principles to examples, and finish with a scored assessment and an authentic redesign task. The native eXeLearning course (SCORM 1.2) and the six H5P activity packages are in build and will be downloadable from the portfolio page.</p>
+  <nav class="modnav" aria-label="Course modules">
+    <a href="#mod0" id="nav-mod0">0 · Diagnostic</a>
+    <a href="#mod1" id="nav-mod1">1 · Hotspots</a>
+    <a href="#mod2" id="nav-mod2">2 · Interactive video</a>
+    <a href="#mod3" id="nav-mod3">3 · Branching</a>
+    <a href="#mod4" id="nav-mod4">4 · Touch the content</a>
+    <a href="#mod5" id="nav-mod5">5 · Make it stick</a>
+    <a href="#mod7" id="nav-mod7">7 · Final assessment</a>
+    <a href="#mod8" id="nav-mod8">8 · Capstone</a>
+  </nav>
+
+  <!-- MODULE 0 · DIAGNOSTIC -->
+  <section class="card" id="mod0" aria-labelledby="mod0h">
+    <p class="kicker">Module 0 · Start Here</p>
+    <h2 id="mod0h">Diagnose before you design</h2>
+    <p>Good courses start by finding out what the learner already knows — not to grade them, but to aim the teaching. This pre-check is <strong>ungraded</strong>. Five questions, mixed formats. At the end you'll get a map: what you already know, and what this course builds.</p>
+    <div id="diag"></div>
+    <div class="fb" id="diagfb" role="status"></div>
+    <p><button class="btn gold" id="diagbtn" onclick="scoreDiag()">See my starting map</button></p>
+  </section>
+
+  <!-- MODULE 1 · HOTSPOTS -->
+  <section class="card" id="mod1" aria-labelledby="mod1h">
+    <p class="kicker">Module 1 · The Hook</p>
+    <h2 id="mod1h">Find the five design sins</h2>
+    <p>A hook works when it activates what the learner already believes. You have seen this slide before — in a training you slept through. Click each numbered marker on the slide to name the design sin it marks. <strong><span id="sincount">0 of 5</span> found.</strong></p>
+    <div class="badslide" role="group" aria-label="A badly designed slide with five hotspot markers">
+      <div class="bs-title">Photosynthesis: An Overview (Slide 1 of 47)</div>
+      <div class="bs-body">
+        <p class="bs-wall">Photosynthesis is a process used by plants and other organisms to convert light energy into chemical energy that, through cellular respiration, can later be released to fuel the organism's activities and this energy is stored in carbohydrate molecules such as sugars and starches which are synthesized from carbon dioxide and water and in most cases oxygen is also released as a waste product and photosynthesis is largely responsible for producing and maintaining the oxygen content of the Earth's atmosphere and supplies most of the energy necessary for life on Earth and although photosynthesis is performed differently by different species the process always begins when energy from light is absorbed by reaction centers…</p>
+        <p class="bs-img">[ Decorative clip-art sun and rainbow — no caption, no description ]</p>
+        <p class="bs-tiny">Fine print: exceptions, caveats, and the three equations your instructor actually cares about are listed here in 8-point type, including the light-dependent reactions, the Calvin cycle inputs and outputs, and the factors affecting rate.</p>
+      </div>
+      <div class="bs-foot">Questions at the end (maybe) · No practice · No feedback until the final test</div>
+      <button class="hotspot" style="left:12px;top:52px" onclick="findSin(0,this)" aria-label="Hotspot 1: the opening paragraph">1</button>
+      <button class="hotspot" style="right:12px;top:8px" onclick="findSin(1,this)" aria-label="Hotspot 2: the title bar">2</button>
+      <button class="hotspot" style="left:12px;top:196px" onclick="findSin(2,this)" aria-label="Hotspot 3: the decorative image">3</button>
+      <button class="hotspot" style="right:14px;top:252px" onclick="findSin(3,this)" aria-label="Hotspot 4: the fine print">4</button>
+      <button class="hotspot" style="left:12px;bottom:6px" onclick="findSin(4,this)" aria-label="Hotspot 5: the footer">5</button>
+    </div>
+    <ul class="sinlist" id="sinlist" aria-live="polite"></ul>
+    <div class="fb" id="sinfb" role="status"></div>
+  </section>
+
+  <!-- MODULE 2 · INTERACTIVE VIDEO -->
+  <section class="card" id="mod2" aria-labelledby="mod2h">
+    <p class="kicker">Module 2 · Watch Like a Designer</p>
+    <h2 id="mod2h">Interactive video: pause, answer, continue</h2>
+    <p>Video teaches when the learner has to do something inside it. This is a real lesson from my AI for Teachers course (6:08), rebuilt the way Module 2 teaches: it pauses itself at three design decision points. Answer to continue — <span id="vidanswered">0 of 3</span> answered — and a final design check plays at the end.</p>
+    <video id="vid" controls preload="metadata" crossorigin="anonymous">
+      <source src="../sample-3/lesson.mp4" type="video/mp4">
+      <track kind="captions" src="../sample-3/captions.vtt" srclang="en" label="English" default>
+      Your browser does not support the video element.
+    </video>
+    <div class="chapters" role="group" aria-label="Chapters">
+      <button class="chip" onclick="vidJump(0)">0:00 The decision point</button>
+      <button class="chip" onclick="vidJump(112)">1:52 The never-enter list</button>
+      <button class="chip" onclick="vidJump(207)">3:27 The approval check</button>
+      <button class="chip" onclick="vidJump(272)">4:32 What AI may decide</button>
+    </div>
+    <div id="vidquiz" aria-live="polite">
+      <h3 id="vidqtext" style="margin-top:0"></h3>
+      <div id="vidopts"></div>
+      <div class="fb" id="vidqfb"></div>
+      <div id="vidqnext"></div>
+    </div>
+    <div id="vidfinal" aria-live="polite">
+      <h3 style="margin-top:0">Video module complete</h3>
+      <p id="vidfinaltext"></p>
+      <p><strong>The design lesson:</strong> three pauses turned six minutes of watching into four retrieval moments. If your learners only press play, you built a lecture, not a lesson.</p>
+    </div>
+  </section>
+
+  <!-- MODULE 3 · BRANCHING -->
+  <section class="card" id="mod3" aria-labelledby="mod3h">
+    <p class="kicker">Module 3 · Decisions, Not Pages</p>
+    <h2 id="mod3h">Branching scenario: The SME Wants 80 Slides</h2>
+    <p>You are the new instructional designer. Dana, a department chair and your subject-matter expert, has just sent you her slide deck with one instruction: <em>"Put this online."</em> Every choice you make moves the project — and the relationship. There are three endings. Only one of them makes you her trusted partner.</p>
+    <div id="branch"></div>
+    <div id="branchend"></div>
+  </section>
+
+  <!-- MODULE 4 · TOUCH THE CONTENT -->
+  <section class="card" id="mod4" aria-labelledby="mod4h">
+    <p class="kicker">Module 4 · Touch the Content</p>
+    <h2 id="mod4h">Active processing: label it, then hunt it</h2>
+    <h3>Part A — Label the parts of a measurable objective</h3>
+    <p>A measurable objective has four parts: <strong>Audience, Behavior, Condition, Degree</strong>. Click a label, then click the sentence part it names — or drag the label onto the part. Then check your work.</p>
+    <div class="labels" role="group" aria-label="Objective part labels">
+      <button class="labelchip" draggable="true" data-label="Audience" aria-pressed="false" onclick="pickLabel(this)">Audience</button>
+      <button class="labelchip" draggable="true" data-label="Behavior" aria-pressed="false" onclick="pickLabel(this)">Behavior</button>
+      <button class="labelchip" draggable="true" data-label="Condition" aria-pressed="false" onclick="pickLabel(this)">Condition</button>
+      <button class="labelchip" draggable="true" data-label="Degree" aria-pressed="false" onclick="pickLabel(this)">Degree</button>
+    </div>
+    <p class="objline">
+      <button class="seg" data-answer="Condition" onclick="placeSeg(this)"><span class="seglabel" aria-hidden="true"></span>Given a class set of anonymized lab reports,</button>
+      <button class="seg" data-answer="Audience" onclick="placeSeg(this)"><span class="seglabel" aria-hidden="true"></span>seventh-grade science students</button>
+      <button class="seg" data-answer="Behavior" onclick="placeSeg(this)"><span class="seglabel" aria-hidden="true"></span>will write a conclusion</button>
+      <button class="seg" data-answer="Degree" onclick="placeSeg(this)"><span class="seglabel" aria-hidden="true"></span>that cites at least two pieces of evidence from the data.</button>
+    </p>
+    <p><button class="btn gold" onclick="gradeDrag()">Check my labels</button> <button class="btn ghost" onclick="resetDrag()">Start over</button></p>
+    <div class="fb" id="dragfb" role="status"></div>
+
+    <h3 style="margin-top:28px">Part B — Mark the words: hunt the unmeasurable verbs</h3>
+    <p>Objectives fail at the verb. Click every verb in this list that <strong>cannot be measured</strong> — the ones where two graders would never agree the learner had done it. Leave the measurable verbs alone. Then check.</p>
+    <p class="mtw">By the end of the unit, learners will
+      <button class="w" data-bad="1" aria-pressed="false" onclick="toggleWord(this)">understand</button> photosynthesis,
+      <button class="w" data-bad="1" aria-pressed="false" onclick="toggleWord(this)">know</button> the parts of a cell,
+      <button class="w" data-bad="0" aria-pressed="false" onclick="toggleWord(this)">label</button> the organelles on a diagram,
+      <button class="w" data-bad="1" aria-pressed="false" onclick="toggleWord(this)">appreciate</button> why scientists classify organisms,
+      <button class="w" data-bad="0" aria-pressed="false" onclick="toggleWord(this)">solve</button> two-step equations,
+      <button class="w" data-bad="1" aria-pressed="false" onclick="toggleWord(this)">learn</button> the water cycle, and
+      <button class="w" data-bad="0" aria-pressed="false" onclick="toggleWord(this)">demonstrate</button> the lab safety procedure.
+    </p>
+    <p><button class="btn gold" onclick="gradeWords()">Check my marks</button> <button class="btn ghost" onclick="resetWords()">Start over</button></p>
+    <div class="fb" id="wordfb" role="status"></div>
+  </section>
+
+  <!-- MODULE 5 · MAKE IT STICK -->
+  <section class="card" id="mod5" aria-labelledby="mod5h">
+    <p class="kicker">Module 5 · Make It Stick</p>
+    <h2 id="mod5h">Retrieval practice: flip, then match</h2>
+    <h3>Part A — Flashcards</h3>
+    <p>Six cards. Click a card (or tab to it and press Enter) to flip it. Flip all six to complete this part — <span id="flipcount">0 of 6</span> flipped.</p>
+    <div class="fcgrid" id="fcgrid"></div>
+    <h3 style="margin-top:26px">Part B — Memory match: principle to example</h3>
+    <p>Click a <strong>principle</strong> card, then click the <strong>example</strong> that puts it into practice. Match all six pairs. <span id="memstatus">Moves: 0 · Pairs: 0 of 6</span></p>
+    <div class="memgrid" id="memgrid"></div>
+    <div class="fb" id="memfb" role="status"></div>
+  </section>
+
+  <!-- MODULE 7 · FINAL ASSESSMENT -->
+  <section class="card" id="mod7" aria-labelledby="mod7h">
+    <p class="kicker">Module 7 · Final Assessment</p>
+    <h2 id="mod7h">Prove it — then apply it</h2>
+    <p>Five questions, feedback on every answer, and an 80% bar — the same mastery standard used across this portfolio. You need 4 of 5. Miss it and you can retake.</p>
+    <div id="finalqs"></div>
+    <div class="fb" id="finalfb" role="status"></div>
+    <p><button class="btn ghost" id="retakebtn" style="display:none" onclick="resetFinal()">Retake the assessment</button></p>
+    <h3 style="margin-top:26px">Authentic application — your redesign</h3>
+    <p>Assessment ends at application. Pick one module from a course or training you own (or have sat through) and outline its redesign: the hook, one interaction, and how you'd know it worked. A few honest lines beat a page of theory.</p>
+    <label for="applybox"><strong>Your one-module redesign outline</strong></label>
+    <textarea id="applybox" placeholder="The module I chose is… Its hook will be… The interaction is… I will know it worked when…" oninput="applyInput()"></textarea>
+    <p><button class="btn gold" id="goodbtn" disabled onclick="showGood()">Compare with what good looks like</button> <span class="statusline" id="applyhint">The comparison unlocks once you've written your outline.</span></p>
+    <div id="goodlooks" tabindex="-1">
+      <h3 style="margin-top:0">What good looks like</h3>
+      <p><strong>A strong outline names three things concretely.</strong> (1) <em>A hook tied to the learner's real work</em> — "Open with the last support ticket that went wrong, not the policy PDF." (2) <em>One interaction that forces a decision</em> — "Branching scenario: the learner chooses how to respond to the angry email before seeing the model reply." (3) <em>An observable success signal</em> — "In the two weeks after, supervisors spot the new greeting in live calls." If your outline has a real situation, a decision, and a signal you could actually observe, it clears the bar — whatever the topic.</p>
+    </div>
+  </section>
+
+  <!-- MODULE 8 · CAPSTONE -->
+  <section class="card printarea" id="mod8" aria-labelledby="mod8h">
+    <p class="kicker">Module 8 · Capstone</p>
+    <h2 id="mod8h">Take the checklist with you</h2>
+    <div class="jobaid" id="jobaid">
+      <h3>Job Aid — The Module Sequence Checklist</h3>
+      <p>Every module in a course built to the Premium E-Learning Design Standard runs this sequence. Print it; pin it; build against it.</p>
+      <ol>
+        <li><strong>Hook</strong> — open with the learner's real problem, not your title slide.</li>
+        <li><strong>Measurable objectives</strong> — Audience, Behavior, Condition, Degree. Verbs a grader can see.</li>
+        <li><strong>Prior knowledge</strong> — diagnose or surface what learners already believe.</li>
+        <li><strong>Chunked content</strong> — one idea per screen; signal what matters.</li>
+        <li><strong>Demonstration</strong> — show the skill performed, not just described.</li>
+        <li><strong>Practice</strong> — the learner performs, with a safety net.</li>
+        <li><strong>Knowledge check with explanatory feedback</strong> — say why, not just right/wrong.</li>
+        <li><strong>Authentic application</strong> — a task that resembles the real job.</li>
+        <li><strong>Final assessment</strong> — aligned to the objectives, with a stated mastery bar.</li>
+        <li><strong>Summary &amp; resources</strong> — job aids and next steps the learner keeps.</li>
+      </ol>
+      <p><em>Interactive by Design</em> · Tedrick Holmes, M.Ed. · Print via the button below or your browser's print command.</p>
+    </div>
+    <p><button class="btn" onclick="window.print()">Print the job aid</button></p>
+    <h3>Your completion</h3>
+    <ul class="checklist" id="donelist"></ul>
+    <div id="completebanner" aria-live="polite">
+      <h3>Course complete</h3>
+      <p>You worked every interaction type in this course — diagnostic, hotspots, interactive video, branching, drag-and-label, mark-the-words, flashcards, memory match, a scored assessment at an 80% bar, and an authentic application. That is the free stack, pushed. The certificate pattern, SCORM package, and H5P downloads for this course arrive with the native builds and will be linked from the portfolio page.</p>
+    </div>
+  </section>
+</main>
+<footer>Flagship Sample 6. Built with eXeLearning and H5P (Lumi), the same free, open-source tools used across this portfolio. The video is Lesson 1.3 from <em>AI for Teachers</em> © Holmes Learning Academy, the designer's own course. All scenario characters are fictional. Stated honestly: this HTML mirror keeps no scores and emits no xAPI — completion tracking lives in the SCORM build.</footer>
+
+<script>
+/* ============ shared completion state ============ */
+const DONE = { diag:false, hotspots:false, video:false, branch:false, drag:false, words:false, cards:false, memory:false, final:false, apply:false };
+const DONE_LABELS = [
+  ['diag','Module 0 — diagnostic pre-check'], ['hotspots','Module 1 — five design sins found'],
+  ['video','Module 2 — interactive video checks'], ['branch','Module 3 — branching scenario finished'],
+  ['drag','Module 4A — objective labeled'], ['words','Module 4B — unmeasurable verbs found'],
+  ['cards','Module 5A — all flashcards flipped'], ['memory','Module 5B — memory match completed'],
+  ['final','Module 7 — final assessment passed (80% bar)'], ['apply','Module 7 — redesign outline written']
+];
+function markDone(key){
+  if (DONE[key]) { renderDone(); return; }
+  DONE[key] = true;
+  const navmap = { diag:'nav-mod0', hotspots:'nav-mod1', video:'nav-mod2', branch:'nav-mod3', drag:'nav-mod4', words:'nav-mod4', cards:'nav-mod5', memory:'nav-mod5', final:'nav-mod7', apply:'nav-mod7' };
+  const nav = document.getElementById(navmap[key]);
+  if (nav && DONE.drag && DONE.words && (key==='drag'||key==='words')) nav.classList.add('done');
+  else if (nav && DONE.cards && DONE.memory && (key==='cards'||key==='memory')) nav.classList.add('done');
+  else if (nav && DONE.final && DONE.apply && (key==='final'||key==='apply')) nav.classList.add('done');
+  else if (nav && key!=='drag'&&key!=='words'&&key!=='cards'&&key!=='memory'&&key!=='final'&&key!=='apply') nav.classList.add('done');
+  renderDone();
+}
+function renderDone(){
+  const ul = document.getElementById('donelist');
+  ul.innerHTML = DONE_LABELS.map(([k,label]) => DONE[k]
+    ? '<li><span class="doneflag">&#10003; Done —</span> ' + label + '</li>'
+    : '<li><span class="todoflag">Not yet —</span> ' + label + '</li>').join('');
+  const all = Object.values(DONE).every(Boolean);
+  document.getElementById('completebanner').classList.toggle('show', all);
+}
+
+/* ============ Module 0 · Diagnostic ============ */
+const DIAG = [
+  { topic:'measurable objectives', type:'Multi-choice',
+    q:'Which of these is a measurable objective?',
+    opts:[
+      {t:'Learners will understand the new grading policy.', ok:false},
+      {t:'Learners will appreciate why feedback matters.', ok:false},
+      {t:'Given a scored rubric, learners will grade two sample essays within one point of the key.', ok:true},
+      {t:'Learners will know the steps of the observation cycle.', ok:false}],
+    fb:'Only the third names an observable behavior, a condition, and a degree. "Understand," "appreciate," and "know" cannot be graded the same way twice.'},
+  { topic:'diagnostics', type:'True / False',
+    q:'True or false: a diagnostic pre-check should be graded so learners take it seriously.',
+    opts:[ {t:'True', ok:false}, {t:'False', ok:true} ],
+    fb:'False. A diagnostic aims the teaching. Grade it and learners perform instead of revealing what they actually know.'},
+  { topic:'interactivity', type:'Multi-choice',
+    q:'A learner clicks "Next" 40 times through a slide deck. What has the course actually required of them?',
+    opts:[
+      {t:'Active processing — they are advancing the content.', ok:false},
+      {t:'Nothing cognitive — navigation is not interaction with ideas.', ok:true},
+      {t:'Retrieval practice, if the deck was well written.', ok:false}],
+    fb:'Clicking Next is navigation. Interaction means the learner predicts, decides, produces, or retrieves — something that changes what happens next.'},
+  { topic:'feedback', type:'Multi-choice',
+    q:'Which feedback teaches the most?',
+    opts:[
+      {t:'"Incorrect."', ok:false},
+      {t:'"Incorrect — the answer was B."', ok:false},
+      {t:'"Not quite. You treated the symptom; the scenario asked for the cause. Re-read the data table — the pattern is in the second row."', ok:true}],
+    fb:'Explanatory feedback names the thinking error and points at the evidence. Right/wrong alone leaves the learner to guess what to fix.'},
+  { topic:'media design', type:'True / False',
+    q:'True or false: adding decorative images to a text-heavy slide improves learning by making it friendlier.',
+    opts:[ {t:'True', ok:false}, {t:'False', ok:true} ],
+    fb:'False. Mayer\u2019s coherence principle: interesting-but-irrelevant material competes for the same limited attention as the content. Friendly is not the same as helpful.'}
+];
+let diagAnswered = {};
+function renderDiag(){
+  const box = document.getElementById('diag');
+  box.innerHTML = DIAG.map((item, qi) =>
+    '<div class="qblock"><h3>' + (qi+1) + '. ' + item.q + ' <span class="statusline">(' + item.type + ' · ungraded)</span></h3>' +
+    item.opts.map((o, oi) => '<button class="opt" id="diag-' + qi + '-' + oi + '" onclick="answerDiag(' + qi + ',' + oi + ')">' + o.t + '</button>').join('') +
+    '<div class="fb" id="diagfb-' + qi + '"></div></div>').join('');
+}
+function answerDiag(qi, oi){
+  if (diagAnswered[qi] !== undefined) return;
+  diagAnswered[qi] = oi;
+  const item = DIAG[qi];
+  item.opts.forEach((o, j) => {
+    const b = document.getElementById('diag-' + qi + '-' + j);
+    b.disabled = true;
+    if (o.ok) b.classList.add('right'); else if (j === oi) b.classList.add('wrong');
+  });
+  const fb = document.getElementById('diagfb-' + qi);
+  fb.className = 'fb show ' + (item.opts[oi].ok ? 'good' : 'mid');
+  fb.innerHTML = (item.opts[oi].ok ? '<strong>Right.</strong> ' : '<strong>Worth a look.</strong> ') + item.fb;
+}
+function scoreDiag(){
+  const fb = document.getElementById('diagfb');
+  if (Object.keys(diagAnswered).length < DIAG.length) {
+    fb.className = 'fb show mid';
+    fb.textContent = 'Answer all five first — the map is only honest when it is complete. (' + Object.keys(diagAnswered).length + ' of 5 answered.)';
+    return;
+  }
+  const known = [], build = [];
+  DIAG.forEach((item, qi) => { (item.opts[diagAnswered[qi]].ok ? known : build).push(item.topic); });
+  const score = known.length;
+  fb.className = 'fb show good';
+  fb.innerHTML = '<strong>Your starting map — ' + score + ' of 5.</strong> ' +
+    (known.length ? 'You already know: <strong>' + known.join(', ') + '</strong>. ' : 'No problem — that is what a diagnostic is for. ') +
+    (build.length ? 'This course builds: <strong>' + build.join(', ') + '</strong>. Watch for those modules as you go.' : 'This course will deepen all five — the modules ahead make you practice each one, not just read about it.');
+  markDone('diag');
+}
+
+/* ============ Module 1 · Hotspots ============ */
+const SINS = [
+  '<strong>Wall of text.</strong> One unbroken paragraph carries the whole idea — no chunking, no signaling, nothing for the eye to land on. Learners do not read walls; they skim them and leave.',
+  '<strong>No objective.</strong> The title bar promises "an overview," slide 1 of 47. Nothing anywhere says what the learner will be able to <em>do</em> — so nothing can be practiced or assessed against it.',
+  '<strong>Decorative image, no description.</strong> Clip-art that teaches nothing violates Mayer\u2019s coherence principle — and with no caption or alt text it is invisible to a screen reader. Decoration plus an accessibility failure in one box.',
+  '<strong>Fine print carries the content.</strong> The material that matters most is set in 8-point type. If it matters, it gets real size, real contrast, and text that scales.',
+  '<strong>Assessment as an afterthought.</strong> "Questions at the end (maybe)" means no practice and no feedback anywhere in 47 slides. The first time learners discover a misunderstanding is the graded test.'
+];
+let sinsFound = 0;
+function findSin(i, btn){
+  if (btn.classList.contains('found')) return;
+  btn.classList.add('found');
+  sinsFound++;
+  document.getElementById('sincount').textContent = sinsFound + ' of 5';
+  const li = document.createElement('li');
+  li.innerHTML = '<strong>Sin ' + (i+1) + ':</strong> ' + SINS[i];
+  document.getElementById('sinlist').appendChild(li);
+  if (sinsFound === 5) {
+    const fb = document.getElementById('sinfb');
+    fb.className = 'fb show good';
+    fb.innerHTML = '<strong>All five found.</strong> Notice what just happened: you learned this list by hunting, not by reading it. That is the hook doing its job — prior knowledge first, lecture second.';
+    markDone('hotspots');
+  }
+}
+
+/* ============ Module 2 · Interactive video ============ */
+const vid = document.getElementById('vid');
+const VIDPAUSES = [
+  { at:112, done:false,
+    q:'Design check — this lesson opened with a decision point, not a definition. Why does that work as a hook?',
+    opts:[
+      {t:'It entertains learners before the real content starts.', ok:false, fb:'Entertainment fades. The opening works because it surfaces a decision the learner has probably already made — possibly wrong — so the lesson has something to correct.'},
+      {t:'It activates prior knowledge: the learner commits to an answer before being taught.', ok:true, fb:'Right. A committed answer turns the next minutes into feedback on the learner\u2019s own thinking. That is prior-knowledge activation, the second step of the module sequence.'},
+      {t:'It makes the video longer, which increases seat time.', ok:false, fb:'Seat time is not learning time. The hook earns attention by creating a question the learner now wants answered.'}]},
+  { at:207, done:false,
+    q:'The lesson just compressed its core rule into one sentence. In design terms, that sentence functions as…',
+    opts:[
+      {t:'A summary the learner can skim past.', ok:false, fb:'It is doing heavier work than a summary — it is the standard the learner applies to every later case.'},
+      {t:'An anchor: a memorable, checkable rule the rest of the lesson hangs on.', ok:true, fb:'Right. One sentence, stated exactly, becomes the job aid in the learner\u2019s head — and the final check at the end of this video quotes it back.'},
+      {t:'A transition to keep the pacing up.', ok:false, fb:'Pacing matters, but this sentence is content, not glue. It is the measurable takeaway of the lesson.'}]},
+  { at:272, done:false,
+    q:'You are redesigning this lesson for your own course. Which addition most improves transfer to the job?',
+    opts:[
+      {t:'A longer lecture segment covering more policy detail.', ok:false, fb:'More content is the most common redesign and the least effective. Transfer comes from decisions practiced, not details added.'},
+      {t:'A closing action step: the learner writes their own "do not enter" list for their classroom.', ok:true, fb:'Right — an authentic application in the learner\u2019s own context. The lesson itself ends exactly this way; this module\u2019s final check will ask you to recall its rule.'},
+      {t:'Background music under the narration.', ok:false, fb:'Music under narration competes with the words — a coherence problem, and it can mask audio for some learners.'}]}
+];
+const VIDFINAL = {
+  q:'Final design check: which element of this video\u2019s design most directly turned watching into learning?',
+  opts:[
+    {t:'The chapter markers, because learners could jump around.', ok:false, fb:'Chapters help navigation, but navigation is not learning. The pauses did the teaching.'},
+    {t:'The pause-and-answer questions, because the learner had to retrieve and decide before continuing.', ok:true, fb:'That is the mechanism. Retrieval plus a decision, with feedback, inside the medium — the same pattern as Module 3\u2019s branching, in miniature.'},
+    {t:'The captions, because they made the words visible.', ok:false, fb:'Captions are an accessibility requirement and a genuine support — but they make content available, not active. The questions made it active.'}]};
+let vidCurrent = null, vidFinalDone = false, vidAnswered = 0;
+vid.addEventListener('timeupdate', () => {
+  for (const p of VIDPAUSES) {
+    if (!p.done && vid.currentTime >= p.at && vid.currentTime < p.at + 1.5) { vid.pause(); openVidQuiz(p, false); break; }
+  }
+});
+vid.addEventListener('ended', () => { if (!vidFinalDone) openVidQuiz(VIDFINAL, true); });
+function openVidQuiz(item, isFinal){
+  vidCurrent = { item, isFinal };
+  document.getElementById('vidqtext').textContent = (isFinal ? '' : 'Pause and answer — ') + item.q;
+  document.getElementById('vidopts').innerHTML = item.opts.map((o, i) => '<button class="opt" onclick="answerVid(' + i + ')">' + o.t + '</button>').join('');
+  const fb = document.getElementById('vidqfb'); fb.className = 'fb'; fb.textContent = '';
+  document.getElementById('vidqnext').innerHTML = '';
+  document.getElementById('vidquiz').classList.add('show');
+}
+function answerVid(i){
+  const { item, isFinal } = vidCurrent;
+  const o = item.opts[i];
+  document.querySelectorAll('#vidopts .opt').forEach((b, j) => { b.disabled = true; if (item.opts[j].ok) b.classList.add('right'); else if (j === i) b.classList.add('wrong'); });
+  const fb = document.getElementById('vidqfb');
+  fb.className = 'fb show ' + (o.ok ? 'good' : 'poor');
+  fb.innerHTML = (o.ok ? '<strong>Correct.</strong> ' : '<strong>Not quite.</strong> ') + o.fb;
+  if (o.ok) {
+    if (isFinal) {
+      vidFinalDone = true;
+      document.getElementById('vidqnext').innerHTML = '<button class="btn gold" onclick="finishVid()">See my result</button>';
+    } else {
+      item.done = true; vidAnswered++;
+      document.getElementById('vidanswered').textContent = vidAnswered + ' of 3';
+      document.getElementById('vidqnext').innerHTML = '<button class="btn" onclick="resumeVid()">Continue the lesson &#9654;</button>';
+    }
+  } else {
+    document.getElementById('vidqnext').innerHTML = '<button class="btn" onclick="retryVid()">Try again</button>';
+  }
+}
+function retryVid(){ openVidQuiz(vidCurrent.item, vidCurrent.isFinal); }
+function resumeVid(){ document.getElementById('vidquiz').classList.remove('show'); vid.play(); }
+function finishVid(){
+  document.getElementById('vidquiz').classList.remove('show');
+  document.getElementById('vidfinaltext').textContent = 'You answered all 3 pause questions and the final design check on Lesson 1.3, "Safety, Privacy, and Policy First" (6:08). In the native H5P build, these same questions live inside the Interactive Video content type with bookmarked decision points.';
+  document.getElementById('vidfinal').classList.add('show');
+  markDone('video');
+}
+function vidJump(sec){ vid.currentTime = sec; vid.play(); }
+
+/* ============ Module 3 · Branching scenario ============ */
+const NODES = {
+  n1:{ text:'Dana\u2019s email lands with the deck attached: 80 slides, built over six years of lectures. Her whole message: "Put this online so my adjuncts can use it too." Your move?',
+    choices:[
+      {t:'Reply "On it" and start converting slides to screens.', fb:'Fast, friendly — and you just accepted a design brief of zero words. Every problem downstream starts here.', next:'n2a'},
+      {t:'Ask for a 30-minute call: "Before I build, I need to know what your adjuncts should DO differently."', fb:'The single highest-value move in this scenario. You are asking for the performance gap, not the content list.', next:'n2b'},
+      {t:'Decline politely and send her an article on why slide decks are not courses.', fb:'You are right about the research and wrong about the relationship. Dana reads it as a lecture from the new person.', next:'n2c'}]},
+  n2a:{ text:'Two weeks in. Sixty slides are converted, looking clean. Dana emails: "Great — add the last 20, and skip any quizzes. They just need the information."',
+    choices:[
+      {t:'Keep converting. She is the expert; it is her course.', fb:'The project ships. Adjuncts click through 80 screens, retain the policy they already follow, and change nothing. Dana concludes "online training doesn\u2019t work."', next:'endOrder'},
+      {t:'Pause and propose a trade: finish a one-module pilot with practice built in, and let results argue.', fb:'You stopped digging. A small, visible pilot is how a designer earns the right to redesign the rest.', next:'n3'},
+      {t:'Ask your manager, Marcus, to push back on Dana for you.', fb:'Marcus backs you, and Dana complies — but she now routes around you. Escalation works once and costs you the relationship. You arrive at the redesign table anyway.', next:'n3'}]},
+  n2b:{ text:'On the call, Dana warms up fast — she loves this material. But when you ask what adjuncts should do differently, she says: "Honestly? They just need to KNOW the policy."',
+    choices:[
+      {t:'Probe: "Tell me about the last time someone got it wrong. What did it cost?"', fb:'There it is. A story about a mishandled accommodation surfaces in ninety seconds — and inside it is the real objective, wearing work clothes.', next:'n3'},
+      {t:'Accept "know the policy" as the objective and start designing to it.', fb:'You had the call and spent it agreeing. "Know" cannot be practiced or measured, so the design drifts back to presenting information.', next:'n2a'}]},
+  n2c:{ text:'Dana forwards your article to Marcus with one line: "Is this how the new designer works?" Marcus suggests you repair it. Your move?',
+    choices:[
+      {t:'Apologize for the tone, own the goal, and ask Dana for the 30-minute call.', fb:'Recovery done right: no groveling, no retreat on the goal. Dana, to your surprise, says yes — she mainly wanted to be asked.', next:'n2b'},
+      {t:'Stand firm: "The research is the research. I won\u2019t build a page-turner."', fb:'You kept your principles and lost the project. Dana rebuilds the deck herself in the LMS and never calls you again.', next:'endStall'}]},
+  n3:{ text:'You bring a proposal: keep Dana\u2019s 12 strongest slides, build two decision scenarios from her real cases, and a one-page job aid. Dana frowns: "My dean expects all 80 slides covered."',
+    choices:[
+      {t:'Build the pilot first — one module, her top five slides, done in a week — and invite her to watch an adjunct take it.', fb:'Evidence beats argument. You are offering her a way to say yes to the dean AND to the redesign.', next:'n4'},
+      {t:'Compromise: keep all 80 slides, but add a quiz question every ten slides.', fb:'Checks sprinkled on a content wall are compliance theater. The deck is still the course; you have just made it longer.', next:'endOrder'}]},
+  n4:{ text:'Pilot day. Dana watches an adjunct work the module: reads a case, makes the hard call, gets feedback, tries again. The adjunct looks up: "I wish the rest of the training worked like this." Dana is quiet for a moment.',
+    choices:[
+      {t:'Propose the full redesign now — with Dana as co-designer and her name on it.', fb:'You are asking at the moment of proof, and you are sharing the credit. This is the offer she can say yes to.', next:'endPartner'},
+      {t:'Send her the pilot link and wait for her verdict by email.', fb:'Momentum is perishable. The email sits under forty others, and the moment cools.', next:'n5'}]},
+  n5:{ text:'A week passes. No reply. The pilot link sits unopened in Dana\u2019s inbox and the semester clock is ticking.',
+    choices:[
+      {t:'Follow up with a draft plan: the redesign, module by module, with dates — and one easy yes/no question.', fb:'You made deciding effortless. Dana replies within the hour: "Fine. But I\u2019m reviewing every scenario." That is not resistance — that is a co-designer.', next:'endPartner'},
+      {t:'Keep waiting. She\u2019ll get to it.', fb:'She doesn\u2019t. The semester starts, the old deck gets uploaded as-is, and the project is quietly marked "delivered."', next:'endStall'}]}
+};
+const ENDINGS = {
+  endPartner:{ cls:'great', title:'ENDING — TRUSTED PARTNER', text:'Six weeks later the course launches at a third of the original length: twelve slides that matter, four decision scenarios, one job aid adjuncts actually keep open. Dana presents it at the department meeting as "our course." She sends you her next project before she sends it to anyone else. You never converted 80 slides — you converted the expert.' },
+  endOrder:{ cls:'okay', title:'ENDING — ORDER TAKER', text:'The course ships on time and nobody complains, which is exactly the problem. Learners click, the completion report is green, and nothing in anyone\u2019s classroom changes. Dana got what she asked for. You delivered what she asked for. That is the definition of an order taker — and the fix was available at every node: ask what the work requires before building what was requested.' },
+  endStall:{ cls:'unsafe', title:'ENDING — PROJECT STALLS', text:'No course, no pilot, no second chance this semester. Being right about design was never the scarce skill in this story — Dana\u2019s trust was. Restart and watch for the pattern: every road to the good ending ran through a question, a pilot, or a shared credit. Every road here ran through being right at her.' }
+};
+let branchPath = [], branchCurrent = 'n1', branchChoice = null;
+function renderBranch(){
+  const box = document.getElementById('branch');
+  document.getElementById('branchend').innerHTML = '';
+  if (branchCurrent.startsWith('end')) { renderEnding(branchCurrent); return; }
+  const node = NODES[branchCurrent];
+  box.innerHTML = '<div class="scene">' + node.text + '</div>' +
+    node.choices.map((c, i) => '<button class="opt" onclick="branchPick(' + i + ')">' + c.t + '</button>').join('') +
+    '<div class="fb" id="branchfb"></div><div id="branchnext"></div>';
+}
+function branchPick(i){
+  const node = NODES[branchCurrent];
+  const c = node.choices[i];
+  branchChoice = c;
+  document.querySelectorAll('#branch .opt').forEach((b, j) => { b.disabled = true; if (j === i) b.classList.add('right'); });
+  const fb = document.getElementById('branchfb');
+  fb.className = 'fb show mid';
+  fb.innerHTML = c.fb;
+  document.getElementById('branchnext').innerHTML = '<button class="btn" onclick="branchGo()">Continue &#9654;</button>';
+}
+function branchGo(){
+  branchPath.push(branchChoice.t);
+  branchCurrent = branchChoice.next;
+  renderBranch();
+}
+function renderEnding(id){
+  const e = ENDINGS[id];
+  document.getElementById('branch').innerHTML = '';
+  const recap = branchPath.map((p, i) => (i+1) + '. ' + p).join('<br>');
+  document.getElementById('branchend').innerHTML =
+    '<div class="ending show ' + e.cls + '"><h3 style="margin-top:0">' + e.title + '</h3><p>' + e.text + '</p>' +
+    '<p class="recap"><strong>Your path:</strong><br>' + recap + '</p>' +
+    '<button class="btn" onclick="branchRestart()">Run it again</button></div>';
+  markDone('branch');
+}
+function branchRestart(){ branchPath = []; branchCurrent = 'n1'; branchChoice = null; renderBranch(); }
+
+/* ============ Module 4A · Drag and drop (click fallback) ============ */
+let pickedLabel = null;
+function pickLabel(btn){
+  document.querySelectorAll('.labelchip').forEach(b => b.setAttribute('aria-pressed','false'));
+  pickedLabel = btn.dataset.label;
+  btn.setAttribute('aria-pressed','true');
+}
+function placeSeg(seg){
+  if (!pickedLabel) {
+    const fb = document.getElementById('dragfb');
+    fb.className = 'fb show mid';
+    fb.textContent = 'Pick a label first (Audience, Behavior, Condition, or Degree), then click the sentence part it names.';
+    return;
+  }
+  seg.dataset.placed = pickedLabel;
+  seg.querySelector('.seglabel').textContent = pickedLabel;
+  seg.classList.remove('right','wrong');
+  const chip = document.querySelector('.labelchip[data-label="' + pickedLabel + '"]');
+  if (chip) chip.classList.add('placed');
+  pickedLabel = null;
+  document.querySelectorAll('.labelchip').forEach(b => b.setAttribute('aria-pressed','false'));
+}
+document.querySelectorAll('.labelchip').forEach(chip => {
+  chip.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', chip.dataset.label); });
+});
+document.querySelectorAll('.seg').forEach(seg => {
+  seg.addEventListener('dragover', e => e.preventDefault());
+  seg.addEventListener('drop', e => {
+    e.preventDefault();
+    const label = e.dataTransfer.getData('text/plain');
+    if (!label) return;
+    pickedLabel = label;
+    placeSeg(seg);
+  });
+});
+function gradeDrag(){
+  const segs = document.querySelectorAll('.seg');
+  const fb = document.getElementById('dragfb');
+  let placed = 0, correct = 0;
+  segs.forEach(s => {
+    if (s.dataset.placed) {
+      placed++;
+      const ok = s.dataset.placed === s.dataset.answer;
+      s.classList.toggle('right', ok); s.classList.toggle('wrong', !ok);
+      if (ok) correct++;
+    }
+  });
+  if (placed < segs.length) {
+    fb.className = 'fb show mid';
+    fb.textContent = 'Label all four parts first — ' + placed + ' of 4 placed.';
+    return;
+  }
+  if (correct === 4) {
+    fb.className = 'fb show good';
+    fb.innerHTML = '<strong>All four correct.</strong> Condition sets the stage ("given…"), Audience names who, Behavior is the observable verb, Degree sets the bar ("at least two pieces of evidence"). An objective you can label is an objective you can assess.';
+    markDone('drag');
+  } else {
+    fb.className = 'fb show poor';
+    fb.innerHTML = '<strong>' + correct + ' of 4.</strong> The parts in red are swapped. Hint: the Degree is the part that tells you how well is well enough — look for the number.';
+  }
+}
+function resetDrag(){
+  document.querySelectorAll('.seg').forEach(s => { s.dataset.placed = ''; s.querySelector('.seglabel').textContent = ''; s.classList.remove('right','wrong'); });
+  document.querySelectorAll('.labelchip').forEach(b => { b.classList.remove('placed'); b.setAttribute('aria-pressed','false'); });
+  pickedLabel = null;
+  const fb = document.getElementById('dragfb'); fb.className = 'fb'; fb.textContent = '';
+}
+
+/* ============ Module 4B · Mark the words ============ */
+function toggleWord(btn){
+  if (btn.dataset.locked) return;
+  btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+}
+function gradeWords(){
+  const words = document.querySelectorAll('.w');
+  const fb = document.getElementById('wordfb');
+  let right = 0, wrong = 0, missed = 0;
+  words.forEach(w => {
+    const picked = w.getAttribute('aria-pressed') === 'true';
+    const bad = w.dataset.bad === '1';
+    w.dataset.locked = '1'; w.disabled = true;
+    if (picked && bad) { w.classList.add('right'); right++; }
+    else if (picked && !bad) { w.classList.add('wrong'); wrong++; }
+    else if (!picked && bad) { w.classList.add('missed'); missed++; }
+  });
+  if (wrong === 0 && missed === 0) {
+    fb.className = 'fb show good';
+    fb.innerHTML = '<strong>Perfect hunt.</strong> <em>Understand, know, appreciate,</em> and <em>learn</em> name internal states no grader can observe. <em>Label, solve,</em> and <em>demonstrate</em> produce evidence. When a verb hides the evidence, rewrite the objective around what the learner will show you.';
+    markDone('words');
+  } else {
+    fb.className = 'fb show poor';
+    fb.innerHTML = '<strong>' + right + ' of 4 unmeasurable verbs found' + (wrong ? ', and ' + wrong + ' measurable verb' + (wrong>1?'s':'') + ' wrongly marked (red)' : '') + (missed ? '; the dashed words are the ones that got away' : '') + '.</strong> The test: could two graders watch the learner and agree it happened? If not, the verb is hiding the evidence. Start over and hunt again.';
+  }
+}
+function resetWords(){
+  document.querySelectorAll('.w').forEach(w => { w.classList.remove('right','wrong','missed'); w.setAttribute('aria-pressed','false'); delete w.dataset.locked; w.disabled = false; });
+  const fb = document.getElementById('wordfb'); fb.className = 'fb'; fb.textContent = '';
+}
+
+/* ============ Module 5A · Flashcards ============ */
+const CARDS = [
+  { front:'ADDIE — the backbone model', back:'Analyze, Design, Develop, Implement, Evaluate. A project framework, not a recipe: the evaluation at the end feeds the analysis of the next version.' },
+  { front:'Mayer — Coherence Principle', back:'Learning improves when interesting-but-irrelevant words, pictures, and sounds are excluded. Every element must earn its place.' },
+  { front:'Mayer — Signaling Principle', back:'Cues that highlight how the material is organized — headings, bolded key terms, a spoken roadmap — help learners select and structure what matters.' },
+  { front:'Mayer — Segmenting Principle', back:'People learn better from a lesson broken into learner-paced segments than from one continuous stream. Chapters and pause points are segmenting at work.' },
+  { front:'Mayer — Multimedia Principle', back:'Words plus relevant pictures beat words alone — when the picture explains, not decorates. A diagram of the process, not clip-art of the topic.' },
+  { front:'Retrieval Practice', back:'Learning strengthens when learners pull information back out — a question, a decision, a recall — instead of only taking it in. Every module in this course made you do it.' }
+];
+let flipped = new Set();
+function renderCards(){
+  document.getElementById('fcgrid').innerHTML = CARDS.map((c, i) =>
+    '<button class="fcard" id="fc-' + i + '" aria-pressed="false" onclick="flipCard(' + i + ')"><span class="side">Card ' + (i+1) + ' — front · click to flip</span><span class="ftext">' + c.front + '</span></button>').join('');
+}
+function flipCard(i){
+  const card = document.getElementById('fc-' + i);
+  const isFlipped = card.classList.toggle('flipped');
+  card.setAttribute('aria-pressed', isFlipped ? 'true' : 'false');
+  card.innerHTML = '<span class="side">Card ' + (i+1) + (isFlipped ? ' — back · click to flip back' : ' — front · click to flip') + '</span><span class="ftext">' + (isFlipped ? CARDS[i].back : CARDS[i].front) + '</span>';
+  if (isFlipped) flipped.add(i); else flipped.delete(i);
+  document.getElementById('flipcount').textContent = flipped.size + ' of 6';
+  if (flipped.size === 6) markDone('cards');
+}
+
+/* ============ Module 5B · Memory match ============ */
+const PAIRS = [
+  { p:'Coherence', e:'Cut the decorative stock photos from the safety module.' },
+  { p:'Signaling', e:'Bold the key term in each step of the procedure.' },
+  { p:'Segmenting', e:'Split the 40-minute lecture video into five chapters.' },
+  { p:'Branching', e:'Let the learner choose how to answer the angry email.' },
+  { p:'Explanatory feedback', e:'Tell the learner why the wrong answer fails, not just that it failed.' },
+  { p:'Retrieval practice', e:'Open the session with three questions from last week.' }
+];
+let memSel = null, memMoves = 0, memPairs = 0;
+function renderMemory(){
+  const cards = [];
+  PAIRS.forEach((pair, i) => {
+    cards.push({ kind:'Principle', text:pair.p, pair:i });
+    cards.push({ kind:'Example', text:pair.e, pair:i });
+  });
+  const order = [7,2,11,0,5,9,3,6,1,10,4,8];
+  document.getElementById('memgrid').innerHTML = order.map(ci => {
+    const c = cards[ci];
+    return '<button class="memcard" data-pair="' + c.pair + '" data-kind="' + c.kind + '" onclick="memPick(this)"><span class="mkind">' + c.kind + '</span>' + c.text + '</button>';
+  }).join('');
+}
+function memPick(btn){
+  if (btn.classList.contains('matched')) return;
+  if (!memSel) {
+    memSel = btn; btn.classList.add('sel'); return;
+  }
+  if (memSel === btn) { btn.classList.remove('sel'); memSel = null; return; }
+  memMoves++;
+  const fb = document.getElementById('memfb');
+  if (memSel.dataset.pair === btn.dataset.pair && memSel.dataset.kind !== btn.dataset.kind) {
+    memSel.classList.remove('sel'); memSel.classList.add('matched'); memSel.disabled = true;
+    btn.classList.add('matched'); btn.disabled = true;
+    memPairs++;
+    fb.className = 'fb show good';
+    fb.innerHTML = '<strong>Match.</strong> ' + PAIRS[btn.dataset.pair].p + ' — ' + PAIRS[btn.dataset.pair].e;
+    if (memPairs === 6) { fb.innerHTML = '<strong>All six matched in ' + memMoves + ' moves.</strong> You just did retrieval practice on the principles this course is built from — which is why it works.'; markDone('memory'); }
+  } else {
+    btn.classList.add('sel');
+    fb.className = 'fb show mid';
+    fb.innerHTML = '<strong>Not a pair.</strong> Match a <em>principle</em> card with its <em>example</em> card — the principle names the rule, the example puts it to work.';
+    const prev = memSel;
+    setTimeout(() => { prev.classList.remove('sel'); btn.classList.remove('sel'); }, 400);
+  }
+  memSel = null;
+  document.getElementById('memstatus').textContent = 'Moves: ' + memMoves + ' · Pairs: ' + memPairs + ' of 6';
+}
+
+/* ============ Module 7 · Final assessment ============ */
+const FINAL = [
+  { q:'Which objective can actually be assessed?',
+    opts:[
+      {t:'Students will learn the parts of a lesson plan.', ok:false, fb:'"Learn" hides the evidence. Nothing here can be observed or graded consistently.'},
+      {t:'Given a finished lesson, students will label its hook, practice, and check in the margin.', ok:true, fb:'Right — a condition ("given a finished lesson"), an observable behavior ("label"), and a defined product (three named parts, in the margin).'},
+      {t:'Students will appreciate the value of practice activities.', ok:false, fb:'"Appreciate" is an internal state. Two graders could never agree it happened.'}],
+    },
+  { q:'True or false: a diagnostic pre-check should carry a grade so the results can be trusted.',
+    opts:[ {t:'True', ok:false, fb:'Grading a diagnostic corrupts it — learners perform instead of revealing. Trust comes from low stakes plus honest framing.'}, {t:'False', ok:true, fb:'Right. Ungraded, framed, and used to aim the teaching — that is what makes diagnostic data honest.'} ]},
+  { q:'Your analytics show learners abandoning a 30-minute video around minute 6. The best first redesign move is…',
+    opts:[
+      {t:'Add a quiz at the end so they have a reason to finish.', ok:false, fb:'A distant quiz does not fix minute 6. The problem is the stream, not the ending.'},
+      {t:'Segment the video and put a question or decision at each segment boundary.', ok:true, fb:'Right — segmenting plus retrieval at the boundaries. The learner gets a win and a reason every few minutes instead of a wall at minute 30.'},
+      {t:'Re-record it at higher production quality.', ok:false, fb:'Polish is not the failure point. Learners rarely quit over resolution; they quit over passivity.'}]},
+  { q:'Mayer\u2019s coherence principle tells you to remove…',
+    opts:[
+      {t:'Any image, because images distract.', ok:false, fb:'Too far — relevant diagrams help. Coherence targets the interesting-but-irrelevant.'},
+      {t:'Interesting material that does not serve the objective.', ok:true, fb:'Right. The decorative photo, the funny tangent, the background music — attention spent there is attention taken from the objective.'},
+      {t:'Text, because narration is always better.', ok:false, fb:'Narration and text each have jobs. Coherence is about relevance, not medium.'}]},
+  { q:'A job aid is the right design answer when…',
+    opts:[
+      {t:'The course is too long and you need somewhere to put the overflow.', ok:false, fb:'A job aid is not a spillway. Overflow content is a cutting problem.'},
+      {t:'Learners must perform the task later, at the moment of need, and the steps are easy to get wrong.', ok:true, fb:'Right — performance support lives at the moment of need. The Module 8 checklist in this course is one.'},
+      {t:'The SME insists every detail be included somewhere.', ok:false, fb:'That is a stakeholder problem, and a job aid full of everything helps no one at the moment of need.'}]}
+];
+let finalAns = {};
+function renderFinal(){
+  document.getElementById('finalqs').innerHTML = FINAL.map((item, qi) =>
+    '<div class="qblock"><h3>' + (qi+1) + '. ' + item.q + '</h3>' +
+    item.opts.map((o, oi) => '<button class="opt" id="fin-' + qi + '-' + oi + '" onclick="answerFinal(' + qi + ',' + oi + ')">' + o.t + '</button>').join('') +
+    '<div class="fb" id="finfb-' + qi + '"></div></div>').join('');
+  const fb = document.getElementById('finalfb'); fb.className = 'fb'; fb.textContent = '';
+  document.getElementById('retakebtn').style.display = 'none';
+}
+function answerFinal(qi, oi){
+  if (finalAns[qi] !== undefined) return;
+  finalAns[qi] = oi;
+  const item = FINAL[qi];
+  item.opts.forEach((o, j) => {
+    const b = document.getElementById('fin-' + qi + '-' + j);
+    b.disabled = true;
+    if (o.ok) b.classList.add('right'); else if (j === oi) b.classList.add('wrong');
+  });
+  const fb = document.getElementById('finfb-' + qi);
+  fb.className = 'fb show ' + (item.opts[oi].ok ? 'good' : 'poor');
+  fb.innerHTML = (item.opts[oi].ok ? '<strong>Correct.</strong> ' : '<strong>Not quite.</strong> ') + item.opts[oi].fb;
+  if (Object.keys(finalAns).length === FINAL.length) scoreFinal();
+}
+function scoreFinal(){
+  const score = FINAL.reduce((n, item, qi) => n + (item.opts[finalAns[qi]].ok ? 1 : 0), 0);
+  const fb = document.getElementById('finalfb');
+  if (score >= 4) {
+    fb.className = 'fb show good';
+    fb.innerHTML = '<strong>' + score + ' of 5 — that clears the 80% bar.</strong> The assessment half of Module 7 is complete. Finish the redesign outline below to complete the module.';
+    markDone('final');
+  } else {
+    fb.className = 'fb show poor';
+    fb.innerHTML = '<strong>' + score + ' of 5 — below the 80% bar (4 of 5).</strong> Read the feedback on the ones you missed, then retake. The questions are the lesson, second time through.';
+  }
+  document.getElementById('retakebtn').style.display = score >= 4 ? 'none' : 'inline-block';
+}
+function resetFinal(){ finalAns = {}; renderFinal(); }
+
+/* ============ Module 7 · Authentic application ============ */
+function applyInput(){
+  const len = document.getElementById('applybox').value.trim().length;
+  const btn = document.getElementById('goodbtn');
+  btn.disabled = len < 10;
+  document.getElementById('applyhint').textContent = len < 10 ? 'The comparison unlocks once you\u2019ve written your outline.' : 'Ready — compare your outline with the model.';
+}
+function showGood(){
+  const g = document.getElementById('goodlooks');
+  g.classList.add('show');
+  g.focus();
+  markDone('apply');
+}
+
+/* ============ init ============ */
+renderDiag();
+renderBranch();
+renderCards();
+renderMemory();
+renderFinal();
+renderDone();
+</script>
+</body>
+</html>
