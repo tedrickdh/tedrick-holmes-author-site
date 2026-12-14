@@ -26,6 +26,11 @@
     @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   }
   ul{margin-top:4px}
+  .slides{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 8px}
+  .slides figure{margin:0}
+  .slides img{width:100%;max-width:100%;height:auto;display:block;border:1px solid #e3dcc4;border-radius:8px}
+  .slides figcaption{font-size:.85rem;color:var(--muted);margin-top:6px;line-height:1.45}
+  @media(max-width:560px){.card{padding:18px 16px}header{padding:18px}header h1{font-size:1.3rem}main{padding:20px 14px 36px}footer{padding:0 14px 24px}.slides{grid-template-columns:1fr}}
   footer{max-width:860px;margin:0 auto;padding:0 22px 30px;color:var(--muted);font-size:.85rem}
 </style>
 </head>
@@ -48,6 +53,20 @@
     <h2>Artifact 1 — The facilitator deck (38 slides)</h2>
     <p><span class="label">Process</span><br>The deck is built as a timed run-of-show, not a slide lecture. Facilitator notes on all 38 slides specify purpose, exact timing within the 180 minutes, and talking points. Slides are tagged <strong>Half-Day Core</strong> or <strong>Full-Day Extension</strong>, so the same deck runs both formats without redesign. A participation contract is set in the first five minutes: modes rotate every 10–15 minutes, every spoken activity has a written equivalent that counts fully, and nobody is cold-called — accessibility and psychological safety are designed in, not improvised.</p>
     <p><span class="label">Tools</span><br>PowerPoint, built on a branded Holmes template (navy / gold / cream).</p>
+    <div class="slides">
+      <figure>
+        <img src="slide-1.jpg" width="1200" height="675" alt="Title slide of the Workshop 2 facilitator deck: 'AI for Teachers: Plan, Build, Assess' in large white serif type on a dark navy background, under the Holmes Universal Solutions name.">
+        <figcaption>Slide 1 — Title: AI for Teachers: Plan, Build, Assess</figcaption>
+      </figure>
+      <figure>
+        <img src="slide-2.jpg" width="1200" height="675" alt="Slide 7 of the deck, 'A usable prompt names four things,' listing the four parts of a usable prompt — Task, Context, Format, and Constraints — each with a short example.">
+        <figcaption>Slide 7 — A usable prompt names four things</figcaption>
+      </figure>
+      <figure>
+        <img src="slide-3.jpg" width="1200" height="675" alt="Slide 25 of the deck, 'The auto-graded check workflow, start to finish,' showing four numbered steps: Draft from the objective; Format for your quiz tool; Verify and align; Test, then assign.">
+        <figcaption>Slide 25 — The auto-graded check workflow, start to finish</figcaption>
+      </figure>
+    </div>
     <a class="dl" href="workshop2-deck.pptx" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download the deck (.pptx, with facilitator notes)</a>
   </div>
 
