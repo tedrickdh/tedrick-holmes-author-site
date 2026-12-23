@@ -10,6 +10,26 @@ const GOOGLE_FORM_ENDPOINT =
 
 const books = [
   {
+    slug: 'unfit-for-formation',
+    genre: 'Military Fiction',
+    title: 'Unfit for Formation',
+    subtitle: 'Book One \u2014 A Novel of the Army at Peace',
+    eyebrow: 'Book One of Present and Accounted For',
+    status: 'Published',
+    publisher: 'Holmes Publishing',
+    meta: 'Kindle $4.99 \u00b7 Paperback $16.99',
+    accent: '#1C2A13',
+    cover: '/covers/unfit-for-formation.jpg',
+    fallback: 'UFF',
+    summary:
+      'Six strangers step off a bus at Fort Jackson in the summer of 1998 \u2014 into the last peacetime Army America would know for a generation \u2014 and learn to count themselves, and each other.',
+    long:
+      'Fort Jackson, July 1998. Six strangers step off a bus at midnight into the last peacetime Army America would know for a generation. Marcus Bennett left a wife, a baby daughter, and a Houston freight dock to become a cable dawg. Travis Whitaker is running toward the Army and away from his father\u2019s house in the same motion. Simone Price intends to be underestimated exactly once. Jerome Washington can find anything in a supply room except the two night-vision goggles the paperwork swears are there. Luis Santiago sends his pay home in three directions. And Evan Holloway is keeping the one secret that, in 1998, could end his career before it starts. Across three years \u2014 basic training, Fort Gordon, Fort Hood, and the families holding the line at home \u2014 one company\u2019s paperwork, promises, and people are counted and recounted, until the morning the counting turns deadly serious. Fiction, not memoir \u2014 a love letter to service, with the comedy left in.',
+    themes: ['Military fiction', 'Army life', 'Basic training', 'Family', 'Service'],
+    buyUrl: 'https://www.amazon.com/dp/B0HXCDNSS8',
+    buyLabel: 'Available now on Amazon',
+  },
+  {
     slug: 'beyond-the-prompt',
     genre: 'Business & AI',
     title: 'Beyond the Prompt',
@@ -610,7 +630,7 @@ function HomePage() {
     <>
      <div className="announcement-bar">
        <div className="container">
-         <p>New book — Beyond the Prompt, Book 1: now available on Amazon. <a href="https://www.amazon.com/dp/B0HVKBDQQZ" target="_blank" rel="noreferrer">Get it on Amazon ↗</a></p>
+         <p>New book — Unfit for Formation, Book One of Present and Accounted For: now available on Amazon. <a href="https://www.amazon.com/dp/B0HXCDNSS8" target="_blank" rel="noreferrer">Get it on Amazon ↗</a></p>
        </div>
      </div>
 
