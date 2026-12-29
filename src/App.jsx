@@ -48,6 +48,8 @@ const books = [
     themes: ['Artificial intelligence', 'AI teams', 'Systems', 'Productivity', 'Leadership'],
     buyUrl: 'https://www.amazon.com/dp/B0HVKBDQQZ',
     buyLabel: 'Available now on Amazon',
+    directUrl: 'https://payhip.com/b/04OVc',
+    directLabel: 'Buy Direct — Ebook $9.99 (EPUB + PDF)',
   },
   {
     slug: 'from-kitty-hawk',
@@ -467,6 +469,7 @@ function BookCard({ book }) {
         <div className="card-actions">
           <NavLink to={`/books/${book.slug}`}><span className="text-link">Book details →</span></NavLink>
           {book.status === 'Published' && book.buyUrl && <a href={book.buyUrl} target="_blank" rel="noreferrer">{book.buyLabel || 'Buy on Amazon'} ↗</a>}
+          {book.status === 'Published' && book.directUrl && <a href={book.directUrl} target="_blank" rel="noreferrer">{book.directLabel || 'Buy Direct'} ↗</a>}
         </div>
       </div>
     </article>
@@ -800,7 +803,7 @@ function BookPage({ slug }) {
             {book.publisher && <p><strong>Publisher:</strong> {book.publisher}</p>}
             {book.meta && <p><strong>Details:</strong> {book.meta}</p>}
             <div className="tag-list">{tags.map(theme => <span key={theme}>{theme}</span>)}</div>
-            <div className="button-row">{book.status === 'Published' && book.buyUrl ? <a className="button primary" href={book.buyUrl} target="_blank" rel="noreferrer">{book.buyLabel || 'Buy on Amazon'} ↗</a> : <NavLink to="/contact"><span className="button primary">Get updates on this book</span></NavLink>}<NavLink to="/contact"><span className="button secondary">Media or rights inquiry</span></NavLink></div>
+            <div className="button-row">{book.status === 'Published' && book.buyUrl ? <a className="button primary" href={book.buyUrl} target="_blank" rel="noreferrer">{book.buyLabel || 'Buy on Amazon'} ↗</a> : <NavLink to="/contact"><span className="button primary">Get updates on this book</span></NavLink>}{book.status === 'Published' && book.directUrl && <a className="button primary" href={book.directUrl} target="_blank" rel="noreferrer">{book.directLabel || 'Buy Direct'} ↗</a>}<NavLink to="/contact"><span className="button secondary">Media or rights inquiry</span></NavLink></div>
           </div>
         </div>
       </section>
