@@ -628,6 +628,25 @@ function AuthorJourney() {
     </section>
   );
 }
+function TeacherResourcesCallout() {
+  return (
+    <section className="section" aria-labelledby="teacher-resources-heading">
+      <div className="container">
+        <div className="start-card">
+          <span className="eyebrow">Tedrick Holmes Resources</span>
+          <h2 id="teacher-resources-heading">Practical AI tools for K–12 teachers</h2>
+          <p>Plan Less. Teach More. The upcoming AI-Powered Weekly Planner helps teachers turn their learning goals and available class time into a five-day draft they can check, adapt, and make their own. It includes editable planning templates, a time-check dashboard, and examples across three grade bands.</p>
+          <p>While the planner is being prepared for release, explore my current teacher resources and practical guides.</p>
+          <div className="start-links">
+            <a className="text-link" href="https://resources.tedrickholmes.com/blog">Explore teacher AI guides →</a>
+            <a className="text-link" href="https://www.teacherspayteachers.com/store/tedrick-holmes-resources">Visit my Teachers Pay Teachers store →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function HomePage() {
   return (
     <>
@@ -675,6 +694,7 @@ function HomePage() {
         </div>
       </section>
 
+      <TeacherResourcesCallout />
       <AuthorJourney />
 
       <section className="section">
@@ -987,6 +1007,8 @@ function AboutPage() {
             </a>
             , to connect clinical leadership with sustainable operations.
           </p>
+
+          <p>Through <a href="https://resources.tedrickholmes.com/">Tedrick Holmes Resources</a>, he also creates practical classroom tools and AI planning workflows for educators. The AI-Powered Weekly Planner is being prepared for release.</p>
         </div>
 
         <div className="inquiry-card">
