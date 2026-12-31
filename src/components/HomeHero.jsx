@@ -60,6 +60,8 @@ function HeroShelf({ books }) {
 
 export default function HomeHero({ books }) {
   const heroRef = useRef(null);
+  const publishedCount = books.filter((book) => book.status === "Published").length;
+  const upcomingCount = books.filter((book) => book.status === "Coming Soon").length;
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -131,8 +133,8 @@ export default function HomeHero({ books }) {
 
           <p>
             Every neighborhood leaves fingerprints. Every family carries
-            history. Every generation inherits something. Eleven books written —
-            five published, six complete and on their way.
+            history. Every generation inherits something. {publishedCount + upcomingCount} books written —
+            {publishedCount} published, {upcomingCount} complete and on their way.
           </p>
 
           <div className="button-row">
