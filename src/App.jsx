@@ -117,7 +117,8 @@ const books = [
     long:
       'Smart Money lays out ten practical steps for mastering personal finances — the habits, decisions, and systems that move a household from getting by to getting ahead. Available in Kindle and paperback.',
     themes: ['Personal finance', 'Budgeting', 'Saving', 'Financial literacy'],
-    buyUrl: 'https://www.amazon.com/dp/B0BTW66BYN',
+    buyUrl: 'https://www.amazon.com/dp/B0HY96KYS7',
+    buyLabel: 'Buy paperback on Amazon',
   },
   {
     slug: 'inheritance-protocol',
