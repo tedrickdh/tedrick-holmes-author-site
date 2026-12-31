@@ -110,12 +110,12 @@ const books = [
     eyebrow: 'Personal finance',
     status: 'Published',
     accent: '#1F3A5F',
-    cover: '/covers/smart-money.jpg',
+    cover: '/covers/smart-money-updated-edition.jpg',
     fallback: 'SM',
     summary:
       'Smart Money: 10 Steps to Mastering Your Personal Finances — a published, plain-talk guide to taking control of your money, one step at a time.',
     long:
-      'Smart Money lays out ten practical steps for mastering personal finances — the habits, decisions, and systems that move a household from getting by to getting ahead. Published on Kindle (ASIN B0BTW66BYN).',
+      'Smart Money lays out ten practical steps for mastering personal finances — the habits, decisions, and systems that move a household from getting by to getting ahead. Available in Kindle and paperback.',
     themes: ['Personal finance', 'Budgeting', 'Saving', 'Financial literacy'],
     buyUrl: 'https://www.amazon.com/dp/B0BTW66BYN',
   },
