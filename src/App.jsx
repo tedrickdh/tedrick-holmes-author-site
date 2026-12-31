@@ -646,7 +646,7 @@ function HomePage() {
 <SectionHeading
     kicker="Published"
     title="On the shelf now"
-    text="Six published books — every one of them, side by side. No single spotlight."
+    text={`${publishedBooks.length} published books — every one of them, side by side. No single spotlight.`}
 />
 
 <div className="books-grid">
@@ -661,7 +661,7 @@ function HomePage() {
 <SectionHeading
     kicker="Coming Soon"
     title="Coming Soon"
-    text="Six finished books, written and waiting their turn to publish — coming soon."
+    text={`${writtenBooks.length} finished books, written and waiting their turn to publish — coming soon.`}
 />
 
 <div className="books-grid">
@@ -754,7 +754,7 @@ function BooksPage() {
   const written = writtenBooks.filter(inGenre);
   const works = worksInProgress.filter(inGenre);
   return (
-    <PageShell kicker="The books" title="Every book — published, written, and in the works." intro="The full shelf: six published books, six coming soon, and four in the works. Nothing held back, nothing singled out.">
+    <PageShell kicker="The books" title="Every book — published, written, and in the works." intro={`The full shelf: ${publishedBooks.length} published books, ${writtenBooks.length} coming soon, and ${worksInProgress.length} in the works. Nothing held back, nothing singled out.`}>
       <WhereToStart />
       <div className="genre-filter" role="group" aria-label="Filter books by genre">
         {allGenres.map((genre) => (
