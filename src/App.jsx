@@ -107,18 +107,23 @@ const books = [
     genre: 'Money & Finance',
     title: 'Smart Money',
     subtitle: '10 Steps to Mastering Your Personal Finances',
-    eyebrow: 'Personal finance',
+    eyebrow: 'Personal finance · Updated Edition',
     status: 'Published',
+    publisher: 'Holmes Publishing',
+    author: 'Ted Holmes Sr.',
+    meta: 'Kindle $9.99 · Paperback $20.00 · 164 pp · ISBN 9798158520389',
     accent: '#1F3A5F',
-    cover: '/covers/smart-money-updated-edition.jpg',
+    cover: 'https://images-na.ssl-images-amazon.com/images/P/B0HY96KYS7.01.LZZZZZZZ.jpg',
     fallback: 'SM',
     summary:
-      'Smart Money: 10 Steps to Mastering Your Personal Finances — a published, plain-talk guide to taking control of your money, one step at a time.',
+      'Updated Edition (2026): the 2023 original rebuilt — about five times the book, all 10 steps worked through one Houston family\'s real numbers, with a free tools pack.',
     long:
-      'Smart Money lays out ten practical steps for mastering personal finances — the habits, decisions, and systems that move a household from getting by to getting ahead. Available in Kindle and paperback.',
+      'Smart Money — Updated Edition. The 2023 original, rebuilt for 2026: five times the book, the same ten steps, with real numbers on every page. Follow Marcus and Denise Carter, a Houston family with $5,730 a month in take-home pay and $3,512 in consumer debt, as they work all ten steps — budget, expenses, debt payoff, emergency fund, retirement, insurance, and automation. Every chapter ends with a Your Move, and the free Smart Money Tools pack (payhip.com/b/EdJ8p) is included. Kindle $9.99 · Paperback $20. Educational only: this book teaches a system; it is not personal financial advice.',
     themes: ['Personal finance', 'Budgeting', 'Saving', 'Financial literacy'],
-    buyUrl: 'https://www.amazon.com/dp/B0HY96KYS7',
-    buyLabel: 'Buy paperback on Amazon',
+    buyUrl: 'https://www.amazon.com/dp/B0BTW66BYN',
+    buyLabel: 'Kindle — $9.99 on Amazon',
+    buyUrl2: 'https://www.amazon.com/dp/B0HY96KYS7',
+    buyLabel2: 'Paperback — $20.00 on Amazon',
   },
   {
     slug: 'inheritance-protocol',
@@ -470,6 +475,7 @@ function BookCard({ book }) {
         <div className="card-actions">
           <NavLink to={`/books/${book.slug}`}><span className="text-link">Book details →</span></NavLink>
           {book.status === 'Published' && book.buyUrl && <a href={book.buyUrl} target="_blank" rel="noreferrer">{book.buyLabel || 'Buy on Amazon'} ↗</a>}
+          {book.status === 'Published' && book.buyUrl2 && <a href={book.buyUrl2} target="_blank" rel="noreferrer">{book.buyLabel2 || 'Buy on Amazon'} ↗</a>}
           {book.status === 'Published' && book.directUrl && <a href={book.directUrl} target="_blank" rel="noreferrer">{book.directLabel || 'Buy Direct'} ↗</a>}
         </div>
       </div>
@@ -798,13 +804,13 @@ function BookPage({ slug }) {
             <span className="eyebrow">{book.eyebrow}</span>
             <h1>{book.title}</h1>
             <p className="lead">{book.long || book.summary}</p>
-            <p><strong>Author:</strong> Tedrick Holmes</p>
+            <p><strong>Author:</strong> {book.author || 'Tedrick Holmes'}</p>
             <p><strong>Status:</strong> {book.status}</p>
             {book.stage && <p><strong>Stage:</strong> {book.stage}</p>}
             {book.publisher && <p><strong>Publisher:</strong> {book.publisher}</p>}
             {book.meta && <p><strong>Details:</strong> {book.meta}</p>}
             <div className="tag-list">{tags.map(theme => <span key={theme}>{theme}</span>)}</div>
-            <div className="button-row">{book.status === 'Published' && book.buyUrl ? <a className="button primary" href={book.buyUrl} target="_blank" rel="noreferrer">{book.buyLabel || 'Buy on Amazon'} ↗</a> : <NavLink to="/contact"><span className="button primary">Get updates on this book</span></NavLink>}{book.status === 'Published' && book.directUrl && <a className="button primary" href={book.directUrl} target="_blank" rel="noreferrer">{book.directLabel || 'Buy Direct'} ↗</a>}<NavLink to="/contact"><span className="button secondary">Media or rights inquiry</span></NavLink></div>
+            <div className="button-row">{book.status === 'Published' && book.buyUrl ? <a className="button primary" href={book.buyUrl} target="_blank" rel="noreferrer">{book.buyLabel || 'Buy on Amazon'} ↗</a> : <NavLink to="/contact"><span className="button primary">Get updates on this book</span></NavLink>}{book.status === 'Published' && book.buyUrl2 && <a className="button primary" href={book.buyUrl2} target="_blank" rel="noreferrer">{book.buyLabel2 || 'Buy on Amazon'} ↗</a>}{book.status === 'Published' && book.directUrl && <a className="button primary" href={book.directUrl} target="_blank" rel="noreferrer">{book.directLabel || 'Buy Direct'} ↗</a>}<NavLink to="/contact"><span className="button secondary">Media or rights inquiry</span></NavLink></div>
           </div>
         </div>
       </section>
