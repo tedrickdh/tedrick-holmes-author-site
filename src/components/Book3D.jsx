@@ -23,7 +23,6 @@ export default function Book3D({ book, large = false }) {
                 src={book.cover}
                 alt={`${book.title} cover`}
                 onError={() => setFailed(true)}
-                loading="lazy"
               />
             ) : (
               <div
